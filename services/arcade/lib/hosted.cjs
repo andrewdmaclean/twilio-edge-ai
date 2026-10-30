@@ -42,8 +42,11 @@ async function flush(sync, game, doc, events, t0) {
   const last = [...events].reverse().find(e => e.state)?.state ?? doc.data.state;
   return sync.setDoc(DOC[game], { state: fit(last), activity: activity.slice(-16) });
 }
+// A missing, empty or invalid board (e.g. a document a display created before any move) starts a fresh game.
 async function room(sync, game) {
-  return (await sync.getDoc(DOC[game])) ?? { data: { state: structuredClone(previews[game]), activity: [] }, revision: null };
+  const doc = await sync.getDoc(DOC[game]);
+  if (doc && validateSnapshot(doc.data?.state) && doc.data.state.game === game) return { ...doc, data: { ...doc.data, activity: Array.isArray(doc.data.activity) ? doc.data.activity : [] } };
+  return { data: { state: structuredClone(previews[game]), activity: [] }, revision: doc?.revision ?? null };
 }
 const currentGame = async sync => ((await sync.getDoc(ARCADE))?.data?.current === 'machine' ? 'machine' : 'tanks');
 async function selectGame(sync, game) { if (GAMES.includes(game)) await sync.setDoc(ARCADE, { current: game }); return { current: game }; }

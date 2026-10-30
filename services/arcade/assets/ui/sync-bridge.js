@@ -47,7 +47,8 @@
     status('Connecting to Twilio Sync…');
     const client = new root.Twilio.Sync.Client(await token());
     client.on('tokenAboutToExpire', async () => client.updateToken(await token()));
-    const boards = await Promise.all(Object.values(cfg.rooms).map(name => client.document(name).then(d => d.data || {})));
+    // Open boards only if they exist: opening would otherwise create empty documents. A missing board is a fresh game.
+    const boards = await Promise.all(Object.values(cfg.rooms).map(name => client.document({ id: name, mode: 'open_existing' }).then(d => d.data || {}, () => ({}))));
     const events = boards.flatMap(b => b.state ? [{ type: 'snapshot', state: b.state }, ...(b.activity || []).slice(-8).map(a => ({ type: 'activity', ...a }))] : []);
     if (events.length) api.receive({ type: 'bootstrap', events: events.slice(0, 18) });
     const list = await client.list(cfg.events);
