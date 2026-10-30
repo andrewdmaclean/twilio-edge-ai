@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {retime}=require('../services/tanks/assets/ui/sync-bridge.js');
-const {syncToken}=require('../services/tanks/lib/sync.cjs');
+const {retime}=require('../services/arcade/assets/ui/sync-bridge.js');
+const {syncToken}=require('../services/arcade/lib/sync.cjs');
 test('display re-times a turn: events keep their spacing and motion stays in step',()=>{
   const t0=1000,visual={turn:'a',t0,at:0,state:{motion:{startedAt:1120}}},settled={turn:'a',t0,at:2500,state:{motion:{startedAt:1120}}};
   const a=retime(visual,50000),b=retime(settled,50000);
@@ -15,4 +15,14 @@ test('Sync access token is a valid HS256 JWT with a Sync grant',()=>{
   const body=JSON.parse(Buffer.from(b,'base64url'));
   assert.deepEqual(body.grants,{identity:'display-x',data_sync:{service_sid:'IS1'}});
   assert.equal(body.iss,'SK1');assert.equal(body.sub,'AC1');assert.equal(body.exp-body.iat,3600);
+});
+test('long machine runs are thinned to fit a Sync item; short ones are untouched',()=>{
+  const {fit}=require('../services/arcade/lib/hosted.cjs');
+  const frame=i=>({t:i*40,bodies:Array.from({length:6},(_,k)=>({index:k,x:100.123456+i,y:200.654321+k,visible:true,lit:false}))});
+  const big={game:'machine',motion:{kind:'machine',frames:Array.from({length:300},(_,i)=>frame(i)),duration:12000}};
+  const out=fit(big);
+  assert.ok(JSON.stringify(out).length<=15000);assert.ok(out.motion.frames.length<300);
+  assert.deepEqual(out.motion.frames.at(-1),big.motion.frames.at(-1),'the final frame is kept');
+  const small={game:'machine',motion:{kind:'machine',frames:[frame(0),frame(1)],duration:80}};
+  assert.equal(fit(small),small);
 });

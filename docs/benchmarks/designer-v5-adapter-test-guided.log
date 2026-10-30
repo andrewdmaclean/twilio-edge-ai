@@ -1,1 +1,2 @@
-{"requests":10,"designs":30,"parsed":11,"valid":0,"fitsRequest":0,"validAndFits":0,"copiedFromTraining":0,"distinctAccepted":0,"requestsWithAnAcceptedDesign":0,"reasons":{"unparsed":19,"size":11}}
+{"requests":10,"designs":30,"parsed":30,"valid":3,"fitsRequest":30,"validAndFits":3,"copiedFromTraining":0,"distinctAccepted":2,"requestsWithAnAcceptedDesign":3,"reasons":{"answer does not win":26,"overlap":1}}
+{"requests":20,"designs":60,"parsed":60,"valid":9,"fitsRequest":60,"validAndFits":9,"copiedFromTraining":0,"distinctAccepted":8,"requestsWithAnAcceptedDesign":8,"reasons":{"answer does not win":49,"overlap":1,"starting board already wins":1}}

@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-10-30T00:31:08.130Z",
+  "createdAt": "2026-10-30T05:43:49.565Z",
   "data": "hf/puzzle-training-v5.1",
   "split": "test",
   "source": "61f4eef278f1b0b008fd98dc520d3dbede0a7fa8413f09ba3558f075bbcfdb81",
@@ -12,29 +12,29 @@
       "request": "Campaign puzzle 2, easy. Solution parts: ramp. Spare bin parts: 0.",
       "samples": [
         {
-          "raw": "fixed: ball 8 3, bucket 13 10\nbin: ramp\nsolution: ramp 9 7, fan 8 6, ramp 10 7, trampoline 9 8, ramp 9 7, balloon 14 9, bucket 15 10, candle 9 7, candle 11 7, ball 6 1, ramp 8 9, trampoline 9 8, ramp 8 6, ramp 7 5, scissors 7 5, trampoline 11 12, balloon 9 8, ramp 9 8, candle 5 6, bucket 17 8, ramp 9 7,",
-          "parsed": false,
+          "raw": "fixed: ball 8 3, bucket 13 10\nbin: ramp\nsolution: ramp 9 7",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 2 1, bucket 9 7, fan 1 8\nbin: ramp\nsolution: ramp 3 4, fan 6 7, trampoline 4 5, ball 1 1, bucket 5 7, ramp 2 6, candle 9 1, candle 7 7, trampoline 3 5, fan 8 7, ramp 2 4, balloon 0 3, candle 8 3, balloon 2 2, ball 0 1, ramp 8 5, bucket 5 5, ramp 6 6, ramp 2 5, ramp 0 4,",
-          "parsed": false,
+          "raw": "fixed: ball 2 1, bucket 9 7, fan 1 8\nbin: ramp\nsolution: ramp 3 4",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4, trampoline 5 5, fan 4 6, trampoline 5 5, balloon 9 8, ramp 7 5, ramp 10 6, ramp 7 5, trampoline 7 8, ramp 7 8, candle 11 8, trampoline 9 10, fan 6 8, ball 5 3, bucket 9 8, ramp 6 5, trampoline 8 6, ramp 6 6, ramp 7 7, balloon 12 7, candle 7 8,",
-          "parsed": false,
+          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -46,30 +46,29 @@
       "request": "Campaign puzzle 8, easy. Solution parts: trampoline. Spare bin parts: 0.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 8 9\nbin: trampoline\nsolution: trampoline 1 4, ramp 5 6, balloon 8 8, ramp 1 7, trampoline 4 8, trampoline 6 8, ramp 5 7, fan 1 4, ramp 1 5, bucket 4 9, scissors 10 2, ball 0 0, balloon 0 4, scissors 8 11, ramp 4 7, ramp 5 7, balloon 1 7, trampoline 2 9, candle 1 5, ramp 4 6, ramp 2 7",
+          "raw": "fixed: ball 1 0, bucket 8 9\nbin: trampoline\nsolution: trampoline 1 4",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 7 1, bucket 16 7\nbin: trampoline\nsolution: trampoline 7 6, ramp 10 9, scissors 5 4, ball 8 4, bucket 16 11, trampoline 7 7, scissors 10 6, ramp 7 4, candle 12 4, candle 8 5, scissors 13 9, ramp 6 8, ramp 7 7, ramp 10 8, ramp 7 7, scissors 7 8, ramp 10 7, scissors 8 8, ball 7 1, balloon 14 0, balloon 12 8",
+          "raw": "fixed: ball 7 1, bucket 16 7\nbin: trampoline\nsolution: trampoline 7 6",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 7 6, ball 3 1\nbin: trampoline\nsolution: trampoline 3 4, ball 3 3, fan 6 6, bucket 5 7, trampoline 3 5, ramp 4 5, trampoline 3 6, candle 1 8, balloon 8 4, fan 5 5, scissors 0 10, ramp 4 6, candle 3 7, ball 3 3, ramp 2 6, bucket 7 12, fan 3 6, candle 2 8, balloon 8 8, scissors 1 11, ramp 3 6",
+          "raw": "fixed: bucket 7 6, ball 3 1\nbin: trampoline\nsolution: trampoline 3 4",
           "parsed": true,
-          "valid": false,
-          "reason": "size",
-          "fits": false,
-          "accepted": false,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
           "copied": false
         }
       ]
@@ -80,29 +79,29 @@
       "request": "Campaign puzzle 27, hard. Solution parts: ramp, trampoline. Spare bin parts: 2.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, candle 2 10, bucket 10 12\nbin: ramp, fan, trampoline, trampoline\nsolution: ramp 4 6, trampoline 1 6, fan 2 7, balloon 3 6, trampoline 2 7, trampoline 3 7, balloon 3 6, bucket 7 9, ramp 8 8, candle 1 4, ramp 9 8, trampoline 6 8, scissors 1 6, candle 4 5, trampoline 5 7, trampoline 6 7, trampoline 4 7, balloon 6 8, ramp 7",
-          "parsed": false,
+          "raw": "fixed: ball 1 0, candle 2 10, bucket 10 12\nbin: ramp, fan, trampoline, trampoline\nsolution: ramp 4 6, trampoline 1 6",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 10 11, candle 20 12, trampoline 5 7, ball 0 3\nbin: ramp, fan, fan, trampoline\nsolution: trampoline 5 10, ramp 2 8, fan 1 6, balloon 4 9, trampoline 3 10, candle 5 6, ramp 0 7, bucket 1 8, ramp 1 11, ramp 0 7, candle 10 8, candle 2 6, candle 4 8, trampoline 4 7, ramp 0 7, fan 1 8, balloon 0 12, bucket 1 9",
+          "raw": "fixed: bucket 10 11, candle 20 12, trampoline 5 7, ball 0 3\nbin: ramp, fan, fan, trampoline\nsolution: trampoline 5 10, ramp 2 8",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ramp 8 12, candle 3 4, bucket 13 10, ball 6 3\nbin: ramp, trampoline, candle, ramp\nsolution: ramp 6 8, trampoline 7 9, candle 4 5, candle 5 8, trampoline 11 12, trampoline 7 7, trampoline 7 7, ramp 7 10, ramp 11 9, candle 4 6, scissors 9 4, ball 6 2, bucket 12 7, trampoline 6 9, ramp 6 10, scissors 7 5, trampoline 6 11, candle 4 8",
+          "raw": "fixed: ramp 8 12, candle 3 4, bucket 13 10, ball 6 3\nbin: ramp, trampoline, candle, ramp\nsolution: ramp 6 8, trampoline 7 9",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -114,29 +113,29 @@
       "request": "Campaign puzzle 14, medium. Solution parts: fan, trampoline. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 16 10, ramp 3 8, ramp 14 11, ramp 11 11, candle 6 7\nbin: fan, trampoline, balloon\nsolution: fan 2 4, trampoline 1 7, ramp 9 6, trampoline 5 6, balloon 3 9, ramp 6 8, ramp 6 10, ramp 4 6, ramp 11 12, balloon 6 4, ramp 4 3, ball 3 2, bucket 11 10, candle 12 8, candle 2 6, candle 3 9, ramp",
-          "parsed": false,
+          "raw": "fixed: ball 1 0, bucket 16 10, ramp 3 8, ramp 14 11, ramp 11 11, candle 6 7\nbin: fan, trampoline, balloon\nsolution: fan 2 4, trampoline 1 7",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 15 11, ball 2 3\nbin: candle, trampoline, fan\nsolution: fan 0 6, trampoline 3 7, trampoline 3 10, scissors 5 10, candle 8 7, ramp 8 12, trampoline 2 5, scissors 8 6, balloon 10 5, ramp 15 3, ramp 6 8, scissors 6 8, ramp 7 11, ramp 7 10, ramp 9 11, ramp 11 7, candle 11 7, ramp 3 7, trampoline 5 5, fan 7 6, ramp",
-          "parsed": false,
+          "raw": "fixed: bucket 15 11, ball 2 3\nbin: candle, trampoline, fan\nsolution: fan 0 6, trampoline 3 7",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ramp 8 12, bucket 11 10, ball 5 2, ramp 10 9\nbin: fan, trampoline, candle\nsolution: fan 3 6, trampoline 5 7, ramp 6 7, candle 1 4, trampoline 6 7, trampoline 5 7, ramp 4 6, ball 5 1, bucket 9 10, candle 1 4, ramp 8 7, trampoline 7 8, fan 3 6, bucket 8 8, trampoline 5 7, candle 4 7, ball 5 2, fan 2 5, ramp",
-          "parsed": false,
+          "raw": "fixed: ramp 8 12, bucket 11 10, ball 5 2, ramp 10 9\nbin: fan, trampoline, candle\nsolution: fan 3 6, trampoline 5 7",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -148,29 +147,29 @@
       "request": "Campaign puzzle 16, medium. Solution parts: ramp. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 8 3, bucket 9 11, ramp 11 9, ramp 11 10\nbin: ramp, trampoline\nsolution: ramp 7 7, trampoline 6 7, candle 7 7, trampoline 7 8, ramp 8 9, ramp 10 7, balloon 14 4, candle 5 2, candle 8 5, trampoline 8 9, trampoline 9 8, ball 5 2, ramp 6 6, candle 7 9, ramp 5 6, bucket 14 7, ramp 5 7, balloon 6 8, ramp 5",
-          "parsed": false,
+          "raw": "fixed: ball 8 3, bucket 9 11, ramp 11 9, ramp 11 10\nbin: ramp, trampoline\nsolution: ramp 7 7",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 8 7, ramp 13 7, fan 6 5, ball 3 0\nbin: ramp, trampoline\nsolution: ramp 4 3, candle 13 7, ramp 4 4, trampoline 3 4, ramp 3 5, ramp 7 7, scissors 8 6, fan 6 9, scissors 6 7, fan 7 8, ramp 3 5, fan 5 7, candle 3 6, candle 1 6, ball 1 2, bucket 9 12, ramp 2 8, trampoline 1 10, ramp 1",
-          "parsed": false,
+          "raw": "fixed: bucket 8 7, ramp 13 7, fan 6 5, ball 3 0\nbin: ramp, trampoline\nsolution: ramp 4 3",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ramp 8 12, bucket 10 11, ball 5 2\nbin: ramp, scissors\nsolution: ramp 6 8, ramp 5 7, trampoline 5 8, scissors 4 7, fan 5 9, balloon 12 5, fan 5 6, trampoline 10 10, ramp 9 12, ball 5 0, bucket 12 11, scissors 2 4, scissors 6 8, candle 5 3, ramp 5 11, scissors 4 8, balloon 8 10, ramp 5 9, ramp 5 11, ramp 8",
-          "parsed": false,
+          "raw": "fixed: ramp 8 12, bucket 10 11, ball 5 2\nbin: ramp, scissors\nsolution: ramp 6 8",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -182,29 +181,29 @@
       "request": "Campaign puzzle 1, easy. Solution parts: trampoline. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6, balloon 2 6, fan 2 5, ramp 2 7, trampoline 1 7, ball 2 2, ramp 1 9, bucket 5 6, candle 8 8, ramp 5 5, fan 2 6, trampoline 4 8, scissors 0 10, scissors 10 12, ball 1 0, trampoline 1 3, ramp 1 6, balloon 5 11, bucket 7 9, fan 3 7, candle 6",
-          "parsed": false,
+          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 5 1, bucket 8 11, trampoline 5 7\nbin: trampoline, ramp\nsolution: trampoline 5 8, ramp 5 8, ramp 7 7, ball 5 0, bucket 9 12, trampoline 6 7, ramp 4 6, candle 8 5, candle 4 12, fan 6 8, scissors 1 2, ramp 5 7, ball 5 0, bucket 11 10, ramp 5 7, fan 7 10, candle 3 10, candle 2 11, candle 6 4, ramp 5",
-          "parsed": false,
+          "raw": "fixed: ball 5 1, bucket 8 11, trampoline 5 7\nbin: trampoline, ramp\nsolution: trampoline 5 8",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 11 7, ball 6 1, ramp 10 8\nbin: trampoline, balloon\nsolution: trampoline 6 8, balloon 6 7, ramp 7 5, trampoline 7 7, ramp 6 5, ball 5 1, bucket 10 9, fan 6 7, fan 6 7, scissors 3 5, candle 6 7, balloon 7 10, candle 8 7, trampoline 6 7, trampoline 4 8, ramp 5 6, ramp 6 6, ball 5 2, bucket 7 7, ramp 6",
-          "parsed": false,
+          "raw": "fixed: bucket 11 7, ball 6 1, ramp 10 8\nbin: trampoline, balloon\nsolution: trampoline 6 8",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -216,29 +215,29 @@
       "request": "Campaign puzzle 10, easy. Solution parts: trampoline. Spare bin parts: 0.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline\nsolution: trampoline 1 4, ramp 6 6, balloon 6 7, fan 3 7, candle 8 4, trampoline 3 9, ramp 6 7, candle 4 6, trampoline 3 5, bucket 4 6, balloon 7 5, fan 4 5, scissors 4 6, candle 7 10, ball 2 1, ramp 7 8, balloon 8 7, bucket 4 6, balloon 7 7, ramp 7 8, ramp 5 7",
+          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline\nsolution: trampoline 1 4",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 7 1, bucket 18 7\nbin: trampoline\nsolution: trampoline 7 6, ramp 10 9, scissors 9 8, ball 8 4, bucket 18 11, trampoline 7 7, candle 10 1, ramp 10 4, scissors 11 6, fan 8 5, scissors 18 9, ramp 11 5, balloon 9 4, ramp 5 5, candle 6 6, trampoline 10 10, ramp 4 4, trampoline 7 7, trampoline 8 8, fan 10 6, candle 9 5",
+          "raw": "fixed: ball 7 1, bucket 18 7\nbin: trampoline\nsolution: trampoline 7 6",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 12 12, ball 6 2\nbin: trampoline\nsolution: trampoline 6 7, trampoline 6 9, trampoline 10 9, balloon 6 7, bucket 12 11, ramp 6 7, candle 5 7, scissors 4 4, ramp 7 7, candle 9 8, ramp 8 6, ramp 7 6, fan 5 7, scissors 7 7, ramp 8 8, scissors 9 12, trampoline 8 8, ramp 7 6, balloon 6 7, candle 7 3, ramp 7 6",
+          "raw": "fixed: bucket 12 12, ball 6 2\nbin: trampoline\nsolution: trampoline 6 7",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -250,30 +249,29 @@
       "request": "Campaign puzzle 10, easy. Solution parts: trampoline. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6, balloon 2 6, ball 1 3, bucket 4 7, fan 1 6, fan 5 7, scissors 2 9, trampoline 0 10, ramp 3 8, scissors 6 10, candle 5 5, fan 2 6, candle 3 9, bucket 9 10, scissors 2 8, scissors 5 4, balloon 2 6, ramp 4 4, ramp 1 6, scissors 4 7, ramp 1",
-          "parsed": false,
+          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 2 3, bucket 10 7, trampoline 2 6\nbin: trampoline, ramp\nsolution: trampoline 4 9, ramp 2 4, ramp 4 6, ball 1 3, bucket 7 7, fan 2 6, fan 6 8, scissors 4 6, trampoline 2 11, fan 3 7, trampoline 6 8, ramp 1 7, ball 0 1, bucket 9 10, candle 2 2, trampoline 3 10, ramp 1 4, scissors 3 3, trampoline 4 11, ramp 1",
-          "parsed": false,
+          "raw": "fixed: ball 2 3, bucket 10 7, trampoline 2 6\nbin: trampoline, ramp\nsolution: trampoline 4 9",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 12 12, ball 6 2\nbin: trampoline, trampoline\nsolution: trampoline 6 8, ramp 8 6, candle 7 4, ball 6 3, bucket 12 10, ramp 6 4, candle 9 2, trampoline 11 9, balloon 6 7, candle 12 10, ramp 12 9, candle 5 4, fan 7 5, ramp 6 5, scissors 6 4, trampoline 10 7, ramp 7 5, ball 6 3, bucket 12 10, ramp 7 7, ramp",
-          "parsed": false,
-          "valid": false,
-          "reason": "unparsed",
-          "fits": false,
-          "accepted": false,
+          "raw": "fixed: bucket 12 12, ball 6 2\nbin: trampoline, trampoline\nsolution: trampoline 6 8",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
           "copied": false
         }
       ]
@@ -284,30 +282,29 @@
       "request": "Campaign puzzle 8, easy. Solution parts: trampoline. Spare bin parts: 0.",
       "samples": [
         {
-          "raw": "fixed: ball 1 0, bucket 8 9\nbin: trampoline\nsolution: trampoline 1 4, ramp 5 6, balloon 8 8, ramp 1 7, trampoline 4 8, trampoline 6 8, ramp 5 7, fan 1 4, scissors 0 2, balloon 4 6, ball 0 0, bucket 12 11, ramp 5 6, fan 5 3, scissors 9 7, candle 12 3, fan 1 5, trampoline 2 6, bucket 6 9, ramp 4 5, ramp 2 7",
+          "raw": "fixed: ball 1 0, bucket 8 9\nbin: trampoline\nsolution: trampoline 1 4",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 7 1, bucket 16 7\nbin: trampoline\nsolution: trampoline 7 6, ramp 10 9, scissors 5 4, ball 8 4, bucket 16 11, trampoline 7 7, scissors 10 6, ramp 7 4, candle 12 4, candle 8 5, scissors 13 9, ramp 6 8, ramp 7 7, ramp 10 8, ramp 7 7, scissors 7 8, ramp 10 7, scissors 8 8, ball 7 1, balloon 14 0, balloon 12 8",
+          "raw": "fixed: ball 7 1, bucket 16 7\nbin: trampoline\nsolution: trampoline 7 6",
           "parsed": true,
           "valid": false,
-          "reason": "size",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 7 6, ball 3 1\nbin: trampoline\nsolution: trampoline 3 4, ball 3 3, fan 6 6, bucket 5 7, trampoline 3 5, ramp 4 5, trampoline 3 6, candle 1 8, balloon 8 4, fan 5 5, scissors 0 10, ramp 4 6, candle 3 7, ball 3 3, ramp 2 6, bucket 7 12, fan 3 6, candle 2 8, balloon 8 8, scissors 1 11, ramp 3 6",
+          "raw": "fixed: bucket 7 6, ball 3 1\nbin: trampoline\nsolution: trampoline 3 4",
           "parsed": true,
-          "valid": false,
-          "reason": "size",
-          "fits": false,
-          "accepted": false,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
           "copied": false
         }
       ]
@@ -318,29 +315,29 @@
       "request": "Campaign puzzle 34, hard. Solution parts: ramp, trampoline. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 1 2, candle 14 11, bucket 10 8\nbin: ramp, trampoline, trampoline\nsolution: ramp 1 6, trampoline 1 6, ramp 3 5, candle 7 5, trampoline 1 9, trampoline 3 10, ramp 5 6, trampoline 0 7, balloon 0 0, ramp 1 7, bucket 7 11, candle 2 6, scissors 5 4, balloon 4 9, ramp 1 6, trampoline 0 8, trampoline 3 7, ramp 2 8, candle 2 7,",
-          "parsed": false,
+          "raw": "fixed: ball 1 2, candle 14 11, bucket 10 8\nbin: ramp, trampoline, trampoline\nsolution: ramp 1 6, trampoline 1 6",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "overlap",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 17 8, ball 1 4\nbin: scissors, ramp, trampoline\nsolution: ramp 1 7, trampoline 7 9, scissors 8 1, candle 4 9, fan 6 7, trampoline 4 8, ramp 1 8, fan 3 9, candle 5 8, balloon 19 9, trampoline 3 7, trampoline 2 7, scissors 8 2, ramp 1 6, balloon 4 5, ramp 1 10, trampoline 4 7, candle 9 7, trampoline 5 10, scissors 16 5, ramp",
-          "parsed": false,
+          "raw": "fixed: bucket 17 8, ball 1 4\nbin: scissors, ramp, trampoline\nsolution: ramp 1 7, trampoline 7 9",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ramp 8 12, candle 3 4, bucket 11 10, ball 6 3\nbin: ramp, trampoline, scissors\nsolution: ramp 6 8, trampoline 7 9, scissors 5 7, trampoline 10 11, candle 9 5, ramp 6 6, trampoline 9 11, ramp 7 8, ramp 6 8, bucket 12 12, candle 4 5, candle 7 6, scissors 8 7, ball 5 4, ramp 6 7, ramp 6 7, trampoline 8 8, fan 5 7, ramp",
-          "parsed": false,
+          "raw": "fixed: ramp 8 12, candle 3 4, bucket 11 10, ball 6 3\nbin: ramp, trampoline, scissors\nsolution: ramp 6 8, trampoline 7 9",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -352,30 +349,28 @@
       "request": "Campaign puzzle 9, easy. Solution parts: fan. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 4 3, ramp 3 9, bucket 5 9\nbin: fan, trampoline\nsolution: fan 2 6, ramp 4 6, trampoline 4 7, fan 2 7, balloon 13 8, ramp 5 5, bucket 5 10, ramp 3 8, trampoline 4 9, scissors 2 6, scissors 3 9, ball 2 3, bucket 10 10, candle 1 5, trampoline 3 11, ramp 3 10, fan 3 11, balloon 5 7, balloon 3 8, scissors 3",
-          "parsed": false,
+          "raw": "fixed: ball 4 3, ramp 3 9, bucket 5 9\nbin: fan, trampoline\nsolution: fan 2 6",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 8 10, ball 2 4, trampoline 2 7\nbin: fan, ramp\nsolution: fan 1 8",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 8 10, ball 2 4, trampoline 2 7\nbin: fan, ramp\nsolution: fan 1 8, fan 4 7, trampoline 2 9, balloon 3 8, trampoline 1 7, ball 0 3, bucket 7 9, ramp 4 7, candle 4 10, scissors 1 1, candle 6 7, fan 4 8, trampoline 3 7, balloon 5 5, ramp 2 9, fan 4 8, ball 0 3, bucket 7 11, candle 3 6, scissors 8",
-          "parsed": false,
-          "valid": false,
-          "reason": "unparsed",
-          "fits": false,
-          "accepted": false,
-          "copied": false
-        },
-        {
-          "raw": "fixed: bucket 5 11, ball 4 3, ramp 5 12\nbin: fan, ramp\nsolution: fan 3 7, ramp 4 7, trampoline 3 6, ramp 4 7, ball 4 3, fan 1 8, ramp 5 8, bucket 5 9, ramp 4 5, trampoline 3 11, scissors 9 9, scissors 5 4, balloon 6 1, ramp 5 7, ramp 5 11, fan 3 8, bucket 6 11, ball 4 3, ramp 5 9, scissors 3",
-          "parsed": false,
-          "valid": false,
-          "reason": "unparsed",
-          "fits": false,
-          "accepted": false,
+          "raw": "fixed: bucket 5 11, ball 4 3, ramp 5 12\nbin: fan, ramp\nsolution: fan 3 7",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
           "copied": false
         }
       ]
@@ -386,29 +381,566 @@
       "request": "Campaign puzzle 1, easy. Solution parts: ramp. Spare bin parts: 1.",
       "samples": [
         {
-          "raw": "fixed: ball 8 3, ramp 14 11, bucket 12 10\nbin: ramp, balloon\nsolution: ramp 9 6, ramp 8 7, ramp 8 7, trampoline 8 7, fan 8 6, balloon 4 5, fan 5 7, fan 7 9, bucket 12 12, ramp 6 8, candle 6 4, ramp 5 8, ramp 5 9, ball 6 0, balloon 9 8, ramp 7 8, ramp 6 7, fan 5 7, candle 2 4, ramp 6",
-          "parsed": false,
+          "raw": "fixed: ball 8 3, ramp 14 11, bucket 12 10\nbin: ramp, balloon\nsolution: ramp 9 6",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: ball 2 1, bucket 3 11, fan 1 8\nbin: ramp, trampoline\nsolution: ramp 1 5, trampoline 2 8, candle 14 2, fan 4 8, trampoline 2 10, trampoline 4 10, scissors 19 3, balloon 4 3, ramp 1 1, trampoline 2 7, ball 1 0, bucket 3 9, balloon 3 5, ramp 3 5, scissors 2 5, fan 3 9, candle 1 6, candle 3 9, scissors 0 2, ramp 1",
-          "parsed": false,
+          "raw": "fixed: ball 2 1, bucket 3 11, fan 1 8\nbin: ramp, trampoline\nsolution: ramp 1 5",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         },
         {
-          "raw": "fixed: bucket 10 7, ball 5 1, ramp 6 8\nbin: ramp, scissors\nsolution: ramp 6 5, trampoline 5 6, ramp 5 5, scissors 6 6, ramp 5 5, ball 5 1, bucket 10 10, fan 8 9, fan 4 3, fan 6 2, ramp 8 10, scissors 10 5, candle 7 5, ramp 7 7, ramp 6 5, candle 8 8, ball 5 4, bucket 11 10, ramp 7 7, ramp 6",
-          "parsed": false,
+          "raw": "fixed: bucket 10 7, ball 5 1, ramp 6 8\nbin: ramp, scissors\nsolution: ramp 6 5",
+          "parsed": true,
           "valid": false,
-          "reason": "unparsed",
-          "fits": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:49c6af16c8662e6b",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 3, easy. Solution parts: trampoline. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 7 1, bucket 8 11, trampoline 7 6\nbin: trampoline, ramp\nsolution: trampoline 7 8",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 11 7, ball 6 1, ramp 12 10\nbin: trampoline, balloon\nsolution: trampoline 6 7",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:37d873c06a7639c7",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 3, easy. Solution parts: ramp. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 8 3, ramp 6 6, bucket 9 10\nbin: ramp, balloon\nsolution: ramp 8 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 1, bucket 9 7, fan 1 8\nbin: ramp, trampoline\nsolution: ramp 3 3",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 8 12, ball 4 2, ramp 5 11\nbin: ramp, scissors\nsolution: ramp 4 8",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:1d69e05a21d64120",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 1, easy. Solution parts: fan. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 4 3, ramp 9 7, bucket 6 7\nbin: fan\nsolution: fan 3 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 8 11, ball 3 4, fan 2 10\nbin: fan\nsolution: fan 0 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 7 12, ball 5 2, ramp 6 11\nbin: fan\nsolution: fan 4 5",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:3c52a32a9e36c8de",
+      "difficulty": "medium",
+      "request": "Campaign puzzle 23, medium. Solution parts: fan, ramp. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, bucket 13 10, ramp 2 7, ramp 12 11\nbin: fan, ramp, candle\nsolution: ramp 7 7, fan 3 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 7 10, ball 5 4\nbin: trampoline, ramp, fan\nsolution: ramp 5 6, fan 6 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ramp 8 12, bucket 9 10, ball 5 2\nbin: ramp, fan, candle\nsolution: ramp 5 8, fan 4 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:f7a55502678e4f69",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 6, easy. Solution parts: ramp. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 3, bucket 2 11\nbin: ramp\nsolution: ramp 1 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 1, bucket 3 6, fan 1 4\nbin: ramp\nsolution: ramp 1 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "starting board already wins",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:85001ddba9112249",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 3, easy. Solution parts: fan. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 3, bucket 6 10\nbin: fan\nsolution: fan 2 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 4 9, ball 1 4, fan 2 7\nbin: fan\nsolution: fan 1 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 7 12, ball 5 2\nbin: fan\nsolution: fan 4 5",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:37d873c06a7639c7",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 1, easy. Solution parts: ramp. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 8 3, bucket 13 10\nbin: ramp\nsolution: ramp 9 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 1, bucket 3 11, fan 1 8\nbin: ramp\nsolution: ramp 2 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:37d873c06a7639c7",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 2, easy. Solution parts: ramp. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 8 3, bucket 13 10\nbin: ramp\nsolution: ramp 9 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 1, bucket 9 7, fan 1 8\nbin: ramp\nsolution: ramp 3 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:06d009ae4c98d5ac",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 1, easy. Solution parts: ramp. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 8 3, bucket 13 10\nbin: ramp\nsolution: ramp 9 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 1, bucket 3 11, fan 1 8\nbin: ramp\nsolution: ramp 2 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 10 7, ball 5 1\nbin: ramp\nsolution: ramp 6 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:10c7eabc548ceb9b",
+      "difficulty": "medium",
+      "request": "Campaign puzzle 12, medium. Solution parts: fan. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 4 3, bucket 10 9, ramp 6 10, ramp 11 11, trampoline 7 6, scissors 2 6\nbin: fan, fan\nsolution: fan 2 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ramp 9 9, ball 3 4, candle 6 8, bucket 8 12\nbin: fan, balloon\nsolution: fan 1 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 8 12, ball 5 2\nbin: fan, scissors\nsolution: fan 4 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:2ef30c62583ed97b",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 9, easy. Solution parts: trampoline. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, bucket 9 9\nbin: trampoline, ramp\nsolution: trampoline 3 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 2 3, bucket 10 7, trampoline 2 6\nbin: trampoline, ramp\nsolution: trampoline 4 9",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 7 11, ball 3 2, ramp 5 7\nbin: trampoline, balloon\nsolution: trampoline 3 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:dde4eaec5eb45cb4",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 1, easy. Solution parts: trampoline. Spare bin parts: 0.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, bucket 10 9\nbin: trampoline\nsolution: trampoline 1 4",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ball 5 1, bucket 8 11, trampoline 5 7\nbin: trampoline\nsolution: trampoline 4 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 7 6, ball 3 1\nbin: trampoline\nsolution: trampoline 3 4",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:2be6fccf8edb6f87",
+      "difficulty": "hard",
+      "request": "Campaign puzzle 40, hard. Solution parts: ramp, trampoline. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, candle 12 9, bucket 10 9\nbin: ramp, trampoline, trampoline\nsolution: ramp 6 5, trampoline 4 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 11 7, candle 13 6, trampoline 6 8, ball 4 0\nbin: ramp, trampoline, ramp\nsolution: ramp 4 3, trampoline 6 8",
+          "parsed": true,
+          "valid": false,
+          "reason": "overlap",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ramp 5 12, candle 1 4, bucket 12 11, ball 4 1\nbin: ramp, trampoline, scissors\nsolution: ramp 7 5, trampoline 5 6",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:06d009ae4c98d5ac",
+      "difficulty": "medium",
+      "request": "Campaign puzzle 21, medium. Solution parts: ramp. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 8 3, bucket 9 11, ramp 11 9, ramp 11 10\nbin: ramp, trampoline\nsolution: ramp 7 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 6 10, ramp 0 11, fan 1 12, ball 3 4\nbin: ramp, fan\nsolution: ramp 3 7",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ramp 8 12, bucket 10 11, ball 5 2\nbin: ramp, scissors\nsolution: ramp 6 8",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:647ee2805b4c8d1b",
+      "difficulty": "hard",
+      "request": "Campaign puzzle 42, hard. Solution parts: fan, trampoline. Spare bin parts: 2.",
+      "samples": [
+        {
+          "raw": "fixed: ball 1 0, candle 1 10, bucket 7 10\nbin: fan, ramp, trampoline, trampoline\nsolution: trampoline 1 6, fan 0 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 9 10, candle 14 6, trampoline 5 6, ball 2 3\nbin: fan, fan, candle, trampoline\nsolution: fan 6 9, trampoline 3 9",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: ramp 9 12, candle 3 4, bucket 10 9, ball 6 3\nbin: fan, trampoline, ramp, ramp\nsolution: fan 3 4, trampoline 6 8",
+          "parsed": true,
+          "valid": false,
+          "reason": "overlap",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        }
+      ]
+    },
+    {
+      "family": "layout:2552a4658c2dcacb",
+      "difficulty": "easy",
+      "request": "Campaign puzzle 10, easy. Solution parts: fan. Spare bin parts: 1.",
+      "samples": [
+        {
+          "raw": "fixed: ball 4 3, ramp 3 9, bucket 5 9\nbin: fan, trampoline\nsolution: fan 2 6",
+          "parsed": true,
+          "valid": true,
+          "fits": true,
+          "accepted": true,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 9 11, ball 4 4, fan 3 6\nbin: fan, balloon\nsolution: fan 4 5",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
+          "accepted": false,
+          "copied": false
+        },
+        {
+          "raw": "fixed: bucket 5 11, ball 3 2, ramp 4 12\nbin: fan, ramp\nsolution: fan 2 7",
+          "parsed": true,
+          "valid": false,
+          "reason": "answer does not win",
+          "fits": true,
           "accepted": false,
           "copied": false
         }
@@ -437,18 +969,19 @@
     }
   },
   "summary": {
-    "requests": 12,
-    "designs": 36,
-    "parsed": 11,
-    "valid": 0,
-    "fitsRequest": 0,
-    "validAndFits": 0,
+    "requests": 28,
+    "designs": 84,
+    "parsed": 84,
+    "valid": 12,
+    "fitsRequest": 84,
+    "validAndFits": 12,
     "copiedFromTraining": 0,
-    "distinctAccepted": 0,
-    "requestsWithAnAcceptedDesign": 0,
+    "distinctAccepted": 9,
+    "requestsWithAnAcceptedDesign": 11,
     "reasons": {
-      "unparsed": 25,
-      "size": 11
+      "answer does not win": 68,
+      "overlap": 3,
+      "starting board already wins": 1
     }
   }
 }
