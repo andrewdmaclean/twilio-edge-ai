@@ -36,7 +36,7 @@ if ! grep -q '^API_KEY=' "$D/.env"; then
 fi
 echo "Deploying (about 3 minutes to upload 245 MB)…"
 twilio serverless:deploy --cwd "$D" --service-name phone-arcade --runtime node24 --production > "$D/../arcade-deploy.log" 2>&1 || { tail -20 "$D/../arcade-deploy.log"; exit 1; }
-SID=$(node -e 'const j=require(process.argv[1]);console.log(Object.values(j)[0].serviceSid)' "$D/.twiliodeployinfo")
+SID=$(node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Object.values(j)[0].serviceSid)' "$D/.twiliodeployinfo")
 DOMAIN=$(twilio api:serverless:v1:services:environments:list --service-sid "$SID" -o json | json domainName)
 twilio phone-numbers:update "$NUMBER_SID" --voice-url "https://$DOMAIN/voice" > /dev/null
 echo "Done. Big screen: https://$DOMAIN/index.html"
