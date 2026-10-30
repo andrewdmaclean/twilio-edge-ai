@@ -16,7 +16,12 @@ if ! grep -q '^SYNC_SERVICE_SID=' "$D/.env"; then
 fi
 if ! grep -q '^API_KEY=' "$D/.env"; then
   echo "Creating API key…"
-  K=$(twilio api:core:keys:create --friendly-name phone-arcade -o json)
+  if ! K=$(twilio api:core:keys:create --friendly-name phone-arcade -o json 2>&1) || ! echo "$K" | grep -q '"secret"'; then
+    echo "Could not create an API key with your CLI login ($(echo "$K" | grep -o '"message": "[^"]*"' | head -1))."
+    echo "Create one in the Twilio Console (Account > API keys & tokens > Create API key, type Standard),"
+    echo "then run: bash services/arcade/add-key.sh   and then this script again."
+    exit 1
+  fi
   { echo "API_KEY=$(echo "$K" | json sid)"; echo "API_SECRET=$(echo "$K" | json secret)"; } >> "$D/.env"
 fi
 echo "Deploying (about 3 minutes to upload 245 MB)…"
