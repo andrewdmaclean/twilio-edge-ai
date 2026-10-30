@@ -41,7 +41,8 @@ function sections() {
       kind: 'commands', splits: ['fresh', 'blind'], models: [
         { label: 'Base Granite', file: 'docs/benchmarks/game-training-v3-base-reserved.json' },
         { label: 'Command adapter v2', file: 'docs/benchmarks/game-training-v3-old-adapter-reserved.json' },
-        { label: 'Command adapter v3', file: 'docs/benchmarks/game-training-v3-selected-adapter-reserved.json' }] },
+        { label: 'Command adapter v3', file: 'docs/benchmarks/game-training-v3-selected-adapter-reserved.json' },
+        { label: 'Command adapter v6 (shipped)', file: 'docs/benchmarks/game-training-v6-selected-final.json' }] },
   ];
 }
 function summarize(section, model) {

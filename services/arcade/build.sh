@@ -9,7 +9,8 @@ SDK=/private/tmp/claude-501/-Users-andrewmaclean-GitHub-twilio-llm/b9258595-a799
 mkdir -p "$OUT"; rm -rf "$OUT/assets" "$OUT/functions"; mkdir -p "$OUT/assets/ui" "$OUT/functions"
 split -b 20000000 -d -a 2 hf/shortlist/granite-4.0-350m-Q4_K_M.gguf "$OUT/assets/model-"
 for f in "$OUT"/assets/model-??; do mv "$f" "$f.protected.bin"; done
-cp hf/game-training-v3/selected.gguf "$OUT/assets/commands.protected.bin"
+ADAPTER=$(node -p "require('./services/arcade/model.json').adapter")
+cp "$ADAPTER" "$OUT/assets/commands.protected.bin"
 for f in hf/llamacpp-bundle/*.gz; do cp "$f" "$OUT/assets/llama-$(basename "$f").protected.bin"; done
 node -e '
 const fs=require("fs"),d=process.argv[1]+"/assets",names=fs.readdirSync(d).filter(f=>f.includes(".protected.")).map(f=>f.replace(".protected",""));

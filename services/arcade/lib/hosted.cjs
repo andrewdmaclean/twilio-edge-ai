@@ -16,7 +16,9 @@ const { createSync, syncToken } = require('./sync.cjs');
 const ARCADE = 'arcade', EVENTS = 'arcade-events', DOC = { tanks: 'tanks-main', machine: 'machine-main' }, GAMES = ['tanks', 'machine'];
 // Speech-recognition hints per game (Twilio <Gather hints>).
 const HINTS = { tanks: 'fire, angle, power, degrees, move, left, right, pixels, new match', machine: 'ramp, fan, ball, bucket, trampoline, balloon, candle, scissors, place, put, above, below, left of, right of, move, remove, run the machine' };
-const commands = Object.fromEntries(GAMES.map(game => [game, createModel({ url: engine.BASE, guided: true, promptVersion: 'phone-arcade-v2', requestExtra: engine.extraFor(game) })]));
+// The shipped command adapter and its prompt version (services/arcade/model.json).
+const { promptVersion: PROMPT } = require('../model.json');
+const commands = Object.fromEntries(GAMES.map(game => [game, createModel({ url: engine.BASE, guided: true, promptVersion: PROMPT, requestExtra: engine.extraFor(game) })]));
 
 // Collects published events on a virtual clock instead of sleeping through animations.
 function timeline(start = Date.now()) {
@@ -66,6 +68,6 @@ async function playerMove(sync, text) {
 // Engine warm-up, driven by the display one step per call. Warms with the current boards' prompts.
 async function warmStep(sync, env) {
   const boards = { tanks: (await room(sync, 'tanks')).data.state, machine: (await room(sync, 'machine')).data.state };
-  return engine.step(env, { command: game => buildCommandPrompt(game, game === 'tanks' ? 'fire' : 'run the machine', boards[game], { version: 'phone-arcade-v2' }) });
+  return engine.step(env, { command: game => buildCommandPrompt(game, game === 'tanks' ? 'fire' : 'run the machine', boards[game], { version: PROMPT }) });
 }
 module.exports = { HINTS, createSync, syncToken, playerMove, warmStep, selectGame, currentGame, status: engine.status, DOC, EVENTS, ARCADE, timeline, fit };
