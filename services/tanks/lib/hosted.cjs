@@ -41,7 +41,7 @@ async function room(sync) {
 
 async function playerMove(sync, text) {
   const doc = await room(sync), state = doc.data.state;
-  if (!engine.status().ready) return { reply: 'TWILL is still warming up. Keep the big screen open and text again in about 30 seconds.' };
+  if (!engine.status().ready) return { reply: 'TWILL is still warming up. Keep the big screen open and try again in about 30 seconds.' };
   if (BUSY.includes(state.phase)) return { reply: 'Hold on, TWILL is still taking its turn.' };
   const result = await commands.infer('tanks', text, state);
   const tl = timeline();

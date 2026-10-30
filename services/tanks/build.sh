@@ -22,15 +22,16 @@ cp "$SDK/LICENSE" "$OUT/assets/ui/twilio-sync-LICENSE.txt"
 cp $HERE/assets/ui/sync-bridge.js "$OUT/assets/ui/sync-bridge.js"
 cat > "$OUT/assets/ui/config.js" <<JS
 // Public display settings only. Never put credentials here.
-window.PHONE_ARCADE_CONFIG = { phoneNumber: '$PHONE', roomCode: null, eventsUrl: null, syncTokenUrl: '/sync-token', room: 'tanks-main', events: 'tanks-main-events' };
+window.PHONE_ARCADE_CONFIG = { phoneNumber: '$PHONE', roomCode: null, eventsUrl: null, syncTokenUrl: '/sync-token', room: 'tanks-main', events: 'tanks-main-events', contact: 'call' };
 JS
 node -e '
 const fs=require("fs");let h=fs.readFileSync("assets/index.html","utf8");
 h=h.replace("<script src=\"/ui/preview.js\" defer></script>","<script src=\"/ui/twilio-sync.min.js\" defer></script><script src=\"/ui/sync-bridge.js\" defer></script>");
+h=h.replace("Text it. Say it. Watch it happen.","Say it. Watch it happen.");
 if(!h.includes("sync-bridge"))throw Error("display script tag not found");fs.writeFileSync(process.argv[1]+"/assets/index.html",h);' "$OUT"
 node $HERE/bundle.cjs $HERE/lib/hosted.cjs "$OUT/functions/game.private.js"
 cp $HERE/lib/loader.cjs "$OUT/functions/loader.private.js"
-cp $HERE/functions/*.js "$OUT/functions/"
+for f in $HERE/functions/*.js; do [ "$(basename "$f")" = sms.protected.js ] || cp "$f" "$OUT/functions/"; done
 cat > "$OUT/package.json" <<'JSON'
 { "name": "phone-arcade-tanks", "private": true, "dependencies": { "@twilio/runtime-handler": "2.1.2" } }
 JSON

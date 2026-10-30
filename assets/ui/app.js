@@ -92,10 +92,11 @@
     const phone = typeof next.phoneNumber === 'string' && /^\+[1-9]\d{6,14}$/.test(next.phoneNumber) ? next.phoneNumber : null;
     const room = typeof next.roomCode === 'string' && /^[A-Za-z0-9-]{1,20}$/.test(next.roomCode) ? next.roomCode : null;
     $('phone-number').hidden = !phone; $('phone-unavailable').hidden = Boolean(phone);
-    if(phone) { $('phone-number').textContent = phone; $('phone-number').href = `sms:${phone}`; }
+    const callOnly = next?.contact === 'call', verb = callOnly ? 'Call' : 'Text or call';
+    if(phone) { $('phone-number').textContent = phone; $('phone-number').href = `${callOnly ? 'tel' : 'sms'}:${phone}`; }
     $('session-line').hidden = !room; $('session-code').textContent = room || '';
     instructions = Boolean(phone);
-    $('join-instruction').textContent = phone ? (room ? `Text or call this number. Use room ${room} when prompted by the phone service.` : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
+    $('join-instruction').textContent = phone ? (room ? `${verb} this number. Use room ${room} when prompted by the phone service.` : callOnly ? 'Call this number and say your move.' : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
   }
   function receive(event) {
     if (!event || typeof event !== 'object') return false;

@@ -47,7 +47,7 @@
     for (let failures = 0; failures < 5;) {
       try {
         const s = await getJson('/warm?phase=status');
-        if (s.ready) { ready = true; status(`Connected · text ${cfg.phoneNumber || 'the game number'} to play`); return; }
+        if (s.ready) { ready = true; status(`Connected · call ${cfg.phoneNumber || 'the game number'} and say your move`); return; }
         ready = false;
         status(`Warming up TWILL · step ${s.done + 1} of ${s.steps}`);
         await getJson('/warm?phase=step');
