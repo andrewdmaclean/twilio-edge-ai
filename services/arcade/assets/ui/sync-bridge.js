@@ -22,8 +22,7 @@
 
   function apply(e) {
     if (e.state) {
-      // Calls pick their game at /arcade; show whichever game a move arrives for.
-      if (e.state.game !== shown()) document.querySelector(`[data-game="${e.state.game}"]`)?.click();
+      show(e.state.game); // a move always shows its own game
       api.receive({ type: 'snapshot', state: e.state });
     }
     if (e.activity) api.receive({ type: 'activity', ...e.activity });
@@ -34,7 +33,7 @@
     setTimeout(() => apply(e), Math.max(0, e.when - Date.now()));
   }
   const shown = () => (location.hash === '#machine' ? 'machine' : 'tanks');
-  const select = () => getJson('/select?game=' + shown()).catch(() => {});
+  const show = game => { if (['tanks', 'machine'].includes(game) && game !== shown()) document.querySelector(`[data-game="${game}"]`)?.click(); };
   async function warm() {
     for (let failures = 0; failures < 5;) {
       try {
@@ -57,9 +56,10 @@
     if (events.length) api.receive({ type: 'bootstrap', events: events.slice(0, 18) });
     const list = await client.list(cfg.events);
     list.on('itemAdded', e => play(e.item.data));
-    // The game tabs switch with history.replaceState (no hashchange event), so listen to the clicks themselves.
-    select(); window.addEventListener('hashchange', select);
-    document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => setTimeout(select, 0)));
+    // The caller's keypad choice at /arcade: switch to that game as soon as they press 1 or 2.
+    // Opened or created: on a fresh deploy the first keypress creates it, and this screen must already be listening.
+    const arcade = await client.document(cfg.arcade).catch(() => null);
+    if (arcade) { show(arcade.data?.current); arcade.on('updated', e => show(e.data?.current)); }
     await warm();
     // Keep this container warm while the display is open, and re-warm if Twilio moved us to a new one.
     setInterval(warm, 180000);

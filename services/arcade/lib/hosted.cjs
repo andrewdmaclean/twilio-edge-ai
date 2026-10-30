@@ -48,7 +48,7 @@ async function room(sync, game) {
   if (doc && validateSnapshot(doc.data?.state) && doc.data.state.game === game) return { ...doc, data: { ...doc.data, activity: Array.isArray(doc.data.activity) ? doc.data.activity : [] } };
   return { data: { state: structuredClone(previews[game]), activity: [] }, revision: doc?.revision ?? null };
 }
-const currentGame = async sync => ((await sync.getDoc(ARCADE))?.data?.current === 'machine' ? 'machine' : 'tanks');
+// The caller's keypad choice at /arcade; big screens follow it.
 async function selectGame(sync, game) { if (GAMES.includes(game)) await sync.setDoc(ARCADE, { current: game }); return { current: game }; }
 
 // game comes from the endpoint (/move-tanks or /move-machine).
@@ -83,4 +83,4 @@ async function warmStep(sync, env) {
   const boards = { tanks: (await room(sync, 'tanks')).data.state, machine: (await room(sync, 'machine')).data.state };
   return engine.step(env, { command: game => buildCommandPrompt(game, game === 'tanks' ? 'fire' : 'run the machine', boards[game], { version: PROMPT }) });
 }
-module.exports = { HINTS, GREETING, spokenLine, createSync, syncToken, playerMove, warmStep, selectGame, currentGame, status: engine.status, DOC, EVENTS, ARCADE, timeline, fit };
+module.exports = { HINTS, GREETING, spokenLine, createSync, syncToken, playerMove, warmStep, selectGame, status: engine.status, DOC, EVENTS, ARCADE, timeline, fit };

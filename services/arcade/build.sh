@@ -22,12 +22,15 @@ cp "$SDK/LICENSE" "$OUT/assets/ui/twilio-sync-LICENSE.txt"
 cp $HERE/assets/ui/sync-bridge.js "$OUT/assets/ui/sync-bridge.js"
 cat > "$OUT/assets/ui/config.js" <<JS
 // Public display settings only. Never put credentials here.
-window.PHONE_ARCADE_CONFIG = { phoneNumber: '$PHONE', roomCode: null, eventsUrl: null, syncTokenUrl: '/sync-token', rooms: { tanks: 'tanks-main', machine: 'machine-main' }, events: 'arcade-events', contact: 'call' };
+window.PHONE_ARCADE_CONFIG = { phoneNumber: '$PHONE', roomCode: null, eventsUrl: null, syncTokenUrl: '/sync-token', rooms: { tanks: 'tanks-main', machine: 'machine-main' }, arcade: 'arcade', events: 'arcade-events', contact: 'call' };
 JS
 node -e '
 const fs=require("fs");let h=fs.readFileSync("assets/index.html","utf8");
 h=h.replace("<script src=\"/ui/preview.js\" defer></script>","<script src=\"/ui/twilio-sync.min.js\" defer></script><script src=\"/ui/sync-bridge.js\" defer></script>");
-h=h.replace("Text it. Say it. Watch it happen.","Say it. Watch it happen.");
+// Call-only copy for the hosted page; every phrase must exist so a wording change upstream fails the build.
+for(const [a,b] of [["Text it. Say it. Watch it happen.","Say it. Watch it happen."],["Make your next move with a text or a call.","Make your next move with a call."],
+  ["<li>Text or call the displayed game number and use the room code to join.</li>","<li>Call the number on the screen, then press 1 for Tiny Tanks or 2 for The Incredible Machine.</li>"]]){
+  if(!h.includes(a))throw Error("hosted copy not found: "+a);h=h.replace(a,b);}
 if(!h.includes("sync-bridge"))throw Error("display script tag not found");fs.writeFileSync(process.argv[1]+"/assets/index.html",h);' "$OUT"
 node $HERE/bundle.cjs $HERE/lib/hosted.cjs "$OUT/functions/game.private.js"
 cp $HERE/lib/loader.cjs "$OUT/functions/loader.private.js"

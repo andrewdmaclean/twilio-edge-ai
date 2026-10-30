@@ -9,9 +9,9 @@ machine levels come from the simulator-verified generator, so a whole turn runs 
 
 - `/arcade` (the number's webhook): "Press 1 for Tiny Tanks, 2 for The Incredible Machine", then the call moves to
   `/tanks` or `/machine` (greeting + speech `<Gather>`), whose moves go to `/move-tanks` or `/move-machine`.
-  The big screen switches to whichever game a move arrives for.
+  The keypad choice is written to Sync (`arcade` document), so every big screen switches to that game at once.
 - `/warm`: model warm-up, one step per call (download, start, cache each game's prompt), driven by the display.
-- `/select`: the display switched games. `/sync-token`: Sync access token for the display.
+- `/sync-token`: Sync access token for the display.
 
 One llama-server (llama.cpp b11976) runs inside the Function with one prompt-cache slot per game. Guided
 decoding (`scripts/guided-decode.cjs`) has code type grammar-forced text, so the model only spends a pass on

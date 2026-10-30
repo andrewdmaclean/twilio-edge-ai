@@ -97,7 +97,7 @@
     if(phone) { $('phone-number').textContent = phone; $('phone-number').href = `${callOnly ? 'tel' : 'sms'}:${phone}`; }
     $('session-line').hidden = !room; $('session-code').textContent = room || '';
     instructions = Boolean(phone);
-    $('join-instruction').textContent = phone ? (room ? `${verb} this number. Use room ${room} when prompted by the phone service.` : callOnly ? 'Call this number and say your move.' : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
+    $('join-instruction').textContent = phone ? (room ? `${verb} this number. Use room ${room} when prompted by the phone service.` : callOnly ? 'Call this number, press 1 for Tiny Tanks or 2 for The Incredible Machine, then say your move.' : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
   }
   function receive(event) {
     if (!event || typeof event !== 'object') return false;
