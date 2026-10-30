@@ -1,0 +1,69 @@
+{
+ "name": "Falcon-H1-Tiny-90M-Instruct-Q4_K_M",
+ "build": "b11976",
+ "threads": 1,
+ "bundle": [
+  {
+   "name": "libggml-base.so.0",
+   "url": "https://<helper-domain>/c/libggml-base.so.0.gz"
+  },
+  {
+   "name": "libggml-cpu-cascadelake.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-cascadelake.so.gz"
+  },
+  {
+   "name": "libggml-cpu-haswell.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-haswell.so.gz"
+  },
+  {
+   "name": "libggml-cpu-icelake.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-icelake.so.gz"
+  },
+  {
+   "name": "libggml-cpu-sapphirerapids.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-sapphirerapids.so.gz"
+  },
+  {
+   "name": "libggml-cpu-skylakex.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-skylakex.so.gz"
+  },
+  {
+   "name": "libggml-cpu-x64.so",
+   "url": "https://<helper-domain>/c/libggml-cpu-x64.so.gz"
+  },
+  {
+   "name": "libggml.so.0",
+   "url": "https://<helper-domain>/c/libggml.so.0.gz"
+  },
+  {
+   "name": "libllama-common.so.0",
+   "url": "https://<helper-domain>/c/libllama-common.so.0.gz"
+  },
+  {
+   "name": "libllama-server-impl.so",
+   "url": "https://<helper-domain>/c/libllama-server-impl.so.gz"
+  },
+  {
+   "name": "libllama.so.0",
+   "url": "https://<helper-domain>/c/libllama.so.0.gz"
+  },
+  {
+   "name": "libmtmd.so.0",
+   "url": "https://<helper-domain>/c/libmtmd.so.0.gz"
+  },
+  {
+   "name": "llama-server",
+   "url": "https://<helper-domain>/c/llama-server.gz"
+  },
+  {
+   "name": "libgomp.so.1",
+   "url": "https://<helper-domain>/c/libgomp.so.1.gz"
+  }
+ ],
+ "model": [
+  "https://<helper-domain>/c/Ma.bin",
+  "https://<helper-domain>/c/Mb.bin",
+  "https://<helper-domain>/c/Mc.bin",
+  "https://<helper-domain>/c/Md.bin"
+ ]
+}

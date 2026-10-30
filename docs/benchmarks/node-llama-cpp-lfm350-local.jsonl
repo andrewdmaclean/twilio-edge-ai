@@ -1,0 +1,5 @@
+{"type":"load","runtime":"node-llama-cpp 3.22.2","gpu":"metal","loadMs":871.25,"rssBytes":606765056,"arch":"arm64","node":"v24.22.2"}
+{"type":"completion","id":"chat","text":"Hello Pip!","stopReason":"eogToken","elapsedMs":334.68262500000014,"rssBytes":605372416,"maxRssKiB":600608}
+{"type":"completion","id":"tank","text":"{\"angle\": 45, \"power\": 60}","stopReason":"stopGenerationTrigger","elapsedMs":498.433458,"rssBytes":582254592,"maxRssKiB":600608}
+{"type":"completion","id":"banter","text":"\"Took a few more tries, but I still got the ball down!\"","stopReason":"eogToken","elapsedMs":477.2780419999999,"rssBytes":583122944,"maxRssKiB":600608}
+{"type":"completion","id":"machine","text":"{\"part\": \"ramp\", \"hint\": \"The ramp should be gently sloped to allow smooth entry.\"}","stopReason":"stopGenerationTrigger","elapsedMs":558.888625,"rssBytes":583286784,"maxRssKiB":600608}

@@ -1,0 +1,509 @@
+{
+  "generatedAt": "2026-10-29T15:21:02.009Z",
+  "scope": "Repository source and local dataset snapshot only. Coverage counts do not establish correctness, model quality, token lengths, or puzzle solvability.",
+  "runtime": {
+    "tools": {
+      "tanks-commands": [
+        {
+          "type": "function",
+          "function": {
+            "name": "fire",
+            "description": "Fire the cannon, when the player gave both angle and power.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "angle": {
+                  "type": "integer",
+                  "description": "Degrees above horizontal",
+                  "minimum": 0,
+                  "maximum": 90
+                },
+                "power": {
+                  "type": "integer",
+                  "description": "Shot power",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "angle",
+                "power"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "move",
+            "description": "Drive the tank left or right, when the player gave a distance.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "direction": {
+                  "type": "string",
+                  "description": "Which way",
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "distance": {
+                  "type": "integer",
+                  "description": "Pixels",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "direction",
+                "distance"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "new_match",
+            "description": "Start a new match.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ask_player",
+            "description": "Ask the player for a required value they did not give, or that is out of range.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "description": "Short question, e.g. \"What power?\""
+                }
+              },
+              "required": [
+                "question"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "not_a_command",
+            "description": "The message is chat, a greeting, a question, or says to wait. Do nothing.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      ],
+      "machine-commands": [
+        {
+          "type": "function",
+          "function": {
+            "name": "place",
+            "description": "Place an available part, or reposition an already placed movable part, relative to another part.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "description": "Part to place",
+                  "enum": [
+                    "ball",
+                    "ramp",
+                    "bucket",
+                    "balloon",
+                    "fan",
+                    "candle",
+                    "trampoline",
+                    "scissors"
+                  ]
+                },
+                "relation": {
+                  "type": "string",
+                  "description": "Where",
+                  "enum": [
+                    "above",
+                    "below",
+                    "left of",
+                    "right of"
+                  ]
+                },
+                "anchor": {
+                  "type": "string",
+                  "description": "Other part",
+                  "enum": [
+                    "ball",
+                    "ramp",
+                    "bucket",
+                    "balloon",
+                    "fan",
+                    "candle",
+                    "trampoline",
+                    "scissors"
+                  ]
+                }
+              },
+              "required": [
+                "part",
+                "relation",
+                "anchor"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "adjust",
+            "description": "Move an already placed part left, right, up or down. Distance is optional and defaults to one grid cell.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "description": "Placed part to move",
+                  "enum": [
+                    "ball",
+                    "ramp",
+                    "bucket",
+                    "balloon",
+                    "fan",
+                    "candle",
+                    "trampoline",
+                    "scissors"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "description": "Which way to move",
+                  "enum": [
+                    "left",
+                    "right",
+                    "up",
+                    "down"
+                  ]
+                },
+                "distance": {
+                  "type": "integer",
+                  "description": "Grid cells to move; default 1 when unspecified",
+                  "minimum": 1,
+                  "maximum": 6
+                }
+              },
+              "required": [
+                "part",
+                "direction"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "remove",
+            "description": "Take a part out.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "description": "Part",
+                  "enum": [
+                    "ball",
+                    "ramp",
+                    "bucket",
+                    "balloon",
+                    "fan",
+                    "candle",
+                    "trampoline",
+                    "scissors"
+                  ]
+                }
+              },
+              "required": [
+                "part"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "run",
+            "description": "Start the machine.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ask_player",
+            "description": "Ask the player for a required value they did not give, or that is out of range.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "description": "Short question, e.g. \"What power?\""
+                }
+              },
+              "required": [
+                "question"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "not_a_command",
+            "description": "The message is chat, a greeting, a question, or says to wait. Do nothing.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      ]
+    },
+    "opponent": {
+      "actions": [
+        "fire",
+        "move"
+      ],
+      "output": "JSON {name,arguments,reply}",
+      "history": "last six actions and observed shot results",
+      "oracleShots": false
+    },
+    "puzzles": {
+      "layoutGeneration": "not implemented in live preview",
+      "goal": "first ball enters a bucket",
+      "physics": "games/machine/physics.js"
+    },
+    "adapterSourceInspection": {
+      "managedLoraFlagPresent": false,
+      "externalServerAdapterStatus": "unknown; controlled by LLAMA_URL server"
+    }
+  },
+  "sourceHashes": {
+    "games/shared/tools.js": "052b38690831e8de9880d0bcbb2d5dd1db96482758f916a660a8030c60343f16",
+    "games/shared/commands.js": "106422ce900f204d4d23765e817c02f8ecfe6885569184cd5b323d6fe8e47ffd",
+    "games/tanks/match.js": "e35dc339136a95b6cc0020d216eacfa2797a86f904f14258bf4162e38e617f64",
+    "games/machine/physics.js": "49f9a9a213a1ac6c79438cb1f6aff45f8da422b17311450bda83d5701ad3de2c",
+    "scripts/command-prompt.cjs": "31e2c45ead5e9b5c8c7854b4f0608ec64d43423bb35bf7bc4ae1bdc7aa89085d",
+    "scripts/opponent-prompt.cjs": "2003f52f3b45f3458c2a018924255acefbff21cad59ab55760eb8682fef0c48c",
+    "scripts/preview-model.cjs": "94a94584457049f988d602af596b9d29f5c7c36181e47c59fb221d258a05e512",
+    "scripts/play-turn.cjs": "c3cc505d12b03d4a0e1943b8c7e95ec459c3704ef7762a8013851e6e203d675a",
+    "scripts/gen-granite-data.cjs": "a303dde1c3850e348c2d81e82d137eb5dc1db886595317afa8b0aba63d363535",
+    "scripts/prepare-granite-commands.cjs": "83f16b254d854ffd3257e3ec15288a135748722213fefc428be3257516339726",
+    "scripts/train-granite-mlx.py": "8926e2469e144046fa7d84cefa8a19ecedf1e39af24aa4051bef697ef4b166d2",
+    "experiments/prompt-variants/i-commands-lora.js": "78c1da2b2ca3ff52558d8006572ebf3e89c2cb7d188abd5b5d30e7b115490349"
+  },
+  "datasets": {
+    "data/granite-games/train.jsonl": {
+      "sha256": "3321d7fba0a92830f721da13994e8ccc72dd213de9d093dce41cb273044ceefa",
+      "rows": 4367,
+      "tasks": {
+        "tanks-commands": 1146,
+        "machine-commands": 1324,
+        "opponent": 1434,
+        "puzzle": 463
+      },
+      "calls": {
+        "tanks-commands/legacy_no_call": 179,
+        "tanks-commands/move": 219,
+        "tanks-commands/fire": 701,
+        "tanks-commands/new_match": 47,
+        "machine-commands/place": 955,
+        "machine-commands/remove": 154,
+        "machine-commands/legacy_no_call": 136,
+        "machine-commands/run": 79,
+        "opponent/legacy_thought_shot": 1434,
+        "puzzle/puzzle_json": 463
+      },
+      "malformedCalls": 0
+    },
+    "data/granite-games/validation.jsonl": {
+      "sha256": "835bfe9c65b6c8eb8e376625f73ded12bd05d9e84f7a1c7c81f0c3d38689def4",
+      "rows": 276,
+      "tasks": {
+        "tanks-commands": 80,
+        "machine-commands": 85,
+        "opponent": 94,
+        "puzzle": 17
+      },
+      "calls": {
+        "tanks-commands/fire": 43,
+        "tanks-commands/legacy_no_call": 16,
+        "tanks-commands/move": 18,
+        "tanks-commands/new_match": 3,
+        "machine-commands/remove": 7,
+        "machine-commands/place": 65,
+        "machine-commands/legacy_no_call": 8,
+        "machine-commands/run": 5,
+        "opponent/legacy_thought_shot": 94,
+        "puzzle/puzzle_json": 17
+      },
+      "malformedCalls": 0
+    },
+    "data/granite-games/test.jsonl": {
+      "sha256": "0b8a1197b6d866a031a1db2730c465d90d45066c41190660d3ebbc9b68b9e9b9",
+      "rows": 257,
+      "tasks": {
+        "tanks-commands": 74,
+        "machine-commands": 91,
+        "opponent": 72,
+        "puzzle": 20
+      },
+      "calls": {
+        "tanks-commands/legacy_no_call": 12,
+        "tanks-commands/move": 13,
+        "tanks-commands/fire": 47,
+        "tanks-commands/new_match": 2,
+        "machine-commands/place": 68,
+        "machine-commands/run": 11,
+        "machine-commands/remove": 9,
+        "machine-commands/legacy_no_call": 3,
+        "opponent/legacy_thought_shot": 72,
+        "puzzle/puzzle_json": 20
+      },
+      "malformedCalls": 0
+    },
+    "hf/granite-commands-mlx/data/train.jsonl": {
+      "sha256": "13e9630199912c0f0f15c042b3fc42b95093e706fa57d42d9fc8a9270136d917",
+      "rows": 2535,
+      "tasks": {
+        "tanks-commands": 1243,
+        "machine-commands": 1292
+      },
+      "calls": {
+        "tanks-commands/not_a_command": 130,
+        "tanks-commands/move": 304,
+        "tanks-commands/fire": 774,
+        "tanks-commands/new_match": 35,
+        "machine-commands/place": 1022,
+        "machine-commands/remove": 114,
+        "machine-commands/not_a_command": 97,
+        "machine-commands/run": 59
+      },
+      "malformedCalls": 0
+    },
+    "hf/granite-commands-mlx/data/validation.jsonl": {
+      "sha256": "5b81c0370e07776e7de5bf26d64c7a206ff313bc8c033bce11503d8f02541fc4",
+      "rows": 163,
+      "tasks": {
+        "tanks-commands": 78,
+        "machine-commands": 85
+      },
+      "calls": {
+        "tanks-commands/fire": 43,
+        "tanks-commands/not_a_command": 15,
+        "tanks-commands/move": 17,
+        "tanks-commands/new_match": 3,
+        "machine-commands/remove": 7,
+        "machine-commands/place": 65,
+        "machine-commands/not_a_command": 8,
+        "machine-commands/run": 5
+      },
+      "malformedCalls": 0
+    },
+    "hf/granite-commands-mlx/data/test.jsonl": {
+      "sha256": "bdfc3e0768e96dc92cab9aa327ffd9e33145127142106fd3d8ad7f58576fb668",
+      "rows": 164,
+      "tasks": {
+        "tanks-commands": 74,
+        "machine-commands": 90
+      },
+      "calls": {
+        "tanks-commands/not_a_command": 12,
+        "tanks-commands/move": 13,
+        "tanks-commands/fire": 47,
+        "tanks-commands/new_match": 2,
+        "machine-commands/place": 68,
+        "machine-commands/run": 10,
+        "machine-commands/remove": 9,
+        "machine-commands/not_a_command": 3
+      },
+      "malformedCalls": 0
+    },
+    "hf/granite-commands-mlx/data/fresh.jsonl": {
+      "sha256": "3645b05ce4a43a449a81e1889da4207097246765548b35eda4b8319467159164",
+      "rows": 48,
+      "tasks": {
+        "tanks-commands": 24,
+        "machine-commands": 24
+      },
+      "calls": {
+        "tanks-commands/fire": 10,
+        "tanks-commands/move": 5,
+        "tanks-commands/new_match": 3,
+        "tanks-commands/not_a_command": 6,
+        "machine-commands/place": 12,
+        "machine-commands/remove": 3,
+        "machine-commands/run": 3,
+        "machine-commands/not_a_command": 6
+      },
+      "malformedCalls": 0
+    },
+    "data/lfm-game-tools/train.jsonl": {
+      "sha256": "f88f1b9c0f067560cbdd7d9d64948a0b03eb4e89a477e11266c1ab027376ce89",
+      "rows": 63,
+      "tasks": {
+        "tanks-commands": 27,
+        "machine-commands": 36
+      },
+      "calls": {
+        "tanks-commands/fire": 8,
+        "tanks-commands/move": 7,
+        "tanks-commands/select_weapon": 5,
+        "tanks-commands/new_match": 3,
+        "tanks-commands/text_or_other": 4,
+        "machine-commands/place": 10,
+        "machine-commands/connect": 7,
+        "machine-commands/adjust": 7,
+        "machine-commands/remove": 7,
+        "machine-commands/run": 2,
+        "machine-commands/text_or_other": 3
+      },
+      "malformedCalls": 0
+    },
+    "data/lfm-game-tools/validation.jsonl": {
+      "sha256": "301af51707d17114365a0532752ce0d90176995f4911b2a29fadddf8327ec78c",
+      "rows": 13,
+      "tasks": {
+        "tanks-commands": 6,
+        "machine-commands": 7
+      },
+      "calls": {
+        "tanks-commands/fire": 2,
+        "tanks-commands/move": 1,
+        "tanks-commands/select_weapon": 1,
+        "tanks-commands/new_match": 1,
+        "tanks-commands/text_or_other": 1,
+        "machine-commands/place": 2,
+        "machine-commands/connect": 1,
+        "machine-commands/adjust": 1,
+        "machine-commands/remove": 1,
+        "machine-commands/run": 1,
+        "machine-commands/text_or_other": 1
+      },
+      "malformedCalls": 0
+    }
+  }
+}

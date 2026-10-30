@@ -1,0 +1,45 @@
+{
+  "note": "Local Mac quality smoke test. Two fixed seeds, 14 prompts each. Grammar-assisted scores are separate; valid JSON is not game correctness. No puzzle solver or Twilio performance test.",
+  "results": [
+    {
+      "model": "lfm350-iq3",
+      "passed": 6,
+      "total": 20,
+      "categories": {
+        "move-plain": {
+          "passed": 0,
+          "total": 8
+        },
+        "move-schema": {
+          "passed": 2,
+          "total": 8
+        },
+        "piece-schema": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "errors": 0
+    },
+    {
+      "model": "lfm350-iq2",
+      "passed": 6,
+      "total": 20,
+      "categories": {
+        "move-plain": {
+          "passed": 0,
+          "total": 8
+        },
+        "move-schema": {
+          "passed": 2,
+          "total": 8
+        },
+        "piece-schema": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "errors": 0
+    }
+  ]
+}

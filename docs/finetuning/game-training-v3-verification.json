@@ -1,0 +1,48 @@
+{
+  "version": "phone-arcade-v2",
+  "data": "hf/game-training-v3",
+  "verifiedAt": "2026-10-29T17:02:53.868Z",
+  "splits": {
+    "fresh": {
+      "count": 54,
+      "commands": 54,
+      "opponent": 0,
+      "puzzles": 0,
+      "opponentFire": 0,
+      "opponentMove": 0
+    },
+    "blind": {
+      "count": 100,
+      "commands": 100,
+      "opponent": 0,
+      "puzzles": 0,
+      "opponentFire": 0,
+      "opponentMove": 0
+    },
+    "test": {
+      "count": 375,
+      "commands": 375,
+      "opponent": 0,
+      "puzzles": 0,
+      "opponentFire": 0,
+      "opponentMove": 0
+    },
+    "validation": {
+      "count": 303,
+      "commands": 303,
+      "opponent": 0,
+      "puzzles": 0,
+      "opponentFire": 0,
+      "opponentMove": 0
+    },
+    "train": {
+      "count": 1573,
+      "commands": 1573,
+      "opponent": 0,
+      "puzzles": 0,
+      "opponentFire": 0,
+      "opponentMove": 0
+    }
+  },
+  "pass": true
+}

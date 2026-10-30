@@ -1,0 +1,10 @@
+{"model":"hf/lfm-350M","loadMs":425.423542,"rss":313229312}
+{"fact":"The kitchen door is locked. It has a small keyhole.","text":"I wonder if I should just grab the key from the drawer.","tokens":13,"promptTokens":105,"stopReason":"eos","accepted":true,"ms":3155.042,"rss":438337536}
+{"fact":"You fish the key out of the coat pocket.","text":"I'm already thinking about the next job.","tokens":9,"promptTokens":102,"stopReason":"eos","accepted":true,"ms":2285.3152909999994,"rss":461848576}
+{"fact":"The kitchen door swings open. A sandwich sits on top of the fridge.","text":"I wonder if the fridge is full of mystery meat.","tokens":11,"promptTokens":107,"stopReason":"eos","accepted":true,"ms":2597.4407090000004,"rss":460505088}
+{"fact":"You jump, but the sandwich is too high.","text":"I'm not going to the kitchen.","tokens":8,"promptTokens":102,"stopReason":"eos","accepted":false,"ms":2153.919250000001,"rss":470171648}
+{"fact":"You push the chair against the fridge. The sandwich is within reach.","text":"I think this is the best day of my life.","tokens":11,"promptTokens":106,"stopReason":"eos","accepted":true,"ms":2590.3069159999995,"rss":506462208}
+{"fact":"You nudge the sandwich off the fridge with the broom. It lands on the floor.","text":"I think this is the best day of my life.","tokens":11,"promptTokens":111,"stopReason":"eos","accepted":true,"ms":2654.5051249999997,"rss":529956864}
+{"fact":"The sandwich has no keyhole. Security through mayonnaise.","text":"I'm convinced the sandwich's a masterpiece of mayonnaise security.","tokens":15,"promptTokens":105,"stopReason":"eos","accepted":true,"ms":3121.3653329999997,"rss":526761984}
+{"fact":"You eat the sandwich. You win!","text":"I'm glad you had a good meal!","tokens":9,"promptTokens":100,"stopReason":"eos","accepted":true,"ms":2241.446500000002,"rss":527925248}
+{"model":"hf/lfm-350M","medianMs":2597.4407090000004,"maxMs":3155.042,"maxRSS":519360,"note":"Automatic acceptance is not a semantic correctness or humour score. Review each output."}

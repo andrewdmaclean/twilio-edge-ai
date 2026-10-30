@@ -1,0 +1,19 @@
+{
+ "name": "Falcon-H1-Tiny-90M-Instruct-Q4_K_M",
+ "threads": 1,
+ "llamafile": [
+  "https://<helper-domain>/c/La.bin",
+  "https://<helper-domain>/c/Lb.bin",
+  "https://<helper-domain>/c/Lc.bin"
+ ],
+ "model": [
+  "https://<helper-domain>/c/Ma.bin",
+  "https://<helper-domain>/c/Mb.bin",
+  "https://<helper-domain>/c/Mc.bin",
+  "https://<helper-domain>/c/Md.bin"
+ ],
+ "apeLoader": {
+  "skip": 42217024,
+  "count": 4180
+ }
+}

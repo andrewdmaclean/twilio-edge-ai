@@ -1,0 +1,193 @@
+{
+  "system": "Map an explicit game command to one tool call. Copy arguments from the request. Never invent missing numbers or objects. Greetings and unrelated text produce no call.",
+  "tanks": [
+    {
+      "name": "fire",
+      "description": "Fire a shot at the explicitly stated angle and power.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "angle": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 90,
+            "description": "Shot angle in degrees, copied from the request."
+          },
+          "power": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Shot power, copied from the request."
+          }
+        },
+        "required": [
+          "angle",
+          "power"
+        ]
+      }
+    },
+    {
+      "name": "move",
+      "description": "Move the tank in a stated direction by a stated distance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Direction, copied verbatim."
+          },
+          "distance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Distance, copied from the request."
+          }
+        },
+        "required": [
+          "direction",
+          "distance"
+        ]
+      }
+    },
+    {
+      "name": "select_weapon",
+      "description": "Select a weapon for the next shot.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "enum": [
+              "shell",
+              "bouncer",
+              "cluster"
+            ],
+            "description": "Weapon, copied verbatim."
+          }
+        },
+        "required": [
+          "weapon"
+        ]
+      }
+    },
+    {
+      "name": "new_match",
+      "description": "Start a new match only when explicitly requested.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ],
+  "machine": [
+    {
+      "name": "place",
+      "description": "Place a part relative to another part.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Part to place, copied verbatim."
+          },
+          "relation": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Spatial relation, copied verbatim, such as under or beside."
+          },
+          "anchor": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Reference object, copied verbatim."
+          }
+        },
+        "required": [
+          "part",
+          "relation",
+          "anchor"
+        ]
+      }
+    },
+    {
+      "name": "connect",
+      "description": "Connect two parts with a rope or other connector.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "First part, copied verbatim."
+          },
+          "to": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Second part, copied verbatim."
+          },
+          "with": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Connector, copied verbatim."
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "with"
+        ]
+      }
+    },
+    {
+      "name": "adjust",
+      "description": "Change the position or orientation of a part.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Part to adjust, copied verbatim."
+          },
+          "change": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Requested adjustment, copied verbatim."
+          }
+        },
+        "required": [
+          "part",
+          "change"
+        ]
+      }
+    },
+    {
+      "name": "remove",
+      "description": "Remove a part from the board.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Part to remove, copied verbatim."
+          }
+        },
+        "required": [
+          "part"
+        ]
+      }
+    },
+    {
+      "name": "run",
+      "description": "Run or start the machine simulation.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ]
+}

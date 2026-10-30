@@ -1,0 +1,2603 @@
+{
+  "model": "hf/shortlist/granite-4.0-350m-Q4_K_M.gguf",
+  "lora": null,
+  "split": "validation",
+  "variant": "f-slot-examples",
+  "shots": 10,
+  "constrain": true,
+  "flags": [
+    "-m",
+    "hf/shortlist/granite-4.0-350m-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8712",
+    "-ngl",
+    "0",
+    "-t",
+    "1",
+    "-tb",
+    "1",
+    "-c",
+    "2048",
+    "-b",
+    "128",
+    "-ub",
+    "128",
+    "-np",
+    "1",
+    "--no-warmup",
+    "--jinja"
+  ],
+  "examples": {
+    "tanks-commands": [
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "thanks!"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Move over"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":null,\"distance\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "fire at angle 18."
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":18,\"power\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Set my shot to sixty five degrees at 68 power"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":65,\"power\":68}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "play again"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"new_match\",\"arguments\":{}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "shift left by 88"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":88}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "never mind"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "GO LEFT"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Shoot at 34 degrees?"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":34,\"power\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "okay so power 38 angle fifty nine"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":59,\"power\":38}}\n</tool_call>"
+          }
+        ]
+      }
+    ],
+    "machine-commands": [
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Put the bucket under the trampoline"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"trampoline\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "put the trampoline over the balloon"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "add a bucket to the left of the candle"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"candle\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "get rid of the scissors"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"scissors\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Lol"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Put it over the scissors"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "let's see it"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "can you put the bucket right of the trampoline"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"right of\",\"anchor\":\"trampoline\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "ok place the balloon"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":null,\"anchor\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "add a part"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":null,\"anchor\":null}}\n</tool_call>"
+          }
+        ]
+      }
+    ],
+    "opponent": [
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 420 px right, 40 px lower. Wind: 1 right (behind you).\nClosest short: angle 50, power 59 -> 39 px short\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Still short by 39; adding power.\nShot: angle 50, power 62"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 420 px left, 24 px higher. Wind: calm.\nNo shots yet.\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: No data yet; starting with a safe guess.\nShot: angle 55, power 73"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 542 px left, 78 px higher. Wind: 1 left (behind you).\nClosest short: angle 40, power 79 -> 35 px short\nClosest long: angle 40, power 86 -> 87 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 35 short at 79, 87 long at 86, so in between.\nShot: angle 40, power 81"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 366 px left, 54 px lower. Wind: 1 left (behind you).\nClosest long: angle 55, power 61 -> 27 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Overshot by 27; easing off.\nShot: angle 55, power 59"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 500 px right, 13 px lower. Wind: 3 left (against you).\nClosest short: angle 55, power 73 -> 7 px short\nClosest long: angle 55, power 75 -> 20 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 7 short at 73, 20 long at 75, so in between.\nShot: angle 55, power 74"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 271 px left, 39 px higher. Wind: calm.\nClosest long: angle 45, power 57 -> 9 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Overshot by 9; easing off.\nShot: angle 45, power 56"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 312 px left, 29 px lower. Wind: 1 right (against you).\nClosest short: angle 55, power 55 -> 11 px short\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 11 short at power 55, so more power.\nShot: angle 55, power 56"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 478 px right, 71 px higher. Wind: calm.\nClosest long: angle 55, power 77 -> 30 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 30 long at power 77, so less power.\nShot: angle 55, power 75"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 502 px right, 52 px lower. Wind: 1 right (behind you).\nClosest short: angle 40, power 66 -> 10 px short\nClosest long: angle 40, power 77 -> 150 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 10 short at 66, 150 long at 77, so in between.\nShot: angle 40, power 67"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 448 px right, 54 px lower. Wind: calm.\nNo shots yet.\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: No data yet; starting with a safe guess.\nShot: angle 40, power 74"
+          }
+        ]
+      }
+    ],
+    "puzzle": [
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 8 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":1,\"y\":10},{\"part\":\"bucket\",\"x\":18,\"y\":0}],\"bin\":[\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 39 of the campaign: hard, 7 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":6,\"y\":11},{\"part\":\"scissors\",\"x\":15,\"y\":2},{\"part\":\"bucket\",\"x\":3,\"y\":2}],\"bin\":[\"ramp\",\"ball\",\"fan\",\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 12 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":4,\"y\":8},{\"part\":\"scissors\",\"x\":16,\"y\":1},{\"part\":\"ball\",\"x\":12,\"y\":4}],\"bin\":[\"fan\",\"candle\",\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 4 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":0,\"y\":8},{\"part\":\"scissors\",\"x\":19,\"y\":0}],\"bin\":[\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 39 of the campaign: hard, 8 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":6,\"y\":9},{\"part\":\"scissors\",\"x\":17,\"y\":0},{\"part\":\"fan\",\"x\":0,\"y\":5},{\"part\":\"fan\",\"x\":17,\"y\":5}],\"bin\":[\"trampoline\",\"fan\",\"candle\",\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 19 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":4,\"y\":9},{\"part\":\"fan\",\"x\":20,\"y\":3},{\"part\":\"trampoline\",\"x\":20,\"y\":10}],\"bin\":[\"ramp\",\"balloon\",\"trampoline\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 6 of the campaign: easy, 4 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":1,\"y\":9},{\"part\":\"bucket\",\"x\":19,\"y\":3}],\"bin\":[\"ramp\",\"fan\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 26 of the campaign: hard, 7 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":5,\"y\":8},{\"part\":\"bucket\",\"x\":14,\"y\":3},{\"part\":\"trampoline\",\"x\":2,\"y\":10}],\"bin\":[\"ramp\",\"trampoline\",\"balloon\",\"trampoline\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 22 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":3,\"y\":10},{\"part\":\"fan\",\"x\":15,\"y\":0},{\"part\":\"bucket\",\"x\":17,\"y\":1}],\"bin\":[\"scissors\",\"trampoline\",\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 5 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":3,\"y\":10},{\"part\":\"fan\",\"x\":17,\"y\":2}],\"bin\":[\"trampoline\"]}"
+          }
+        ]
+      }
+    ]
+  },
+  "score": {
+    "machine-commands": {
+      "n": 85,
+      "promptTokens": 99134,
+      "ms": 96308,
+      "strict": 62,
+      "ok": 64
+    }
+  },
+  "records": [
+    {
+      "task": "machine-commands",
+      "input": "delete the bucket",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 8157,
+      "promptTokens": 1163,
+      "generatedTokens": 19,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1163,
+        "prompt_ms": 7644.34,
+        "prompt_per_token_ms": 6.5729492691315565,
+        "prompt_per_second": 152.1387065462813,
+        "predicted_n": 19,
+        "predicted_ms": 508.624,
+        "predicted_per_token_ms": 28.25688888888889,
+        "predicted_per_second": 35.389600176161565
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PUT THE SCISSORS TO THE RIGHT OF THE TRAMPOLINE.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"right of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"scissors\", \"relation\": \"right of\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1318,
+      "promptTokens": 1171,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 16,
+        "prompt_ms": 314.887,
+        "prompt_per_token_ms": 19.6804375,
+        "prompt_per_second": 50.8118785469073,
+        "predicted_n": 34,
+        "predicted_ms": 999.259,
+        "predicted_per_token_ms": 30.280575757575757,
+        "predicted_per_second": 33.02447113310963
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it on the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"above\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1070,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1156,
+        "prompt_n": 9,
+        "prompt_ms": 183.684,
+        "prompt_per_token_ms": 20.409333333333333,
+        "prompt_per_second": 48.99719082772587,
+        "predicted_n": 32,
+        "predicted_ms": 883.114,
+        "predicted_per_token_ms": 28.487548387096776,
+        "predicted_per_second": 35.103055777623275
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "uh place ball under candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"below\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1154,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 202.747,
+        "prompt_per_token_ms": 20.274700000000003,
+        "prompt_per_second": 49.32255471104381,
+        "predicted_n": 32,
+        "predicted_ms": 948.204,
+        "predicted_per_token_ms": 30.58722580645161,
+        "predicted_per_second": 32.69338665519234
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place ramp under candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"below\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1106,
+      "promptTokens": 1164,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 183.743,
+        "prompt_per_token_ms": 20.415888888888887,
+        "prompt_per_second": 48.98145779703173,
+        "predicted_n": 33,
+        "predicted_ms": 919.187,
+        "predicted_per_token_ms": 28.72459375,
+        "predicted_per_second": 34.813373122117696
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PLACE BUCKET BELOW FAN",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"below\", \"anchor\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1070,
+      "promptTokens": 1164,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1156,
+        "prompt_n": 8,
+        "prompt_ms": 160.363,
+        "prompt_per_token_ms": 20.045375,
+        "prompt_per_second": 49.88681927876131,
+        "predicted_n": 31,
+        "predicted_ms": 906.194,
+        "predicted_per_token_ms": 30.206466666666664,
+        "predicted_per_second": 33.10549396707548
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Um put the trampoline below the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"below\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1178,
+      "promptTokens": 1168,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 258.531,
+        "prompt_per_token_ms": 19.887,
+        "prompt_per_second": 50.284105194348065,
+        "predicted_n": 33,
+        "predicted_ms": 916.61,
+        "predicted_per_token_ms": 28.6440625,
+        "predicted_per_second": 34.91124905903274
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place fan left of bucket.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"left of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1111,
+      "promptTokens": 1166,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 224.36,
+        "prompt_per_token_ms": 20.39636363636364,
+        "prompt_per_second": 49.028347298983775,
+        "predicted_n": 32,
+        "predicted_ms": 884.099,
+        "predicted_per_token_ms": 28.519322580645163,
+        "predicted_per_second": 35.06394645848485
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the candle below the ball",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"below\",\"anchor\":\"ball\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"below\", \"anchor\": \"ball\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1159,
+      "promptTokens": 1166,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 277.043,
+        "prompt_per_token_ms": 25.185727272727274,
+        "prompt_per_second": 39.7050277393762,
+        "predicted_n": 32,
+        "predicted_ms": 878.266,
+        "predicted_per_token_ms": 28.33116129032258,
+        "predicted_per_second": 35.29682351360522
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"above\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1088,
+      "promptTokens": 1163,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 159.492,
+        "prompt_per_token_ms": 19.9365,
+        "prompt_per_second": 50.15925563664636,
+        "predicted_n": 33,
+        "predicted_ms": 925.393,
+        "predicted_per_token_ms": 28.91853125,
+        "predicted_per_second": 34.579902808860666
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the ball left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"left of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1252,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 283.051,
+        "prompt_per_token_ms": 20.21792857142857,
+        "prompt_per_second": 49.46105118865505,
+        "predicted_n": 33,
+        "predicted_ms": 965.204,
+        "predicted_per_token_ms": 30.162625,
+        "predicted_per_second": 33.15361312220008
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the fan underneath the ramp!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"below\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1098,
+      "promptTokens": 1169,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1159,
+        "prompt_n": 10,
+        "prompt_ms": 207.19,
+        "prompt_per_token_ms": 20.719,
+        "prompt_per_second": 48.26487764853516,
+        "predicted_n": 32,
+        "predicted_ms": 887.924,
+        "predicted_per_token_ms": 28.642709677419354,
+        "predicted_per_second": 34.91289795072551
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a part?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": null, \"anchor\": null}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 980,
+      "promptTokens": 1164,
+      "generatedTokens": 28,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 186.228,
+        "prompt_per_token_ms": 20.692,
+        "prompt_per_second": 48.32785617630002,
+        "predicted_n": 28,
+        "predicted_ms": 789.73,
+        "predicted_per_token_ms": 29.24925925925926,
+        "predicted_per_second": 34.188900003798764
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "drop the ball on top of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"above\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1194,
+      "promptTokens": 1168,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 311.845,
+        "prompt_per_token_ms": 23.988076923076925,
+        "prompt_per_second": 41.687376741650496,
+        "predicted_n": 32,
+        "predicted_ms": 878.915,
+        "predicted_per_token_ms": 28.352096774193548,
+        "predicted_per_second": 35.27075997110073
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the fan under the ramp please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"below\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1136,
+      "promptTokens": 1167,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 238.298,
+        "prompt_per_token_ms": 19.858166666666666,
+        "prompt_per_second": 50.357115880116496,
+        "predicted_n": 32,
+        "predicted_ms": 893.388,
+        "predicted_per_token_ms": 28.818967741935484,
+        "predicted_per_second": 34.69936914308229
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Uh put the ramp left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"left of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1170,
+      "promptTokens": 1168,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 258.195,
+        "prompt_per_token_ms": 19.861153846153847,
+        "prompt_per_second": 50.34954201281977,
+        "predicted_n": 33,
+        "predicted_ms": 908.749,
+        "predicted_per_token_ms": 28.39840625,
+        "predicted_per_second": 35.21324370095593
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a fan to the right of the ramp thanks",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": \"right of\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1236,
+      "promptTokens": 1170,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 15,
+        "prompt_ms": 300.31,
+        "prompt_per_token_ms": 20.020666666666667,
+        "prompt_per_second": 49.948386667110654,
+        "predicted_n": 32,
+        "predicted_ms": 932.946,
+        "predicted_per_token_ms": 30.095032258064517,
+        "predicted_per_second": 33.228075365562425
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the ramp over the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"above\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1192,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 279.858,
+        "prompt_per_token_ms": 19.989857142857144,
+        "prompt_per_second": 50.02537000907603,
+        "predicted_n": 33,
+        "predicted_ms": 908.931,
+        "predicted_per_token_ms": 28.40409375,
+        "predicted_per_second": 35.20619276930812
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Ball below fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"below\", \"anchor\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1007,
+      "promptTokens": 1163,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 159.472,
+        "prompt_per_token_ms": 19.934,
+        "prompt_per_second": 50.165546302799235,
+        "predicted_n": 31,
+        "predicted_ms": 843.435,
+        "predicted_per_token_ms": 28.1145,
+        "predicted_per_second": 35.56883458713475
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the ball under the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"below\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1137,
+      "promptTokens": 1168,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 256.785,
+        "prompt_per_token_ms": 19.75269230769231,
+        "prompt_per_second": 50.62601008625893,
+        "predicted_n": 32,
+        "predicted_ms": 876.44,
+        "predicted_per_token_ms": 28.27225806451613,
+        "predicted_per_second": 35.37036191867099
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Take out the scissors",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 766,
+      "promptTokens": 1164,
+      "generatedTokens": 20,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 228.412,
+        "prompt_per_token_ms": 25.37911111111111,
+        "prompt_per_second": 39.40248323205436,
+        "predicted_n": 20,
+        "predicted_ms": 533.888,
+        "predicted_per_token_ms": 28.099368421052635,
+        "predicted_per_second": 35.58798849196835
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Scissors to the left of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"left of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1143,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 238.86,
+        "prompt_per_token_ms": 19.905,
+        "prompt_per_second": 50.238633509168544,
+        "predicted_n": 33,
+        "predicted_ms": 901.046,
+        "predicted_per_token_ms": 28.1576875,
+        "predicted_per_second": 35.51428007005192
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "CAN YOU PUT THE SCISSORS ON THE TRAMPOLINE PLEASE",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"scissors\", \"relation\": \"above\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1213,
+      "promptTokens": 1170,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 15,
+        "prompt_ms": 297.766,
+        "prompt_per_token_ms": 19.851066666666668,
+        "prompt_per_second": 50.375126777402386,
+        "predicted_n": 33,
+        "predicted_ms": 911.776,
+        "predicted_per_token_ms": 28.493,
+        "predicted_per_second": 35.09633945179518
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "trampoline under balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"above\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1079,
+      "promptTokens": 1164,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 178.596,
+        "prompt_per_token_ms": 19.844,
+        "prompt_per_second": 50.39306591413022,
+        "predicted_n": 33,
+        "predicted_ms": 897.517,
+        "predicted_per_token_ms": 28.04740625,
+        "predicted_per_second": 35.65392076138948
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "hint please thanks",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 602,
+      "promptTokens": 1163,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 157.891,
+        "prompt_per_token_ms": 19.736375,
+        "prompt_per_second": 50.667865806157415,
+        "predicted_n": 17,
+        "predicted_ms": 440.637,
+        "predicted_per_token_ms": 27.5398125,
+        "predicted_per_second": 36.311067840421934
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "cool.",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": null, \"anchor\": null}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 917,
+      "promptTokens": 1162,
+      "generatedTokens": 28,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 7,
+        "prompt_ms": 153.16,
+        "prompt_per_token_ms": 21.88,
+        "prompt_per_second": 45.70383912248629,
+        "predicted_n": 28,
+        "predicted_ms": 760.876,
+        "predicted_per_token_ms": 28.180592592592593,
+        "predicted_per_second": 35.485414180497216
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Why did it fail? please",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 664,
+      "promptTokens": 1166,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 219.641,
+        "prompt_per_token_ms": 19.967363636363636,
+        "prompt_per_second": 50.08172426823772,
+        "predicted_n": 17,
+        "predicted_ms": 441.174,
+        "predicted_per_token_ms": 27.573375,
+        "predicted_per_second": 36.26686976113733
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it on top of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"balloon\", \"relation\": \"above\", \"anchor\": null}}\n</tool_call>",
+      "ok": true,
+      "strict": false,
+      "elapsedMs": 1079,
+      "promptTokens": 1167,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 233.866,
+        "prompt_per_token_ms": 19.488833333333336,
+        "prompt_per_second": 51.31143475323475,
+        "predicted_n": 31,
+        "predicted_ms": 841.609,
+        "predicted_per_token_ms": 28.053633333333334,
+        "predicted_per_second": 35.64600663728643
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Okay so put the ramp below the candle.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"below\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1221,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 275.757,
+        "prompt_per_token_ms": 19.696928571428572,
+        "prompt_per_second": 50.769336771142704,
+        "predicted_n": 33,
+        "predicted_ms": 941.545,
+        "predicted_per_token_ms": 29.42328125,
+        "predicted_per_second": 33.98669208588012
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Test the setup go",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"run\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 580,
+      "promptTokens": 1164,
+      "generatedTokens": 15,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 178.803,
+        "prompt_per_token_ms": 19.867,
+        "prompt_per_second": 50.334725927417324,
+        "predicted_n": 15,
+        "predicted_ms": 398.364,
+        "predicted_per_token_ms": 28.454571428571427,
+        "predicted_per_second": 35.14373788796176
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the scissors left of the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"scissors\", \"relation\": \"left of\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1215,
+      "promptTokens": 1170,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 15,
+        "prompt_ms": 298.221,
+        "prompt_per_token_ms": 19.8814,
+        "prompt_per_second": 50.29826873359019,
+        "predicted_n": 34,
+        "predicted_ms": 913.249,
+        "predicted_per_token_ms": 27.674212121212122,
+        "predicted_per_second": 36.13472338869246
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Don't run it yet!",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 666,
+      "promptTokens": 1166,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 222.299,
+        "prompt_per_token_ms": 20.209,
+        "prompt_per_second": 49.48290365678658,
+        "predicted_n": 17,
+        "predicted_ms": 441.085,
+        "predicted_per_token_ms": 27.5678125,
+        "predicted_per_second": 36.274187514878086
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "try it?",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"above\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1019,
+      "promptTokens": 1163,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 157.806,
+        "prompt_per_token_ms": 19.72575,
+        "prompt_per_second": 50.69515734509461,
+        "predicted_n": 32,
+        "predicted_ms": 858.349,
+        "predicted_per_token_ms": 27.68867741935484,
+        "predicted_per_second": 36.11584565252595
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "UH ADD A TRAMPOLINE OVER THE SCISSORS.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"above\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1166,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 276.942,
+        "prompt_per_token_ms": 19.78157142857143,
+        "prompt_per_second": 50.552101161976154,
+        "predicted_n": 33,
+        "predicted_ms": 886.239,
+        "predicted_per_token_ms": 27.69496875,
+        "predicted_per_second": 36.107641392446055
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "um drop the ramp to the left of the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"left of\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1226,
+      "promptTokens": 1171,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 16,
+        "prompt_ms": 309.069,
+        "prompt_per_token_ms": 19.3168125,
+        "prompt_per_second": 51.768375346605445,
+        "predicted_n": 34,
+        "predicted_ms": 914.606,
+        "predicted_per_token_ms": 27.715333333333334,
+        "predicted_per_second": 36.08111033603541
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the balloon right of the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"right of\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": \"right of\", \"anchor\": null}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1081,
+      "promptTokens": 1169,
+      "generatedTokens": 30,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 274.726,
+        "prompt_per_token_ms": 19.623285714285714,
+        "prompt_per_second": 50.959865465955176,
+        "predicted_n": 30,
+        "predicted_ms": 803.053,
+        "predicted_per_token_ms": 27.69148275862069,
+        "predicted_per_second": 36.112186866869315
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ADD A CANDLE ON THE SCISSORS",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"above\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1112,
+      "promptTokens": 1166,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 220.515,
+        "prompt_per_token_ms": 20.046818181818182,
+        "prompt_per_second": 49.88322789832891,
+        "predicted_n": 33,
+        "predicted_ms": 888.408,
+        "predicted_per_token_ms": 27.76275,
+        "predicted_per_second": 36.01948654221934
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Go now",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"run\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 534,
+      "promptTokens": 1162,
+      "generatedTokens": 15,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 7,
+        "prompt_ms": 144.814,
+        "prompt_per_token_ms": 20.687714285714286,
+        "prompt_per_second": 48.33786788570166,
+        "predicted_n": 15,
+        "predicted_ms": 385.727,
+        "predicted_per_token_ms": 27.55192857142857,
+        "predicted_per_second": 36.295099902262486
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Candle to the left of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"left of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1166,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 275.499,
+        "prompt_per_token_ms": 22.958250000000003,
+        "prompt_per_second": 43.55732688684895,
+        "predicted_n": 33,
+        "predicted_ms": 886.971,
+        "predicted_per_token_ms": 27.71784375,
+        "predicted_per_second": 36.077842454826595
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "RUN IT.",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"run\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 545,
+      "promptTokens": 1163,
+      "generatedTokens": 15,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 157.165,
+        "prompt_per_token_ms": 19.645625,
+        "prompt_per_second": 50.90191836604842,
+        "predicted_n": 15,
+        "predicted_ms": 384.165,
+        "predicted_per_token_ms": 27.440357142857145,
+        "predicted_per_second": 36.44267437168924
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the candle to the left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"left of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1272,
+      "promptTokens": 1171,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 16,
+        "prompt_ms": 343.679,
+        "prompt_per_token_ms": 21.4799375,
+        "prompt_per_second": 46.55507028360767,
+        "predicted_n": 34,
+        "predicted_ms": 924.756,
+        "predicted_per_token_ms": 28.02290909090909,
+        "predicted_per_second": 35.685088823430185
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a balloon right of the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"right of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"balloon\", \"relation\": \"right of\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1203,
+      "promptTokens": 1167,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 235.104,
+        "prompt_per_token_ms": 19.592000000000002,
+        "prompt_per_second": 51.04124132298897,
+        "predicted_n": 34,
+        "predicted_ms": 964.925,
+        "predicted_per_token_ms": 29.240151515151513,
+        "predicted_per_second": 34.1995491877607
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "fan over ramp please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"above\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"above\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1045,
+      "promptTokens": 1164,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 181.875,
+        "prompt_per_token_ms": 20.208333333333332,
+        "prompt_per_second": 49.48453608247423,
+        "predicted_n": 32,
+        "predicted_ms": 860.207,
+        "predicted_per_token_ms": 27.748612903225805,
+        "predicted_per_second": 36.0378374042527
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Drop the trampoline right of the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"right of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"candle\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 822,
+      "promptTokens": 1168,
+      "generatedTokens": 20,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 256.772,
+        "prompt_per_token_ms": 19.751692307692306,
+        "prompt_per_second": 50.62857320891686,
+        "predicted_n": 20,
+        "predicted_ms": 562.324,
+        "predicted_per_token_ms": 29.595999999999997,
+        "predicted_per_second": 33.788349776996895
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PLACE CANDLE ON TOP OF TRAMPOLINE",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"above\", \"anchor\": \"trampoline\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1119,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 232.884,
+        "prompt_per_token_ms": 19.407,
+        "prompt_per_second": 51.527799247694134,
+        "predicted_n": 33,
+        "predicted_ms": 883.261,
+        "predicted_per_token_ms": 27.60190625,
+        "predicted_per_second": 36.22938180220795
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "don't remove anything go",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 685,
+      "promptTokens": 1165,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 199.344,
+        "prompt_per_token_ms": 19.9344,
+        "prompt_per_second": 50.1645396901838,
+        "predicted_n": 17,
+        "predicted_ms": 482.21,
+        "predicted_per_token_ms": 30.138125,
+        "predicted_per_second": 33.18056448435329
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the ramp somewhere please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"above\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1057,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 199.478,
+        "prompt_per_token_ms": 19.9478,
+        "prompt_per_second": 50.13084149630536,
+        "predicted_n": 32,
+        "predicted_ms": 854.868,
+        "predicted_per_token_ms": 27.576387096774194,
+        "predicted_per_second": 36.26290842562828
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the trampoline left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"left of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1200,
+      "promptTokens": 1168,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1157,
+        "prompt_n": 11,
+        "prompt_ms": 222.582,
+        "prompt_per_token_ms": 20.234727272727273,
+        "prompt_per_second": 49.41998903774788,
+        "predicted_n": 34,
+        "predicted_ms": 974.244,
+        "predicted_per_token_ms": 29.522545454545455,
+        "predicted_per_second": 33.87241799795534
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the trampoline underneath the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"below\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1069,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1159,
+        "prompt_n": 8,
+        "prompt_ms": 160.363,
+        "prompt_per_token_ms": 20.045375,
+        "prompt_per_second": 49.88681927876131,
+        "predicted_n": 33,
+        "predicted_ms": 906.131,
+        "predicted_per_token_ms": 28.31659375,
+        "predicted_per_second": 35.314982050056784
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "uh no trampoline",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"trampoline\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 667,
+      "promptTokens": 1164,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 179.679,
+        "prompt_per_token_ms": 19.964333333333332,
+        "prompt_per_second": 50.089325964636934,
+        "predicted_n": 17,
+        "predicted_ms": 484.207,
+        "predicted_per_token_ms": 30.2629375,
+        "predicted_per_second": 33.0437189053442
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "balloon to the left of scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"balloon\", \"relation\": \"left of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1153,
+      "promptTokens": 1167,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 234.968,
+        "prompt_per_token_ms": 19.580666666666666,
+        "prompt_per_second": 51.070784106771995,
+        "predicted_n": 34,
+        "predicted_ms": 914.726,
+        "predicted_per_token_ms": 27.718969696969697,
+        "predicted_per_second": 36.07637696971552
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the bucket below the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"below\", \"anchor\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1143,
+      "promptTokens": 1166,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 219.993,
+        "prompt_per_token_ms": 19.999363636363636,
+        "prompt_per_second": 50.00159095971236,
+        "predicted_n": 31,
+        "predicted_ms": 920.019,
+        "predicted_per_token_ms": 30.6673,
+        "predicted_per_second": 32.60802222562795
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place trampoline above balloon!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"above\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1115,
+      "promptTokens": 1166,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 221.676,
+        "prompt_per_token_ms": 20.152363636363635,
+        "prompt_per_second": 49.62197080423682,
+        "predicted_n": 33,
+        "predicted_ms": 889.834,
+        "predicted_per_token_ms": 27.8073125,
+        "predicted_per_second": 35.96176365479404
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place the scissors?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 610,
+      "promptTokens": 1164,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1156,
+        "prompt_n": 8,
+        "prompt_ms": 159.27,
+        "prompt_per_token_ms": 19.90875,
+        "prompt_per_second": 50.229170590820615,
+        "predicted_n": 17,
+        "predicted_ms": 446.762,
+        "predicted_per_token_ms": 27.922625,
+        "predicted_per_second": 35.81325179849674
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the balloon under the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"below\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"balloon\", \"relation\": \"below\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1219,
+      "promptTokens": 1168,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 254.611,
+        "prompt_per_token_ms": 19.585461538461537,
+        "prompt_per_second": 51.05828106405458,
+        "predicted_n": 33,
+        "predicted_ms": 961.251,
+        "predicted_per_token_ms": 30.03909375,
+        "predicted_per_second": 33.289952364158786
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the candle above the bucket.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"above\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1107,
+      "promptTokens": 1167,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 235.427,
+        "prompt_per_token_ms": 19.618916666666667,
+        "prompt_per_second": 50.97121400688961,
+        "predicted_n": 32,
+        "predicted_ms": 868.323,
+        "predicted_per_token_ms": 28.01041935483871,
+        "predicted_per_second": 35.701000664499276
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Remove the candle go",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 708,
+      "promptTokens": 1164,
+      "generatedTokens": 20,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 179.872,
+        "prompt_per_token_ms": 19.98577777777778,
+        "prompt_per_second": 50.035580857498665,
+        "predicted_n": 20,
+        "predicted_ms": 524.721,
+        "predicted_per_token_ms": 27.616894736842106,
+        "predicted_per_second": 36.20971906975326
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the ball to the right of the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"right of\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1210,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 274.952,
+        "prompt_per_token_ms": 19.63942857142857,
+        "prompt_per_second": 50.91797841077715,
+        "predicted_n": 33,
+        "predicted_ms": 932.172,
+        "predicted_per_token_ms": 29.130375,
+        "predicted_per_second": 34.328428659088665
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "UH WAIT.",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"right of\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1056,
+      "promptTokens": 1163,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 158.113,
+        "prompt_per_token_ms": 19.764125,
+        "prompt_per_second": 50.596725126966156,
+        "predicted_n": 33,
+        "predicted_ms": 894.927,
+        "predicted_per_token_ms": 27.96646875,
+        "predicted_per_second": 35.75710644555366
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "drop the bucket under the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"below\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1135,
+      "promptTokens": 1166,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 220.396,
+        "prompt_per_token_ms": 20.035999999999998,
+        "prompt_per_second": 49.91016170892394,
+        "predicted_n": 32,
+        "predicted_ms": 910.629,
+        "predicted_per_token_ms": 29.375129032258066,
+        "predicted_per_second": 34.042403657252294
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place balloon under ball.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"below\",\"anchor\":\"ball\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"below\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1070,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 198.999,
+        "prompt_per_token_ms": 19.8999,
+        "prompt_per_second": 50.25150880155177,
+        "predicted_n": 32,
+        "predicted_ms": 867.145,
+        "predicted_per_token_ms": 27.97241935483871,
+        "predicted_per_second": 35.74949979530528
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place ramp to the right of scissors now",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"right of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"right of\", \"anchor\": \"scissors\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1214,
+      "promptTokens": 1168,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1156,
+        "prompt_n": 12,
+        "prompt_ms": 235.25,
+        "prompt_per_token_ms": 19.604166666666668,
+        "prompt_per_second": 51.00956429330499,
+        "predicted_n": 34,
+        "predicted_ms": 975.943,
+        "predicted_per_token_ms": 29.574030303030302,
+        "predicted_per_second": 33.81345017075792
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "okay so add a ball on the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"above\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1151,
+      "promptTokens": 1168,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 254.113,
+        "prompt_per_token_ms": 19.547153846153847,
+        "prompt_per_second": 51.15834294191954,
+        "predicted_n": 31,
+        "predicted_ms": 894.274,
+        "predicted_per_token_ms": 29.80913333333333,
+        "predicted_per_second": 33.54676530906635
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the bucket to the left of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"left of\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1277,
+      "promptTokens": 1171,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 16,
+        "prompt_ms": 311.068,
+        "prompt_per_token_ms": 19.44175,
+        "prompt_per_second": 51.43569894685407,
+        "predicted_n": 33,
+        "predicted_ms": 962.933,
+        "predicted_per_token_ms": 30.09165625,
+        "predicted_per_second": 33.23180325110885
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "delete the candle go",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 717,
+      "promptTokens": 1164,
+      "generatedTokens": 20,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 179.636,
+        "prompt_per_token_ms": 19.959555555555553,
+        "prompt_per_second": 50.10131599456679,
+        "predicted_n": 20,
+        "predicted_ms": 533.392,
+        "predicted_per_token_ms": 28.07326315789474,
+        "predicted_per_second": 35.621081681015085
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a scissors left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": \"left of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1137,
+      "promptTokens": 1167,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 235.292,
+        "prompt_per_token_ms": 19.607666666666667,
+        "prompt_per_second": 51.00045900413103,
+        "predicted_n": 31,
+        "predicted_ms": 897.843,
+        "predicted_per_token_ms": 29.928099999999997,
+        "predicted_per_second": 33.41341414924435
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Drop the trampoline underneath the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"trampoline\", \"relation\": \"below\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1138,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 234.618,
+        "prompt_per_token_ms": 19.5515,
+        "prompt_per_second": 51.146970820653145,
+        "predicted_n": 33,
+        "predicted_ms": 899.666,
+        "predicted_per_token_ms": 28.1145625,
+        "predicted_per_second": 35.56875551593591
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it over the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"above\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1108,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 201.331,
+        "prompt_per_token_ms": 20.1331,
+        "prompt_per_second": 49.66944981150444,
+        "predicted_n": 32,
+        "predicted_ms": 902.888,
+        "predicted_per_token_ms": 29.125419354838712,
+        "predicted_per_second": 34.33426958825458
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place scissors right of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"right of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"scissors\", \"relation\": \"right of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1131,
+      "promptTokens": 1165,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 200.733,
+        "prompt_per_token_ms": 20.0733,
+        "prompt_per_second": 49.81741915878306,
+        "predicted_n": 33,
+        "predicted_ms": 927.305,
+        "predicted_per_token_ms": 28.97828125,
+        "predicted_per_second": 34.50860288686031
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "candle left of ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"left of\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1166,
+      "promptTokens": 1165,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 200.862,
+        "prompt_per_token_ms": 20.086199999999998,
+        "prompt_per_second": 49.785424819029984,
+        "predicted_n": 34,
+        "predicted_ms": 962.149,
+        "predicted_per_token_ms": 29.156030303030303,
+        "predicted_per_second": 34.29822200095827
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the ramp somewhere!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"above\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1112,
+      "promptTokens": 1165,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 200.105,
+        "prompt_per_token_ms": 20.0105,
+        "prompt_per_second": 49.97376377401864,
+        "predicted_n": 32,
+        "predicted_ms": 908.423,
+        "predicted_per_token_ms": 29.303967741935484,
+        "predicted_per_second": 34.12507169017077
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it above the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": null, \"relation\": \"above\", \"anchor\": null}}\n</tool_call>",
+      "ok": true,
+      "strict": false,
+      "elapsedMs": 1003,
+      "promptTokens": 1165,
+      "generatedTokens": 29,
+      "timings": {
+        "cache_n": 1156,
+        "prompt_n": 9,
+        "prompt_ms": 179.833,
+        "prompt_per_token_ms": 19.981444444444445,
+        "prompt_per_second": 50.046431967436455,
+        "predicted_n": 29,
+        "predicted_ms": 820.193,
+        "predicted_per_token_ms": 29.292607142857143,
+        "predicted_per_second": 34.138306471769454
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the candle right of the ramp now?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"candle\", \"relation\": \"right of\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1275,
+      "promptTokens": 1171,
+      "generatedTokens": 34,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 16,
+        "prompt_ms": 311.19,
+        "prompt_per_token_ms": 19.449375,
+        "prompt_per_second": 51.415533918185034,
+        "predicted_n": 34,
+        "predicted_ms": 960.806,
+        "predicted_per_token_ms": 29.115333333333336,
+        "predicted_per_second": 34.34616353353331
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "hold on please",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 605,
+      "promptTokens": 1163,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 158.488,
+        "prompt_per_token_ms": 19.811,
+        "prompt_per_second": 50.47700772298218,
+        "predicted_n": 17,
+        "predicted_ms": 443.213,
+        "predicted_per_token_ms": 27.7008125,
+        "predicted_per_second": 36.10002414189114
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ADD A RAMP TO THE RIGHT OF THE BUCKET",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"right of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"right of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1241,
+      "promptTokens": 1169,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 14,
+        "prompt_ms": 276.524,
+        "prompt_per_token_ms": 19.751714285714286,
+        "prompt_per_second": 50.62851687376141,
+        "predicted_n": 33,
+        "predicted_ms": 961.469,
+        "predicted_per_token_ms": 30.04590625,
+        "predicted_per_second": 33.28240432088814
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "um delete the balloon",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"balloon\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"balloon\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 792,
+      "promptTokens": 1164,
+      "generatedTokens": 20,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 179.891,
+        "prompt_per_token_ms": 19.98788888888889,
+        "prompt_per_second": 50.03029612376384,
+        "predicted_n": 20,
+        "predicted_ms": 608.996,
+        "predicted_per_token_ms": 32.05242105263158,
+        "predicted_per_second": 31.198891289926372
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "alright what part should I use?",
+      "expected": "<no_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"above\", \"anchor\": \"ramp\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1241,
+      "promptTokens": 1168,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 265.505,
+        "prompt_per_token_ms": 20.423461538461538,
+        "prompt_per_second": 48.963296359767234,
+        "predicted_n": 32,
+        "predicted_ms": 970.942,
+        "predicted_per_token_ms": 31.320709677419355,
+        "predicted_per_second": 31.927756755810336
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put it on top of the bucket now",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"above\", \"anchor\": \"balloon\"}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1606,
+      "promptTokens": 1168,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 13,
+        "prompt_ms": 333.118,
+        "prompt_per_token_ms": 25.62446153846154,
+        "prompt_per_second": 39.02521028584466,
+        "predicted_n": 32,
+        "predicted_ms": 1267.548,
+        "predicted_per_token_ms": 40.88864516129032,
+        "predicted_per_second": 24.456667518705405
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Uh go?",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 670,
+      "promptTokens": 1163,
+      "generatedTokens": 17,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 168.951,
+        "prompt_per_token_ms": 21.118875,
+        "prompt_per_second": 47.35100709673219,
+        "predicted_n": 17,
+        "predicted_ms": 497.635,
+        "predicted_per_token_ms": 31.1021875,
+        "predicted_per_second": 32.15207933525576
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "remove the fan now!",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"remove\", \"arguments\": {\"part\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 708,
+      "promptTokens": 1165,
+      "generatedTokens": 19,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 10,
+        "prompt_ms": 200.78,
+        "prompt_per_token_ms": 20.078,
+        "prompt_per_second": 49.80575754557226,
+        "predicted_n": 19,
+        "predicted_ms": 504.283,
+        "predicted_per_token_ms": 28.015722222222223,
+        "predicted_per_second": 35.69424311348985
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Ok can you put the ramp left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"left of\", \"anchor\": \"bucket\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1252,
+      "promptTokens": 1170,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 15,
+        "prompt_ms": 344.746,
+        "prompt_per_token_ms": 22.983066666666666,
+        "prompt_per_second": 43.510294535687144,
+        "predicted_n": 33,
+        "predicted_ms": 904.251,
+        "predicted_per_token_ms": 28.25784375,
+        "predicted_per_second": 35.38840432579008
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "fan above bucket?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": \"above\", \"anchor\": null}}\n</tool_call>",
+      "ok": false,
+      "strict": false,
+      "elapsedMs": 1035,
+      "promptTokens": 1164,
+      "generatedTokens": 30,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 9,
+        "prompt_ms": 179.195,
+        "prompt_per_token_ms": 19.910555555555554,
+        "prompt_per_second": 50.22461564217752,
+        "predicted_n": 30,
+        "predicted_ms": 852.557,
+        "predicted_per_token_ms": 29.39851724137931,
+        "predicted_per_second": 34.01532096974161
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Add a ramp above the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ramp\", \"relation\": \"above\", \"anchor\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1144,
+      "promptTokens": 1166,
+      "generatedTokens": 32,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 11,
+        "prompt_ms": 222.82,
+        "prompt_per_token_ms": 20.256363636363634,
+        "prompt_per_second": 49.36720222601203,
+        "predicted_n": 32,
+        "predicted_ms": 917.867,
+        "predicted_per_token_ms": 29.608612903225804,
+        "predicted_per_second": 33.773956357511494
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "bucket to the left of candle?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"bucket\", \"relation\": \"left of\", \"anchor\": \"candle\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 1119,
+      "promptTokens": 1167,
+      "generatedTokens": 33,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 12,
+        "prompt_ms": 234.105,
+        "prompt_per_token_ms": 19.50875,
+        "prompt_per_second": 51.259050426090866,
+        "predicted_n": 33,
+        "predicted_ms": 882.33,
+        "predicted_per_token_ms": 27.5728125,
+        "predicted_per_second": 36.2676096245169
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ball under fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"ball\", \"relation\": \"below\", \"anchor\": \"fan\"}}\n</tool_call>",
+      "ok": true,
+      "strict": true,
+      "elapsedMs": 994,
+      "promptTokens": 1163,
+      "generatedTokens": 31,
+      "timings": {
+        "cache_n": 1155,
+        "prompt_n": 8,
+        "prompt_ms": 157.063,
+        "prompt_per_token_ms": 19.632875,
+        "prompt_per_second": 50.934975137365264,
+        "predicted_n": 31,
+        "predicted_ms": 834.351,
+        "predicted_per_token_ms": 27.8117,
+        "predicted_per_second": 35.9560904223762
+      }
+    }
+  ]
+}

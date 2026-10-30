@@ -1,0 +1,4784 @@
+{
+  "model": "hf/shortlist/granite-4.0-350m-Q4_K_M.gguf",
+  "lora": null,
+  "split": "validation",
+  "variant": "g-word-references",
+  "shots": 10,
+  "constrain": true,
+  "flags": [
+    "-m",
+    "hf/shortlist/granite-4.0-350m-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8712",
+    "-ngl",
+    "0",
+    "-t",
+    "1",
+    "-tb",
+    "1",
+    "-c",
+    "2048",
+    "-b",
+    "128",
+    "-ub",
+    "128",
+    "-np",
+    "1",
+    "--no-warmup",
+    "--jinja"
+  ],
+  "examples": {
+    "tanks-commands": [
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "thanks!"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Move over"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":null,\"distance\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "fire at angle 18."
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":18,\"power\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Set my shot to sixty five degrees at 68 power"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":65,\"power\":68}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "play again"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"new_match\",\"arguments\":{}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "shift left by 88"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":88}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "never mind"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "GO LEFT"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Shoot at 34 degrees?"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":34,\"power\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "tanks-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Tiny Tanks commands. Tools: fire(angle 0-90, power 0-100); move(direction, distance 0-100); new_match(). Reply with one <tool_call>{json}</tool_call> using only values the player said, a short question if a required value is missing or out of range, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "okay so power 38 angle fifty nine"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":59,\"power\":38}}\n</tool_call>"
+          }
+        ]
+      }
+    ],
+    "machine-commands": [
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Put the bucket under the trampoline"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"trampoline\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "put the trampoline over the balloon"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "add a bucket to the left of the candle"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"candle\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "get rid of the scissors"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"scissors\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Lol"
+          },
+          {
+            "role": "assistant",
+            "content": "<no_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "Put it over the scissors"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "let's see it"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "can you put the bucket right of the trampoline"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"right of\",\"anchor\":\"trampoline\"}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "ok place the balloon"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":null,\"anchor\":null}}\n</tool_call>"
+          }
+        ]
+      },
+      {
+        "task": "machine-commands",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Incredible Machine commands. Tools: place(part, relation: above|below|left of|right of, anchor); remove(part); run(). Reply with one <tool_call>{json}</tool_call>, a short question if a required value is missing, or <no_call> if it is not a command."
+          },
+          {
+            "role": "user",
+            "content": "add a part"
+          },
+          {
+            "role": "assistant",
+            "content": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":null,\"anchor\":null}}\n</tool_call>"
+          }
+        ]
+      }
+    ],
+    "opponent": [
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 420 px right, 40 px lower. Wind: 1 right (behind you).\nClosest short: angle 50, power 59 -> 39 px short\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Still short by 39; adding power.\nShot: angle 50, power 62"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 420 px left, 24 px higher. Wind: calm.\nNo shots yet.\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: No data yet; starting with a safe guess.\nShot: angle 55, power 73"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 542 px left, 78 px higher. Wind: 1 left (behind you).\nClosest short: angle 40, power 79 -> 35 px short\nClosest long: angle 40, power 86 -> 87 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 35 short at 79, 87 long at 86, so in between.\nShot: angle 40, power 81"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 366 px left, 54 px lower. Wind: 1 left (behind you).\nClosest long: angle 55, power 61 -> 27 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Overshot by 27; easing off.\nShot: angle 55, power 59"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 500 px right, 13 px lower. Wind: 3 left (against you).\nClosest short: angle 55, power 73 -> 7 px short\nClosest long: angle 55, power 75 -> 20 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 7 short at 73, 20 long at 75, so in between.\nShot: angle 55, power 74"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 271 px left, 39 px higher. Wind: calm.\nClosest long: angle 45, power 57 -> 9 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: Overshot by 9; easing off.\nShot: angle 45, power 56"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 312 px left, 29 px lower. Wind: 1 right (against you).\nClosest short: angle 55, power 55 -> 11 px short\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 11 short at power 55, so more power.\nShot: angle 55, power 56"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 478 px right, 71 px higher. Wind: calm.\nClosest long: angle 55, power 77 -> 30 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 30 long at power 77, so less power.\nShot: angle 55, power 75"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 502 px right, 52 px lower. Wind: 1 right (behind you).\nClosest short: angle 40, power 66 -> 10 px short\nClosest long: angle 40, power 77 -> 150 px long\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: 10 short at 66, 150 long at 77, so in between.\nShot: angle 40, power 67"
+          }
+        ]
+      },
+      {
+        "task": "opponent",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the Tiny Tanks AI gunner. Read your notebook and reply with exactly two lines:\nThought: <one short sentence about what to change>\nShot: angle <0-90>, power <0-100>"
+          },
+          {
+            "role": "user",
+            "content": "Notebook:\nTarget: 448 px right, 54 px lower. Wind: calm.\nNo shots yet.\nYour next shot?"
+          },
+          {
+            "role": "assistant",
+            "content": "Thought: No data yet; starting with a safe guess.\nShot: angle 40, power 74"
+          }
+        ]
+      }
+    ],
+    "puzzle": [
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 8 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":1,\"y\":10},{\"part\":\"bucket\",\"x\":18,\"y\":0}],\"bin\":[\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 39 of the campaign: hard, 7 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":6,\"y\":11},{\"part\":\"scissors\",\"x\":15,\"y\":2},{\"part\":\"bucket\",\"x\":3,\"y\":2}],\"bin\":[\"ramp\",\"ball\",\"fan\",\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 12 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":4,\"y\":8},{\"part\":\"scissors\",\"x\":16,\"y\":1},{\"part\":\"ball\",\"x\":12,\"y\":4}],\"bin\":[\"fan\",\"candle\",\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 4 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":0,\"y\":8},{\"part\":\"scissors\",\"x\":19,\"y\":0}],\"bin\":[\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 39 of the campaign: hard, 8 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Pop the balloon.\",\"fixed\":[{\"part\":\"balloon\",\"x\":6,\"y\":9},{\"part\":\"scissors\",\"x\":17,\"y\":0},{\"part\":\"fan\",\"x\":0,\"y\":5},{\"part\":\"fan\",\"x\":17,\"y\":5}],\"bin\":[\"trampoline\",\"fan\",\"candle\",\"ball\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 19 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":4,\"y\":9},{\"part\":\"fan\",\"x\":20,\"y\":3},{\"part\":\"trampoline\",\"x\":20,\"y\":10}],\"bin\":[\"ramp\",\"balloon\",\"trampoline\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 6 of the campaign: easy, 4 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":1,\"y\":9},{\"part\":\"bucket\",\"x\":19,\"y\":3}],\"bin\":[\"ramp\",\"fan\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 26 of the campaign: hard, 7 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Get the ball into the bucket.\",\"fixed\":[{\"part\":\"ball\",\"x\":5,\"y\":8},{\"part\":\"bucket\",\"x\":14,\"y\":3},{\"part\":\"trampoline\",\"x\":2,\"y\":10}],\"bin\":[\"ramp\",\"trampoline\",\"balloon\",\"trampoline\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 22 of the campaign: medium, 6 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":3,\"y\":10},{\"part\":\"fan\",\"x\":15,\"y\":0},{\"part\":\"bucket\",\"x\":17,\"y\":1}],\"bin\":[\"scissors\",\"trampoline\",\"ramp\"]}"
+          }
+        ]
+      },
+      {
+        "task": "puzzle",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Design the next Rube Goldberg puzzle. Allowed parts: ball, ramp, bucket, balloon, fan, candle, trampoline, scissors. Output only JSON: {\"goal\": string, \"fixed\": [{\"part\": string, \"x\": 0-20, \"y\": 0-12}], \"bin\": [string]}"
+          },
+          {
+            "role": "user",
+            "content": "Puzzle 5 of the campaign: easy, 3 parts in total."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"goal\":\"Blow out the candle.\",\"fixed\":[{\"part\":\"candle\",\"x\":3,\"y\":10},{\"part\":\"fan\",\"x\":17,\"y\":2}],\"bin\":[\"trampoline\"]}"
+          }
+        ]
+      }
+    ]
+  },
+  "score": {
+    "tanks-commands": {
+      "n": 80,
+      "promptTokens": 33331,
+      "ms": 26437,
+      "strict": 17,
+      "ok": 17
+    },
+    "machine-commands": {
+      "n": 85,
+      "promptTokens": 44708,
+      "ms": 38982,
+      "strict": 18,
+      "ok": 18
+    }
+  },
+  "records": [
+    {
+      "task": "tanks-commands",
+      "input": "Try angle twenty seven with power 63",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":27,\"power\":63}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 2671,
+      "promptTokens": 423,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 423,
+        "prompt_ms": 2564.734,
+        "prompt_per_token_ms": 6.063200945626478,
+        "prompt_per_second": 164.92938448977557,
+        "predicted_n": 6,
+        "predicted_ms": 102.209,
+        "predicted_per_token_ms": 20.4418,
+        "predicted_per_second": 48.919371092565235
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Shoot at twenty three power.",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":23}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 288,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 188.095,
+        "prompt_per_token_ms": 10.449722222222222,
+        "prompt_per_second": 95.69632366623249,
+        "predicted_n": 6,
+        "predicted_ms": 97.245,
+        "predicted_per_token_ms": 19.449,
+        "predicted_per_second": 51.41652527122217
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Alright ha",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 142,
+      "promptTokens": 408,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 11,
+        "prompt_ms": 120.545,
+        "prompt_per_token_ms": 10.958636363636364,
+        "prompt_per_second": 91.2522294578788,
+        "predicted_n": 2,
+        "predicted_ms": 18.625,
+        "predicted_per_token_ms": 18.625,
+        "predicted_per_second": 53.691275167785236
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire at seventy three degrees with 48 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":73,\"power\":48}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 460,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 355.717,
+        "prompt_per_token_ms": 11.857233333333333,
+        "prompt_per_second": 84.33670586449341,
+        "predicted_n": 6,
+        "predicted_ms": 102.008,
+        "predicted_per_token_ms": 20.4016,
+        "predicted_per_second": 49.015763469531805
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Fire at twenty five degrees with 0 power.",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":25,\"power\":0}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 337,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 405,
+        "prompt_n": 22,
+        "prompt_ms": 230.574,
+        "prompt_per_token_ms": 10.480636363636364,
+        "prompt_per_second": 95.41405362269813,
+        "predicted_n": 6,
+        "predicted_ms": 104.089,
+        "predicted_per_token_ms": 20.8178,
+        "predicted_per_second": 48.03581550403982
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "TRY ANGLE EIGHTY NINE WITH POWER 83 PLEASE",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":89,\"power\":83}}\n</tool_call>",
+      "output": "move 5 6",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 5 is not a direction",
+      "elapsedMs": 405,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 308.503,
+        "prompt_per_token_ms": 10.283433333333333,
+        "prompt_per_second": 97.24378693237992,
+        "predicted_n": 6,
+        "predicted_ms": 93.781,
+        "predicted_per_token_ms": 18.7562,
+        "predicted_per_second": 53.315703607340495
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Fire!",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":null}}\n</tool_call>",
+      "output": "fire 0 0",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 0 is not a number",
+      "elapsedMs": 181,
+      "promptTokens": 403,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 6,
+        "prompt_ms": 69.01,
+        "prompt_per_token_ms": 11.501666666666667,
+        "prompt_per_second": 86.9439211708448,
+        "predicted_n": 6,
+        "predicted_ms": 110.29,
+        "predicted_per_token_ms": 22.058,
+        "predicted_per_second": 45.33502584096473
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "sixty nine and thirty nine!",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":69,\"power\":39}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 261,
+      "promptTokens": 411,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 149.315,
+        "prompt_per_token_ms": 10.665357142857143,
+        "prompt_per_second": 93.76151089977564,
+        "predicted_n": 6,
+        "predicted_ms": 110.405,
+        "predicted_per_token_ms": 22.081,
+        "predicted_per_second": 45.28780399438431
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "how do I play?.",
+      "expected": "<no_call>",
+      "output": "new_match",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 215,
+      "promptTokens": 414,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 17,
+        "prompt_ms": 175.068,
+        "prompt_per_token_ms": 10.298117647058824,
+        "prompt_per_second": 97.10512486576644,
+        "predicted_n": 3,
+        "predicted_ms": 37.986,
+        "predicted_per_token_ms": 18.993,
+        "predicted_per_second": 52.650976675617336
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "shoot at 14 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":14}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 294,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 189.314,
+        "prompt_per_token_ms": 10.517444444444443,
+        "prompt_per_second": 95.08013142187055,
+        "predicted_n": 6,
+        "predicted_ms": 103.135,
+        "predicted_per_token_ms": 20.627000000000002,
+        "predicted_per_second": 48.48014737964803
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Nice shot!",
+      "expected": "<no_call>",
+      "output": "move 1 0",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 225,
+      "promptTokens": 407,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 396,
+        "prompt_n": 11,
+        "prompt_ms": 120.013,
+        "prompt_per_token_ms": 10.910272727272728,
+        "prompt_per_second": 91.65673718680475,
+        "predicted_n": 6,
+        "predicted_ms": 102.842,
+        "predicted_per_token_ms": 20.5684,
+        "predicted_per_second": 48.61826880068455
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Angle 16, power 189",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":16,\"power\":189}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 302,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 396,
+        "prompt_n": 19,
+        "prompt_ms": 198.675,
+        "prompt_per_token_ms": 10.456578947368422,
+        "prompt_per_second": 95.63357241726438,
+        "predicted_n": 6,
+        "predicted_ms": 101.258,
+        "predicted_per_token_ms": 20.2516,
+        "predicted_per_second": 49.37881451342116
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "um what is the wind?",
+      "expected": "<no_call>",
+      "output": "move 3 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a direction",
+      "elapsedMs": 371,
+      "promptTokens": 419,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 22,
+        "prompt_ms": 268.559,
+        "prompt_per_token_ms": 12.207227272727273,
+        "prompt_per_second": 81.91868453486943,
+        "predicted_n": 6,
+        "predicted_ms": 101.139,
+        "predicted_per_token_ms": 20.2278,
+        "predicted_per_second": 49.436913554612964
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "HI",
+      "expected": "<no_call>",
+      "output": "new_match",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 108,
+      "promptTokens": 403,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 6,
+        "prompt_ms": 69.813,
+        "prompt_per_token_ms": 11.6355,
+        "prompt_per_second": 85.94387864724334,
+        "predicted_n": 3,
+        "predicted_ms": 36.705,
+        "predicted_per_token_ms": 18.3525,
+        "predicted_per_second": 54.48848930663397
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Roll 21 to the right",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":21}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 310,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 214.002,
+        "prompt_per_token_ms": 10.19057142857143,
+        "prompt_per_second": 98.12992401940167,
+        "predicted_n": 6,
+        "predicted_ms": 93.194,
+        "predicted_per_token_ms": 18.6388,
+        "predicted_per_second": 53.65152263021224
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Uh shoot at 75 degrees go",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":75,\"power\":null}}\n</tool_call>",
+      "output": "move 3 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a direction",
+      "elapsedMs": 408,
+      "promptTokens": 423,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 26,
+        "prompt_ms": 303.964,
+        "prompt_per_token_ms": 11.690923076923077,
+        "prompt_per_second": 85.53644510534143,
+        "predicted_n": 6,
+        "predicted_ms": 101.538,
+        "predicted_per_token_ms": 20.3076,
+        "predicted_per_second": 49.24264807264276
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fifty four degrees, 24 percent power please",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":54,\"power\":24}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 373,
+      "promptTokens": 423,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 26,
+        "prompt_ms": 265.813,
+        "prompt_per_token_ms": 10.223576923076923,
+        "prompt_per_second": 97.81312426405029,
+        "predicted_n": 6,
+        "predicted_ms": 105.589,
+        "predicted_per_token_ms": 21.1178,
+        "predicted_per_second": 47.35341749614069
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "roll two to the left",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":2}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 363,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 214.617,
+        "prompt_per_token_ms": 10.219857142857142,
+        "prompt_per_second": 97.84872586980528,
+        "predicted_n": 6,
+        "predicted_ms": 145.433,
+        "predicted_per_token_ms": 29.086599999999997,
+        "predicted_per_second": 34.38009255120915
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "let's go again?",
+      "expected": "<tool_call>\n{\"name\":\"new_match\",\"arguments\":{}}\n</tool_call>",
+      "output": "new_match",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 200,
+      "promptTokens": 412,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 15,
+        "prompt_ms": 160.795,
+        "prompt_per_token_ms": 10.719666666666665,
+        "prompt_per_second": 93.28648278864392,
+        "predicted_n": 3,
+        "predicted_ms": 37.648,
+        "predicted_per_token_ms": 18.824,
+        "predicted_per_second": 53.12367190820229
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "go 72 degrees 78 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":72,\"power\":78}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 332,
+      "promptTokens": 419,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 22,
+        "prompt_ms": 225.641,
+        "prompt_per_token_ms": 10.25640909090909,
+        "prompt_per_second": 97.50001107954671,
+        "predicted_n": 6,
+        "predicted_ms": 104.163,
+        "predicted_per_token_ms": 20.8326,
+        "predicted_per_second": 48.001689659476014
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "BACK UP FORTY THREE TO THE RIGHT",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":43}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 358,
+      "promptTokens": 422,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 25,
+        "prompt_ms": 253.929,
+        "prompt_per_token_ms": 10.15716,
+        "prompt_per_second": 98.45271709808647,
+        "predicted_n": 6,
+        "predicted_ms": 101.78,
+        "predicted_per_token_ms": 20.356,
+        "predicted_per_second": 49.12556494399685
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Shoot eighty three 97",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":83,\"power\":97}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 264,
+      "promptTokens": 411,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 147.911,
+        "prompt_per_token_ms": 10.565071428571429,
+        "prompt_per_second": 94.6515134100912,
+        "predicted_n": 6,
+        "predicted_ms": 113.759,
+        "predicted_per_token_ms": 22.7518,
+        "predicted_per_second": 43.952566390351535
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "go left 58 pixels",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":58}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "move",
+        "arguments": {
+          "direction": "left",
+          "distance": 58
+        }
+      },
+      "elapsedMs": 281,
+      "promptTokens": 414,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 17,
+        "prompt_ms": 176.063,
+        "prompt_per_token_ms": 10.356647058823528,
+        "prompt_per_second": 96.55634630785572,
+        "predicted_n": 6,
+        "predicted_ms": 102.605,
+        "predicted_per_token_ms": 20.521,
+        "predicted_per_second": 48.73056868573656
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Okay so drive right thirty five",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":35}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 321,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 217.371,
+        "prompt_per_token_ms": 10.351,
+        "prompt_per_second": 96.6090232827746,
+        "predicted_n": 6,
+        "predicted_ms": 101.726,
+        "predicted_per_token_ms": 20.3452,
+        "predicted_per_second": 49.1516426478973
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "hit them with 7 power at 54 degrees now",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":54,\"power\":7}}\n</tool_call>",
+      "output": "move 6 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 6 is not a direction",
+      "elapsedMs": 540,
+      "promptTokens": 435,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 38,
+        "prompt_ms": 436.281,
+        "prompt_per_token_ms": 11.481078947368422,
+        "prompt_per_second": 87.09982786323494,
+        "predicted_n": 6,
+        "predicted_ms": 101.743,
+        "predicted_per_token_ms": 20.348599999999998,
+        "predicted_per_second": 49.143430014841314
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "go right 80 pixels go",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":80}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a number",
+      "elapsedMs": 318,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 214.898,
+        "prompt_per_token_ms": 10.233238095238095,
+        "prompt_per_second": 97.72077916034584,
+        "predicted_n": 6,
+        "predicted_ms": 101.321,
+        "predicted_per_token_ms": 20.2642,
+        "predicted_per_second": 49.3481114477749
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Uh move left 56",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":56}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 312,
+      "promptTokens": 414,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 17,
+        "prompt_ms": 216.812,
+        "prompt_per_token_ms": 12.75364705882353,
+        "prompt_per_second": 78.4089441543826,
+        "predicted_n": 6,
+        "predicted_ms": 93.031,
+        "predicted_per_token_ms": 18.6062,
+        "predicted_per_second": 53.745525684986724
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "aim 48 power 17 and fire thanks",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":48,\"power\":17}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 408,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 305.404,
+        "prompt_per_token_ms": 10.180133333333334,
+        "prompt_per_second": 98.23054052992103,
+        "predicted_n": 6,
+        "predicted_ms": 101.456,
+        "predicted_per_token_ms": 20.2912,
+        "predicted_per_second": 49.2824475634758
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "alright lol",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 141,
+      "promptTokens": 408,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 11,
+        "prompt_ms": 120.174,
+        "prompt_per_token_ms": 10.924909090909091,
+        "prompt_per_second": 91.533942450114,
+        "predicted_n": 2,
+        "predicted_ms": 18.335,
+        "predicted_per_token_ms": 18.335,
+        "predicted_per_second": 54.540496318516496
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Try angle 4 with power 41",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":4,\"power\":41}}\n</tool_call>",
+      "output": "move 1 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 369,
+      "promptTokens": 423,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 26,
+        "prompt_ms": 265.546,
+        "prompt_per_token_ms": 10.213307692307692,
+        "prompt_per_second": 97.91147296513599,
+        "predicted_n": 6,
+        "predicted_ms": 101.433,
+        "predicted_per_token_ms": 20.2866,
+        "predicted_per_second": 49.29362239113503
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "uh thanks",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 170,
+      "promptTokens": 407,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 149.358,
+        "prompt_per_token_ms": 14.9358,
+        "prompt_per_second": 66.95322647598387,
+        "predicted_n": 2,
+        "predicted_ms": 18.618,
+        "predicted_per_token_ms": 18.618,
+        "predicted_per_second": 53.711462025996354
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Angle 99, power 29",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":99,\"power\":29}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 281,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 187.416,
+        "prompt_per_token_ms": 10.411999999999999,
+        "prompt_per_second": 96.04302727621975,
+        "predicted_n": 6,
+        "predicted_ms": 92.327,
+        "predicted_per_token_ms": 18.4654,
+        "predicted_per_second": 54.15533917488926
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "move right thirty seven",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":37}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "move",
+        "arguments": {
+          "direction": "right",
+          "distance": 37
+        }
+      },
+      "elapsedMs": 243,
+      "promptTokens": 410,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 13,
+        "prompt_ms": 134.872,
+        "prompt_per_token_ms": 10.374769230769232,
+        "prompt_per_second": 96.38768610237854,
+        "predicted_n": 6,
+        "predicted_ms": 106.724,
+        "predicted_per_token_ms": 21.3448,
+        "predicted_per_second": 46.849818222705295
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "move",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":null,\"distance\":null}}\n</tool_call>",
+      "output": "move 0 null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 0 is not a direction",
+      "elapsedMs": 133,
+      "promptTokens": 403,
+      "generatedTokens": 5,
+      "timings": {
+        "cache_n": 398,
+        "prompt_n": 5,
+        "prompt_ms": 57.213,
+        "prompt_per_token_ms": 11.4426,
+        "prompt_per_second": 87.39272542953523,
+        "predicted_n": 5,
+        "predicted_ms": 73.491,
+        "predicted_per_token_ms": 18.37275,
+        "predicted_per_second": 54.428433413615274
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "launch at angle 44 using power 2",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":44,\"power\":2}}\n</tool_call>",
+      "output": "move 2 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a direction",
+      "elapsedMs": 452,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 308.795,
+        "prompt_per_token_ms": 10.293166666666668,
+        "prompt_per_second": 97.15183212163409,
+        "predicted_n": 6,
+        "predicted_ms": 141.283,
+        "predicted_per_token_ms": 28.2566,
+        "predicted_per_second": 35.389961991180826
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "power 98",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":98}}\n</tool_call>",
+      "output": "move 1 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 220,
+      "promptTokens": 407,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 107.658,
+        "prompt_per_token_ms": 10.7658,
+        "prompt_per_second": 92.88673391666202,
+        "predicted_n": 6,
+        "predicted_ms": 110.193,
+        "predicted_per_token_ms": 22.0386,
+        "predicted_per_second": 45.37493307197372
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "move right 75",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":75}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "move",
+        "arguments": {
+          "direction": "right",
+          "distance": 75
+        }
+      },
+      "elapsedMs": 258,
+      "promptTokens": 410,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 13,
+        "prompt_ms": 135.233,
+        "prompt_per_token_ms": 10.402538461538462,
+        "prompt_per_second": 96.13038237708253,
+        "predicted_n": 6,
+        "predicted_ms": 120.909,
+        "predicted_per_token_ms": 24.181800000000003,
+        "predicted_per_second": 41.35341455143951
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "okay so move left 51",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":51}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 317,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 213.426,
+        "prompt_per_token_ms": 10.163142857142857,
+        "prompt_per_second": 98.3947597762222,
+        "predicted_n": 6,
+        "predicted_ms": 101.692,
+        "predicted_per_token_ms": 20.3384,
+        "predicted_per_second": 49.168076151516345
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Fire at sixty six degrees with thirty four power.",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":66,\"power\":34}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 455,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 350.707,
+        "prompt_per_token_ms": 11.690233333333333,
+        "prompt_per_second": 85.5414919006464,
+        "predicted_n": 6,
+        "predicted_ms": 101.509,
+        "predicted_per_token_ms": 20.3018,
+        "predicted_per_second": 49.256716153247496
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Wait go",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 129,
+      "promptTokens": 407,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 107.619,
+        "prompt_per_token_ms": 10.7619,
+        "prompt_per_second": 92.92039509751996,
+        "predicted_n": 2,
+        "predicted_ms": 19.741,
+        "predicted_per_token_ms": 19.741,
+        "predicted_per_second": 50.65599513702447
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "try angle 10 with power 16!",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":10,\"power\":16}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 387,
+      "promptTokens": 423,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 26,
+        "prompt_ms": 271.96,
+        "prompt_per_token_ms": 10.459999999999999,
+        "prompt_per_second": 95.60229445506693,
+        "predicted_n": 6,
+        "predicted_ms": 113.002,
+        "predicted_per_token_ms": 22.6004,
+        "predicted_per_second": 44.24700447779686
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "UH LAUNCH AT ANGLE SEVENTY FIVE USING POWER 90.",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":75,\"power\":90}}\n</tool_call>",
+      "output": "move 4 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 4 is not a direction",
+      "elapsedMs": 463,
+      "promptTokens": 431,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 34,
+        "prompt_ms": 345.532,
+        "prompt_per_token_ms": 10.16270588235294,
+        "prompt_per_second": 98.39899054212056,
+        "predicted_n": 6,
+        "predicted_ms": 116.191,
+        "predicted_per_token_ms": 23.2382,
+        "predicted_per_second": 43.03259288585174
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "shoot 85 1",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":85,\"power\":1}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 250,
+      "promptTokens": 411,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 147.215,
+        "prompt_per_token_ms": 10.515357142857143,
+        "prompt_per_second": 95.09900485684203,
+        "predicted_n": 6,
+        "predicted_ms": 100.879,
+        "predicted_per_token_ms": 20.175800000000002,
+        "predicted_per_second": 49.564329543314265
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "back up 84 to the right",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":84}}\n</tool_call>",
+      "output": "move 4 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 4 is not a direction",
+      "elapsedMs": 356,
+      "promptTokens": 422,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 25,
+        "prompt_ms": 253.269,
+        "prompt_per_token_ms": 10.13076,
+        "prompt_per_second": 98.7092774875725,
+        "predicted_n": 6,
+        "predicted_ms": 100.93,
+        "predicted_per_token_ms": 20.186,
+        "predicted_per_second": 49.539284652729606
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire with powder 85",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":85}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 303,
+      "promptTokens": 416,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 19,
+        "prompt_ms": 198.035,
+        "prompt_per_token_ms": 10.422894736842105,
+        "prompt_per_second": 95.9426364026561,
+        "predicted_n": 6,
+        "predicted_ms": 102.594,
+        "predicted_per_token_ms": 20.5188,
+        "predicted_per_second": 48.735793516190036
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "roll 3 to the right",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":3}}\n</tool_call>",
+      "output": "move 3 null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a direction",
+      "elapsedMs": 338,
+      "promptTokens": 418,
+      "generatedTokens": 5,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 252.833,
+        "prompt_per_token_ms": 12.039666666666667,
+        "prompt_per_second": 83.05877792851409,
+        "predicted_n": 5,
+        "predicted_ms": 82.607,
+        "predicted_per_token_ms": 20.65175,
+        "predicted_per_second": 48.42204655779776
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "okay so wait thanks",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 207,
+      "promptTokens": 415,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 185.858,
+        "prompt_per_token_ms": 10.325444444444445,
+        "prompt_per_second": 96.84813136910975,
+        "predicted_n": 2,
+        "predicted_ms": 19.283,
+        "predicted_per_token_ms": 19.283,
+        "predicted_per_second": 51.859150547114034
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "15 and 89 now",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":15,\"power\":89}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 281,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 186.51,
+        "prompt_per_token_ms": 10.361666666666666,
+        "prompt_per_second": 96.50957053241115,
+        "predicted_n": 6,
+        "predicted_ms": 91.968,
+        "predicted_per_token_ms": 18.3936,
+        "predicted_per_second": 54.36673625608908
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire with power thirty one",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":31}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 280,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 186.052,
+        "prompt_per_token_ms": 10.336222222222222,
+        "prompt_per_second": 96.74714595919421,
+        "predicted_n": 6,
+        "predicted_ms": 92.603,
+        "predicted_per_token_ms": 18.520599999999998,
+        "predicted_per_second": 53.993931082146375
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "angel 1",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":1,\"power\":null}}\n</tool_call>",
+      "output": "move 1 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 221,
+      "promptTokens": 407,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 107.359,
+        "prompt_per_token_ms": 10.735899999999999,
+        "prompt_per_second": 93.14542795666875,
+        "predicted_n": 6,
+        "predicted_ms": 111.022,
+        "predicted_per_token_ms": 22.2044,
+        "predicted_per_second": 45.036118967411866
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "what is the wind?!",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 244,
+      "promptTokens": 415,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 224.197,
+        "prompt_per_token_ms": 12.455388888888889,
+        "prompt_per_second": 80.28653371811399,
+        "predicted_n": 2,
+        "predicted_ms": 18.325,
+        "predicted_per_token_ms": 18.325,
+        "predicted_per_second": 54.570259208731244
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Alright that was close",
+      "expected": "<no_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 294,
+      "promptTokens": 416,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 19,
+        "prompt_ms": 198.192,
+        "prompt_per_token_ms": 10.431157894736842,
+        "prompt_per_second": 95.86663437474772,
+        "predicted_n": 6,
+        "predicted_ms": 93.121,
+        "predicted_per_token_ms": 18.6242,
+        "predicted_per_second": 53.693581469271166
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Launch at angle 77 using power 65",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":77,\"power\":65}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 410,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 305.212,
+        "prompt_per_token_ms": 10.173733333333333,
+        "prompt_per_second": 98.2923345084728,
+        "predicted_n": 6,
+        "predicted_ms": 102.441,
+        "predicted_per_token_ms": 20.4882,
+        "predicted_per_second": 48.808582501147
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Hey play again",
+      "expected": "<tool_call>\n{\"name\":\"new_match\",\"arguments\":{}}\n</tool_call>",
+      "output": "new_match",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 185,
+      "promptTokens": 411,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 146.431,
+        "prompt_per_token_ms": 10.459357142857144,
+        "prompt_per_second": 95.60817040107628,
+        "predicted_n": 3,
+        "predicted_ms": 37.253,
+        "predicted_per_token_ms": 18.6265,
+        "predicted_per_second": 53.686951386465516
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "LET'S GO AGAIN",
+      "expected": "<tool_call>\n{\"name\":\"new_match\",\"arguments\":{}}\n</tool_call>",
+      "output": "new_match",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 198,
+      "promptTokens": 412,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 15,
+        "prompt_ms": 158.855,
+        "prompt_per_token_ms": 10.590333333333332,
+        "prompt_per_second": 94.4257341600831,
+        "predicted_n": 3,
+        "predicted_ms": 37.162,
+        "predicted_per_token_ms": 18.581,
+        "predicted_per_second": 53.8184166621818
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "roll sixty six to the right",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":66}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 309,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 213.471,
+        "prompt_per_token_ms": 10.165285714285714,
+        "prompt_per_second": 98.37401801649872,
+        "predicted_n": 6,
+        "predicted_ms": 93.381,
+        "predicted_per_token_ms": 18.6762,
+        "predicted_per_second": 53.54408284340497
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Shoot 50 36.",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":50,\"power\":36}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 295,
+      "promptTokens": 411,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 191.413,
+        "prompt_per_token_ms": 13.672357142857143,
+        "prompt_per_second": 73.14027782856962,
+        "predicted_n": 6,
+        "predicted_ms": 101.16,
+        "predicted_per_token_ms": 20.232,
+        "predicted_per_second": 49.426650850138394
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Move right eighty nine",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":89}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "move",
+        "arguments": {
+          "direction": "right",
+          "distance": 89
+        }
+      },
+      "elapsedMs": 247,
+      "promptTokens": 410,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 13,
+        "prompt_ms": 135.19,
+        "prompt_per_token_ms": 10.399230769230769,
+        "prompt_per_second": 96.16095865078778,
+        "predicted_n": 6,
+        "predicted_ms": 109.997,
+        "predicted_per_token_ms": 21.9994,
+        "predicted_per_second": 45.45578515777703
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire! angle eighty one power 63",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":81,\"power\":63}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 329,
+      "promptTokens": 419,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 22,
+        "prompt_ms": 225.195,
+        "prompt_per_token_ms": 10.236136363636364,
+        "prompt_per_second": 97.69311041541776,
+        "predicted_n": 6,
+        "predicted_ms": 101.094,
+        "predicted_per_token_ms": 20.218799999999998,
+        "predicted_per_second": 49.45891942152848
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Hold on please",
+      "expected": "<no_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 236,
+      "promptTokens": 410,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 13,
+        "prompt_ms": 134.343,
+        "prompt_per_token_ms": 10.334076923076923,
+        "prompt_per_second": 96.76723014969147,
+        "predicted_n": 6,
+        "predicted_ms": 100.298,
+        "predicted_per_token_ms": 20.0596,
+        "predicted_per_second": 49.851442700751754
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "SHOOT 3 12 PLEASE",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":3,\"power\":12}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 333,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 228.811,
+        "prompt_per_token_ms": 12.711722222222223,
+        "prompt_per_second": 78.6675465777432,
+        "predicted_n": 6,
+        "predicted_ms": 102.272,
+        "predicted_per_token_ms": 20.4544,
+        "predicted_per_second": 48.8892365456821
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "don't move please!",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 180,
+      "promptTokens": 412,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 15,
+        "prompt_ms": 158.843,
+        "prompt_per_token_ms": 10.589533333333332,
+        "prompt_per_second": 94.43286767437029,
+        "predicted_n": 2,
+        "predicted_ms": 18.926,
+        "predicted_per_token_ms": 18.926,
+        "predicted_per_second": 52.83736658564938
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "move left 57?",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":57}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "move",
+        "arguments": {
+          "direction": "left",
+          "distance": 57
+        }
+      },
+      "elapsedMs": 246,
+      "promptTokens": 410,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 13,
+        "prompt_ms": 134.573,
+        "prompt_per_token_ms": 10.351769230769232,
+        "prompt_per_second": 96.60184435213601,
+        "predicted_n": 6,
+        "predicted_ms": 109.749,
+        "predicted_per_token_ms": 21.9498,
+        "predicted_per_second": 45.558501671997014
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "angle 125, power 57",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":125,\"power\":57}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 281,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 186.317,
+        "prompt_per_token_ms": 10.350944444444444,
+        "prompt_per_second": 96.60954180241201,
+        "predicted_n": 6,
+        "predicted_ms": 92.115,
+        "predicted_per_token_ms": 18.423,
+        "predicted_per_second": 54.27997611681051
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Okay so shoot 0 90",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":0,\"power\":90}}\n</tool_call>",
+      "output": "move 0 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 0 is not a direction",
+      "elapsedMs": 369,
+      "promptTokens": 419,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 22,
+        "prompt_ms": 266.272,
+        "prompt_per_token_ms": 12.103272727272726,
+        "prompt_per_second": 82.62228097584425,
+        "predicted_n": 6,
+        "predicted_ms": 101.12,
+        "predicted_per_token_ms": 20.224,
+        "predicted_per_second": 49.44620253164557
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "ugh please",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 129,
+      "promptTokens": 407,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 107.731,
+        "prompt_per_token_ms": 10.7731,
+        "prompt_per_second": 92.82379259451784,
+        "predicted_n": 2,
+        "predicted_ms": 18.637,
+        "predicted_per_token_ms": 18.637,
+        "predicted_per_second": 53.65670440521543
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "who is winning go",
+      "expected": "<no_call>",
+      "output": "new_match",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "new_match",
+        "arguments": {}
+      },
+      "elapsedMs": 237,
+      "promptTokens": 416,
+      "generatedTokens": 3,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 19,
+        "prompt_ms": 198.154,
+        "prompt_per_token_ms": 10.429157894736841,
+        "prompt_per_second": 95.88501872281155,
+        "predicted_n": 3,
+        "predicted_ms": 36.812,
+        "predicted_per_token_ms": 18.406,
+        "predicted_per_second": 54.33010974682169
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "LAUNCH AT ANGLE 11 USING POWER 37",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":11,\"power\":37}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 459,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 304.562,
+        "prompt_per_token_ms": 10.152066666666666,
+        "prompt_per_second": 98.502111228584,
+        "predicted_n": 6,
+        "predicted_ms": 140.454,
+        "predicted_per_token_ms": 28.0908,
+        "predicted_per_second": 35.59884374955501
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "alright angle 103, power 32!",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":103,\"power\":32}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 353,
+      "promptTokens": 420,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 23,
+        "prompt_ms": 246.381,
+        "prompt_per_token_ms": 10.712217391304348,
+        "prompt_per_second": 93.35135420344912,
+        "predicted_n": 6,
+        "predicted_ms": 104.799,
+        "predicted_per_token_ms": 20.9598,
+        "predicted_per_second": 47.710378915829345
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Um back up 25 to the left",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"left\",\"distance\":25}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 397,
+      "promptTokens": 426,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 29,
+        "prompt_ms": 293.441,
+        "prompt_per_token_ms": 10.118655172413792,
+        "prompt_per_second": 98.8273622295453,
+        "predicted_n": 6,
+        "predicted_ms": 101.103,
+        "predicted_per_token_ms": 20.220599999999997,
+        "predicted_per_second": 49.45451668100848
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "roll 21 to the right",
+      "expected": "<tool_call>\n{\"name\":\"move\",\"arguments\":{\"direction\":\"right\",\"distance\":21}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 308,
+      "promptTokens": 418,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 21,
+        "prompt_ms": 213.602,
+        "prompt_per_token_ms": 10.17152380952381,
+        "prompt_per_second": 98.31368620144005,
+        "predicted_n": 6,
+        "predicted_ms": 92.123,
+        "predicted_per_token_ms": 18.4246,
+        "predicted_per_second": 54.275262420893796
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "angle 42, power 110",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":42,\"power\":110}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 331,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 226.49,
+        "prompt_per_token_ms": 12.582777777777778,
+        "prompt_per_second": 79.47370744845246,
+        "predicted_n": 6,
+        "predicted_ms": 102.238,
+        "predicted_per_token_ms": 20.4476,
+        "predicted_per_second": 48.905495021420606
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "power 49",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":null,\"power\":49}}\n</tool_call>",
+      "output": "move 1 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 220,
+      "promptTokens": 407,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 10,
+        "prompt_ms": 107.909,
+        "prompt_per_token_ms": 10.7909,
+        "prompt_per_second": 92.67067621792435,
+        "predicted_n": 6,
+        "predicted_ms": 110.17,
+        "predicted_per_token_ms": 22.034,
+        "predicted_per_second": 45.384405918126525
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "angle 40, power 134!",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":40,\"power\":134}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 289,
+      "promptTokens": 415,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 18,
+        "prompt_ms": 185.942,
+        "prompt_per_token_ms": 10.330111111111112,
+        "prompt_per_second": 96.80437986038658,
+        "predicted_n": 6,
+        "predicted_ms": 100.438,
+        "predicted_per_token_ms": 20.087600000000002,
+        "predicted_per_second": 49.781955036938214
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "hit them with 82 power at 85 degrees",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":85,\"power\":82}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 455,
+      "promptTokens": 431,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 34,
+        "prompt_ms": 348.197,
+        "prompt_per_token_ms": 10.241088235294118,
+        "prompt_per_second": 97.64587288230513,
+        "predicted_n": 6,
+        "predicted_ms": 105.032,
+        "predicted_per_token_ms": 21.0064,
+        "predicted_per_second": 47.60453956889329
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "Fire at 11 degrees with 19 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":11,\"power\":19}}\n</tool_call>",
+      "output": "move 1 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 457,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 352.272,
+        "prompt_per_token_ms": 11.7424,
+        "prompt_per_second": 85.16146613980106,
+        "predicted_n": 6,
+        "predicted_ms": 103.399,
+        "predicted_per_token_ms": 20.6798,
+        "predicted_per_second": 48.356367082853794
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "UH WHO IS WINNING.",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 221,
+      "promptTokens": 416,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 19,
+        "prompt_ms": 199.906,
+        "prompt_per_token_ms": 10.521368421052632,
+        "prompt_per_second": 95.04467099536781,
+        "predicted_n": 2,
+        "predicted_ms": 18.482,
+        "predicted_per_token_ms": 18.482,
+        "predicted_per_second": 54.10669840926307
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire at 52 degrees with 24 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":52,\"power\":24}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 413,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 309.452,
+        "prompt_per_token_ms": 10.315066666666667,
+        "prompt_per_second": 96.94556829492134,
+        "predicted_n": 6,
+        "predicted_ms": 101.9,
+        "predicted_per_token_ms": 20.380000000000003,
+        "predicted_per_second": 49.067713444553476
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "30 AND 94",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":30,\"power\":94}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 251,
+      "promptTokens": 411,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 14,
+        "prompt_ms": 147.106,
+        "prompt_per_token_ms": 10.507571428571428,
+        "prompt_per_second": 95.16946963414136,
+        "predicted_n": 6,
+        "predicted_ms": 101.274,
+        "predicted_per_token_ms": 20.2548,
+        "predicted_per_second": 49.371013290676785
+      }
+    },
+    {
+      "task": "tanks-commands",
+      "input": "fire at eighty two degrees with 92 power",
+      "expected": "<tool_call>\n{\"name\":\"fire\",\"arguments\":{\"angle\":82,\"power\":92}}\n</tool_call>",
+      "output": "move 1 2",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a direction",
+      "elapsedMs": 459,
+      "promptTokens": 427,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 397,
+        "prompt_n": 30,
+        "prompt_ms": 317.804,
+        "prompt_per_token_ms": 10.593466666666666,
+        "prompt_per_second": 94.39780493637589,
+        "predicted_n": 6,
+        "predicted_ms": 104.336,
+        "predicted_per_token_ms": 20.8672,
+        "predicted_per_second": 47.92209783775495
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "delete the bucket",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "bucket",
+          "relation": null,
+          "anchor": null
+        }
+      },
+      "elapsedMs": 2909,
+      "promptTokens": 515,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 57,
+        "prompt_n": 458,
+        "prompt_ms": 2784.366,
+        "prompt_per_token_ms": 6.079401746724891,
+        "prompt_per_second": 164.48986950709784,
+        "predicted_n": 6,
+        "predicted_ms": 120.601,
+        "predicted_per_token_ms": 24.1202,
+        "predicted_per_second": 41.45902604456016
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PUT THE SCISSORS TO THE RIGHT OF THE TRAMPOLINE.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"right of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "scissors",
+          "relation": "right of",
+          "anchor": "trampoline"
+        }
+      },
+      "elapsedMs": 616,
+      "promptTokens": 540,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 39,
+        "prompt_ms": 493.495,
+        "prompt_per_token_ms": 12.653717948717949,
+        "prompt_per_second": 79.02815631364047,
+        "predicted_n": 7,
+        "predicted_ms": 120.448,
+        "predicted_per_token_ms": 20.074666666666666,
+        "predicted_per_second": 49.81402763018066
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it on the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 above 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 331,
+      "promptTokens": 522,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 505,
+        "prompt_n": 17,
+        "prompt_ms": 197.742,
+        "prompt_per_token_ms": 11.631882352941176,
+        "prompt_per_second": 85.97060816619636,
+        "predicted_n": 7,
+        "predicted_ms": 131.272,
+        "predicted_per_token_ms": 21.878666666666664,
+        "predicted_per_second": 45.706624413431655
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "uh place ball under candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 below 4",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ball",
+          "relation": "below",
+          "anchor": "candle"
+        }
+      },
+      "elapsedMs": 387,
+      "promptTokens": 523,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 22,
+        "prompt_ms": 256.573,
+        "prompt_per_token_ms": 11.66240909090909,
+        "prompt_per_second": 85.74557728209905,
+        "predicted_n": 7,
+        "predicted_ms": 128.879,
+        "predicted_per_token_ms": 21.479833333333332,
+        "predicted_per_second": 46.555296052886824
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place ramp under candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 below 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 385,
+      "promptTokens": 519,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 18,
+        "prompt_ms": 254.713,
+        "prompt_per_token_ms": 14.150722222222221,
+        "prompt_per_second": 70.66777117775693,
+        "predicted_n": 7,
+        "predicted_ms": 128.198,
+        "predicted_per_token_ms": 21.366333333333333,
+        "predicted_per_second": 46.80260222468369
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PLACE BUCKET BELOW FAN",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 below 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 299,
+      "promptTokens": 519,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 504,
+        "prompt_n": 15,
+        "prompt_ms": 179.151,
+        "prompt_per_token_ms": 11.9434,
+        "prompt_per_second": 83.72825158665036,
+        "predicted_n": 7,
+        "predicted_ms": 118.609,
+        "predicted_per_token_ms": 19.768166666666666,
+        "predicted_per_second": 50.58638046016744
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Um put the trampoline below the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 487,
+      "promptTokens": 532,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 31,
+        "prompt_ms": 356.89,
+        "prompt_per_token_ms": 11.51258064516129,
+        "prompt_per_second": 86.86149794054191,
+        "predicted_n": 7,
+        "predicted_ms": 127.528,
+        "predicted_per_token_ms": 21.25466666666667,
+        "predicted_per_second": 47.048491311711935
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place fan left of bucket.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 3 left 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 415,
+      "promptTokens": 522,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 21,
+        "prompt_ms": 245.134,
+        "prompt_per_token_ms": 11.673047619047619,
+        "prompt_per_second": 85.66743087454208,
+        "predicted_n": 7,
+        "predicted_ms": 168.147,
+        "predicted_per_token_ms": 28.0245,
+        "predicted_per_second": 35.68306303413085
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the candle below the ball",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"below\",\"anchor\":\"ball\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "candle",
+          "relation": "below",
+          "anchor": "ball"
+        }
+      },
+      "elapsedMs": 438,
+      "promptTokens": 527,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 299.806,
+        "prompt_per_token_ms": 11.530999999999999,
+        "prompt_per_second": 86.7227473766369,
+        "predicted_n": 7,
+        "predicted_ms": 135.416,
+        "predicted_per_token_ms": 22.569333333333333,
+        "predicted_per_second": 44.3079104389437
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "place 2 above 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 335,
+      "promptTokens": 515,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 165.134,
+        "prompt_per_token_ms": 11.795285714285713,
+        "prompt_per_second": 84.77963350975573,
+        "predicted_n": 7,
+        "predicted_ms": 167.007,
+        "predicted_per_token_ms": 27.834500000000002,
+        "predicted_per_second": 35.92663780560096
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the ball left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 left 8",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 560,
+      "promptTokens": 539,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 38,
+        "prompt_ms": 438.387,
+        "prompt_per_token_ms": 11.5365,
+        "prompt_per_second": 86.68140250509254,
+        "predicted_n": 7,
+        "predicted_ms": 119.75,
+        "predicted_per_token_ms": 19.958333333333332,
+        "predicted_per_second": 50.104384133611696
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the fan underneath the ramp!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 4 below 7",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "fan",
+          "relation": "below",
+          "anchor": "ramp"
+        }
+      },
+      "elapsedMs": 359,
+      "promptTokens": 536,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 517,
+        "prompt_n": 19,
+        "prompt_ms": 226.495,
+        "prompt_per_token_ms": 11.920789473684211,
+        "prompt_per_second": 83.88706152453696,
+        "predicted_n": 7,
+        "predicted_ms": 130.364,
+        "predicted_per_token_ms": 21.727333333333334,
+        "predicted_per_second": 46.024976220428954
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a part?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "place 2 above 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 391,
+      "promptTokens": 513,
+      "generatedTokens": 9,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 13,
+        "prompt_ms": 152.214,
+        "prompt_per_token_ms": 11.708769230769231,
+        "prompt_per_second": 85.40607302876214,
+        "predicted_n": 9,
+        "predicted_ms": 236.933,
+        "predicted_per_token_ms": 29.616625,
+        "predicted_per_second": 33.764819590348324
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "drop the ball on top of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 2 null 7",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ball",
+          "relation": null,
+          "anchor": "balloon"
+        }
+      },
+      "elapsedMs": 555,
+      "promptTokens": 535,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 35,
+        "prompt_ms": 403.183,
+        "prompt_per_token_ms": 11.519514285714285,
+        "prompt_per_second": 86.80921566633513,
+        "predicted_n": 7,
+        "predicted_ms": 150.298,
+        "predicted_per_token_ms": 25.049666666666667,
+        "predicted_per_second": 39.920690894090406
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the fan under the ramp please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 below 6",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 6 is not a part",
+      "elapsedMs": 477,
+      "promptTokens": 531,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 30,
+        "prompt_ms": 344.826,
+        "prompt_per_token_ms": 11.494200000000001,
+        "prompt_per_second": 87.00040020184092,
+        "predicted_n": 7,
+        "predicted_ms": 130.146,
+        "predicted_per_token_ms": 21.691,
+        "predicted_per_second": 46.10206998294224
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Uh put the ramp left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 left 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 548,
+      "promptTokens": 534,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 33,
+        "prompt_ms": 376.67,
+        "prompt_per_token_ms": 11.414242424242424,
+        "prompt_per_second": 87.60984416067114,
+        "predicted_n": 7,
+        "predicted_ms": 169.29,
+        "predicted_per_token_ms": 28.215,
+        "predicted_per_second": 35.4421407052986
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a fan to the right of the ramp thanks",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "fan",
+          "relation": "right of",
+          "anchor": "ramp"
+        }
+      },
+      "elapsedMs": 630,
+      "promptTokens": 540,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 40,
+        "prompt_ms": 461.026,
+        "prompt_per_token_ms": 11.52565,
+        "prompt_per_second": 86.76300252046522,
+        "predicted_n": 7,
+        "predicted_ms": 166.19,
+        "predicted_per_token_ms": 27.698333333333334,
+        "predicted_per_second": 36.10325531018714
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the ramp over the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 4 null 7",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ramp",
+          "relation": null,
+          "anchor": "trampoline"
+        }
+      },
+      "elapsedMs": 555,
+      "promptTokens": 536,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 36,
+        "prompt_ms": 412.728,
+        "prompt_per_token_ms": 11.464666666666666,
+        "prompt_per_second": 87.22451590393673,
+        "predicted_n": 7,
+        "predicted_ms": 139.076,
+        "predicted_per_token_ms": 23.179333333333332,
+        "predicted_per_second": 43.14187926026058
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Ball below fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 below 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 328,
+      "promptTokens": 515,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 207.32,
+        "prompt_per_token_ms": 14.808571428571428,
+        "prompt_per_second": 67.52845842176346,
+        "predicted_n": 7,
+        "predicted_ms": 117.811,
+        "predicted_per_token_ms": 19.635166666666667,
+        "predicted_per_second": 50.92903039614296
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the ball under the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 3 below 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 540,
+      "promptTokens": 536,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 35,
+        "prompt_ms": 407.707,
+        "prompt_per_token_ms": 11.648771428571429,
+        "prompt_per_second": 85.84596290963854,
+        "predicted_n": 7,
+        "predicted_ms": 130.154,
+        "predicted_per_token_ms": 21.692333333333334,
+        "predicted_per_second": 46.09923628931881
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Take out the scissors",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 335,
+      "promptTokens": 520,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 19,
+        "prompt_ms": 223.199,
+        "prompt_per_token_ms": 11.747315789473685,
+        "prompt_per_second": 85.12582941679845,
+        "predicted_n": 6,
+        "predicted_ms": 109.416,
+        "predicted_per_token_ms": 21.8832,
+        "predicted_per_second": 45.69715580902245
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Scissors to the left of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 left 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 471,
+      "promptTokens": 527,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 340.51,
+        "prompt_per_token_ms": 13.096538461538461,
+        "prompt_per_second": 76.35605415406303,
+        "predicted_n": 7,
+        "predicted_ms": 128.068,
+        "predicted_per_token_ms": 21.34466666666667,
+        "predicted_per_second": 46.85011087859574
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "CAN YOU PUT THE SCISSORS ON THE TRAMPOLINE PLEASE",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 null 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 601,
+      "promptTokens": 540,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 39,
+        "prompt_ms": 449.685,
+        "prompt_per_token_ms": 11.530384615384616,
+        "prompt_per_second": 86.72737582974749,
+        "predicted_n": 7,
+        "predicted_ms": 149.549,
+        "predicted_per_token_ms": 24.924833333333336,
+        "predicted_per_second": 40.12062935893921
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "trampoline under balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 2 below 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 323,
+      "promptTokens": 517,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 16,
+        "prompt_ms": 183.24,
+        "prompt_per_token_ms": 11.4525,
+        "prompt_per_second": 87.31717965509714,
+        "predicted_n": 7,
+        "predicted_ms": 136.91,
+        "predicted_per_token_ms": 22.81833333333333,
+        "predicted_per_second": 43.82441019647944
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "hint please thanks",
+      "expected": "<no_call>",
+      "output": "place 2 above 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 401,
+      "promptTokens": 515,
+      "generatedTokens": 9,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 165.624,
+        "prompt_per_token_ms": 11.830285714285713,
+        "prompt_per_second": 84.52881224943246,
+        "predicted_n": 9,
+        "predicted_ms": 233.189,
+        "predicted_per_token_ms": 29.148625,
+        "predicted_per_second": 34.306935575863356
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "cool.",
+      "expected": "<no_call>",
+      "output": "place 0 null 0",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 0 is not a part",
+      "elapsedMs": 239,
+      "promptTokens": 507,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 6,
+        "prompt_ms": 77.545,
+        "prompt_per_token_ms": 12.924166666666666,
+        "prompt_per_second": 77.37442775162808,
+        "predicted_n": 7,
+        "predicted_ms": 159.768,
+        "predicted_per_token_ms": 26.628,
+        "predicted_per_second": 37.55445395823945
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Why did it fail? please",
+      "expected": "<no_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 366,
+      "promptTokens": 523,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 22,
+        "prompt_ms": 254.413,
+        "prompt_per_token_ms": 11.564227272727273,
+        "prompt_per_second": 86.47356856764395,
+        "predicted_n": 6,
+        "predicted_ms": 108.915,
+        "predicted_per_token_ms": 21.783,
+        "predicted_per_second": 45.90735894963962
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it on top of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 2 above 6",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 478,
+      "promptTokens": 531,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 30,
+        "prompt_ms": 345.171,
+        "prompt_per_token_ms": 11.5057,
+        "prompt_per_second": 86.91344290221369,
+        "predicted_n": 7,
+        "predicted_ms": 130.165,
+        "predicted_per_token_ms": 21.694166666666664,
+        "predicted_per_second": 46.09534052932817
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Okay so put the ramp below the candle.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 4 below 7",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ramp",
+          "relation": "below",
+          "anchor": "candle"
+        }
+      },
+      "elapsedMs": 549,
+      "promptTokens": 535,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 34,
+        "prompt_ms": 427.24,
+        "prompt_per_token_ms": 12.565882352941177,
+        "prompt_per_second": 79.5805636176388,
+        "predicted_n": 7,
+        "predicted_ms": 119.721,
+        "predicted_per_token_ms": 19.953500000000002,
+        "predicted_per_second": 50.11652091111836
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Test the setup go",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 360,
+      "promptTokens": 518,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 18,
+        "prompt_ms": 210.53,
+        "prompt_per_token_ms": 11.696111111111112,
+        "prompt_per_second": 85.49850377618392,
+        "predicted_n": 7,
+        "predicted_ms": 147.126,
+        "predicted_per_token_ms": 24.521,
+        "predicted_per_second": 40.78137106969536
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the scissors left of the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 left 8",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 581,
+      "promptTokens": 540,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 40,
+        "prompt_ms": 458.718,
+        "prompt_per_token_ms": 11.46795,
+        "prompt_per_second": 87.19954307439428,
+        "predicted_n": 7,
+        "predicted_ms": 120.702,
+        "predicted_per_token_ms": 20.117,
+        "predicted_per_second": 49.709201173137146
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Don't run it yet!",
+      "expected": "<no_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 360,
+      "promptTokens": 520,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 19,
+        "prompt_ms": 223.351,
+        "prompt_per_token_ms": 11.755315789473684,
+        "prompt_per_second": 85.06789761406934,
+        "predicted_n": 7,
+        "predicted_ms": 133.689,
+        "predicted_per_token_ms": 22.281499999999998,
+        "predicted_per_second": 44.880281848170014
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "try it?",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "place 1 above 0",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 331,
+      "promptTokens": 511,
+      "generatedTokens": 9,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 10,
+        "prompt_ms": 120.388,
+        "prompt_per_token_ms": 12.0388,
+        "prompt_per_second": 83.0647572847792,
+        "predicted_n": 9,
+        "predicted_ms": 207.138,
+        "predicted_per_token_ms": 25.89225,
+        "predicted_per_second": 38.62159526499242
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "UH ADD A TRAMPOLINE OVER THE SCISSORS.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 null 6",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 478,
+      "promptTokens": 531,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 30,
+        "prompt_ms": 345.822,
+        "prompt_per_token_ms": 11.5274,
+        "prompt_per_second": 86.74983083782986,
+        "predicted_n": 7,
+        "predicted_ms": 130.052,
+        "predicted_per_token_ms": 21.67533333333333,
+        "predicted_per_second": 46.135391997047336
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "um drop the ramp to the left of the trampoline",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 null 9",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 660,
+      "promptTokens": 543,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 42,
+        "prompt_ms": 527.785,
+        "prompt_per_token_ms": 12.566309523809522,
+        "prompt_per_second": 79.57785840825336,
+        "predicted_n": 7,
+        "predicted_ms": 130.41,
+        "predicted_per_token_ms": 21.735,
+        "predicted_per_second": 46.008741660915575
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the balloon right of the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"right of\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 562,
+      "promptTokens": 539,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 38,
+        "prompt_ms": 438.419,
+        "prompt_per_token_ms": 11.537342105263157,
+        "prompt_per_second": 86.67507566962199,
+        "predicted_n": 7,
+        "predicted_ms": 120.272,
+        "predicted_per_token_ms": 20.045333333333335,
+        "predicted_per_second": 49.886922974590924
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ADD A CANDLE ON THE SCISSORS",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 null 5",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "candle",
+          "relation": null,
+          "anchor": "scissors"
+        }
+      },
+      "elapsedMs": 472,
+      "promptTokens": 525,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 25,
+        "prompt_ms": 288.565,
+        "prompt_per_token_ms": 11.5426,
+        "prompt_per_second": 86.63559336717897,
+        "predicted_n": 7,
+        "predicted_ms": 181.183,
+        "predicted_per_token_ms": 30.197166666666664,
+        "predicted_per_second": 33.11568966183361
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Go now",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "place 1 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 256,
+      "promptTokens": 511,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 11,
+        "prompt_ms": 133.233,
+        "prompt_per_token_ms": 12.11209090909091,
+        "prompt_per_second": 82.562128001321,
+        "predicted_n": 6,
+        "predicted_ms": 120.22,
+        "predicted_per_token_ms": 24.044,
+        "predicted_per_second": 41.59041756779238
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Candle to the left of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 left 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 430,
+      "promptTokens": 526,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 26,
+        "prompt_ms": 299.838,
+        "prompt_per_token_ms": 11.53223076923077,
+        "prompt_per_second": 86.71349195232092,
+        "predicted_n": 7,
+        "predicted_ms": 127.238,
+        "predicted_per_token_ms": 21.206333333333333,
+        "predicted_per_second": 47.155723918955026
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "RUN IT.",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "place 1 null 0",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 293,
+      "promptTokens": 511,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 11,
+        "prompt_ms": 132.927,
+        "prompt_per_token_ms": 12.084272727272726,
+        "prompt_per_second": 82.75218729076863,
+        "predicted_n": 7,
+        "predicted_ms": 157.291,
+        "predicted_per_token_ms": 26.215166666666665,
+        "predicted_per_second": 38.14585704204309
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the candle to the left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 692,
+      "promptTokens": 547,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 46,
+        "prompt_ms": 570.693,
+        "prompt_per_token_ms": 12.40636956521739,
+        "prompt_per_second": 80.60375718643824,
+        "predicted_n": 6,
+        "predicted_ms": 119.098,
+        "predicted_per_token_ms": 23.8196,
+        "predicted_per_second": 41.98223311894406
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a balloon right of the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"right of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 6 right 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 5 is not a part",
+      "elapsedMs": 453,
+      "promptTokens": 529,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 29,
+        "prompt_ms": 332.324,
+        "prompt_per_token_ms": 11.45944827586207,
+        "prompt_per_second": 87.26423610693179,
+        "predicted_n": 7,
+        "predicted_ms": 119.096,
+        "predicted_per_token_ms": 19.849333333333334,
+        "predicted_per_second": 50.37952576073083
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "fan over ramp please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"above\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 above 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 353,
+      "promptTokens": 519,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 19,
+        "prompt_ms": 222.764,
+        "prompt_per_token_ms": 11.724421052631579,
+        "prompt_per_second": 85.29205796268697,
+        "predicted_n": 7,
+        "predicted_ms": 128.268,
+        "predicted_per_token_ms": 21.378,
+        "predicted_per_second": 46.777060529516326
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Drop the trampoline right of the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"right of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 right 6",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "trampoline",
+          "relation": "right of",
+          "anchor": "candle"
+        }
+      },
+      "elapsedMs": 509,
+      "promptTokens": 531,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 30,
+        "prompt_ms": 346.73,
+        "prompt_per_token_ms": 11.557666666666668,
+        "prompt_per_second": 86.52265451504053,
+        "predicted_n": 7,
+        "predicted_ms": 159.761,
+        "predicted_per_token_ms": 26.626833333333334,
+        "predicted_per_second": 37.55609942351387
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "PLACE CANDLE ON TOP OF TRAMPOLINE",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 above 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 440,
+      "promptTokens": 527,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 299.815,
+        "prompt_per_token_ms": 11.531346153846155,
+        "prompt_per_second": 86.7201440888548,
+        "predicted_n": 7,
+        "predicted_ms": 137.788,
+        "predicted_per_token_ms": 22.96466666666667,
+        "predicted_per_second": 43.54515632711121
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "don't remove anything go",
+      "expected": "<no_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 364,
+      "promptTokens": 520,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 19,
+        "prompt_ms": 223.29,
+        "prompt_per_token_ms": 11.752105263157894,
+        "prompt_per_second": 85.09113708630032,
+        "predicted_n": 7,
+        "predicted_ms": 138.544,
+        "predicted_per_token_ms": 23.090666666666667,
+        "predicted_per_second": 43.30754128652269
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the ramp somewhere please",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "place 2 null 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 4 is not a part",
+      "elapsedMs": 399,
+      "promptTokens": 524,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 23,
+        "prompt_ms": 267.398,
+        "prompt_per_token_ms": 11.626000000000001,
+        "prompt_per_second": 86.01410631343539,
+        "predicted_n": 7,
+        "predicted_ms": 129.177,
+        "predicted_per_token_ms": 21.5295,
+        "predicted_per_second": 46.44789707146009
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the trampoline left of the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 left 6",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "trampoline",
+          "relation": "left of",
+          "anchor": "scissors"
+        }
+      },
+      "elapsedMs": 441,
+      "promptTokens": 532,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 508,
+        "prompt_n": 24,
+        "prompt_ms": 319.693,
+        "prompt_per_token_ms": 13.320541666666665,
+        "prompt_per_second": 75.07202222131858,
+        "predicted_n": 7,
+        "predicted_ms": 119.488,
+        "predicted_per_token_ms": 19.914666666666665,
+        "predicted_per_second": 50.21424745581147
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the trampoline underneath the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "trampoline",
+          "relation": "below",
+          "anchor": "ramp"
+        }
+      },
+      "elapsedMs": 326,
+      "promptTokens": 529,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 513,
+        "prompt_n": 16,
+        "prompt_ms": 185.798,
+        "prompt_per_token_ms": 11.612375,
+        "prompt_per_second": 86.11502814884983,
+        "predicted_n": 7,
+        "predicted_ms": 137.638,
+        "predicted_per_token_ms": 22.939666666666668,
+        "predicted_per_second": 43.59261250526744
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "uh no trampoline",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"trampoline\"}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "trampoline",
+          "relation": null,
+          "anchor": null
+        }
+      },
+      "elapsedMs": 276,
+      "promptTokens": 515,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 164.817,
+        "prompt_per_token_ms": 11.772642857142857,
+        "prompt_per_second": 84.94269401821414,
+        "predicted_n": 6,
+        "predicted_ms": 108.294,
+        "predicted_per_token_ms": 21.6588,
+        "predicted_per_second": 46.17060963672964
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "balloon to the left of scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"left of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 left 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 442,
+      "promptTokens": 528,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 27,
+        "prompt_ms": 312.267,
+        "prompt_per_token_ms": 11.565444444444445,
+        "prompt_per_second": 86.46446790727167,
+        "predicted_n": 7,
+        "predicted_ms": 127.469,
+        "predicted_per_token_ms": 21.244833333333332,
+        "predicted_per_second": 47.070268065176634
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the bucket below the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "bucket",
+          "relation": "below",
+          "anchor": "fan"
+        }
+      },
+      "elapsedMs": 460,
+      "promptTokens": 527,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 338.585,
+        "prompt_per_token_ms": 13.022499999999999,
+        "prompt_per_second": 76.79017085813015,
+        "predicted_n": 7,
+        "predicted_ms": 119.132,
+        "predicted_per_token_ms": 19.855333333333334,
+        "predicted_per_second": 50.364301782896284
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place trampoline above balloon!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"above\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 2 above 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 351,
+      "promptTokens": 521,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 20,
+        "prompt_ms": 230.741,
+        "prompt_per_token_ms": 11.53705,
+        "prompt_per_second": 86.67727018605275,
+        "predicted_n": 7,
+        "predicted_ms": 118.489,
+        "predicted_per_token_ms": 19.748166666666666,
+        "predicted_per_second": 50.63761193022137
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place the scissors?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "scissors",
+          "relation": null,
+          "anchor": null
+        }
+      },
+      "elapsedMs": 245,
+      "promptTokens": 516,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 505,
+        "prompt_n": 11,
+        "prompt_ms": 134.577,
+        "prompt_per_token_ms": 12.234272727272726,
+        "prompt_per_second": 81.73759260497707,
+        "predicted_n": 6,
+        "predicted_ms": 108.417,
+        "predicted_per_token_ms": 21.6834,
+        "predicted_per_second": 46.11822869107243
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Can you put the balloon under the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"below\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 7 below 6",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 6 is not a part",
+      "elapsedMs": 543,
+      "promptTokens": 537,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 36,
+        "prompt_ms": 410.091,
+        "prompt_per_token_ms": 11.391416666666666,
+        "prompt_per_second": 87.7853939735327,
+        "predicted_n": 7,
+        "predicted_ms": 130.507,
+        "predicted_per_token_ms": 21.751166666666666,
+        "predicted_per_second": 45.97454542668209
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the candle above the bucket.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 above 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "candle",
+          "relation": "above",
+          "anchor": "bucket"
+        }
+      },
+      "elapsedMs": 469,
+      "promptTokens": 527,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 299.807,
+        "prompt_per_token_ms": 11.531038461538461,
+        "prompt_per_second": 86.72245811472047,
+        "predicted_n": 7,
+        "predicted_ms": 166.376,
+        "predicted_per_token_ms": 27.729333333333333,
+        "predicted_per_second": 36.06289368658941
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Remove the candle go",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 353,
+      "promptTokens": 519,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 18,
+        "prompt_ms": 212.486,
+        "prompt_per_token_ms": 11.804777777777778,
+        "prompt_per_second": 84.71146334346733,
+        "predicted_n": 7,
+        "predicted_ms": 138.743,
+        "predicted_per_token_ms": 23.123833333333334,
+        "predicted_per_second": 43.24542499441414
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put the ball to the right of the ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ball",
+          "relation": "right of",
+          "anchor": "ramp"
+        }
+      },
+      "elapsedMs": 544,
+      "promptTokens": 538,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 37,
+        "prompt_ms": 422.469,
+        "prompt_per_token_ms": 11.41808108108108,
+        "prompt_per_second": 87.5803905138602,
+        "predicted_n": 7,
+        "predicted_ms": 119.943,
+        "predicted_per_token_ms": 19.9905,
+        "predicted_per_second": 50.02376128661113
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "UH WAIT.",
+      "expected": "<no_call>",
+      "output": "none",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 145,
+      "promptTokens": 511,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 10,
+        "prompt_ms": 122.058,
+        "prompt_per_token_ms": 12.2058,
+        "prompt_per_second": 81.92826361238099,
+        "predicted_n": 2,
+        "predicted_ms": 20.041,
+        "predicted_per_token_ms": 20.041,
+        "predicted_per_second": 49.897709695124995
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "drop the bucket under the scissors",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"below\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "bucket",
+          "relation": "below",
+          "anchor": "scissors"
+        }
+      },
+      "elapsedMs": 452,
+      "promptTokens": 528,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 27,
+        "prompt_ms": 318.164,
+        "prompt_per_token_ms": 11.783851851851852,
+        "prompt_per_second": 84.86189512326976,
+        "predicted_n": 7,
+        "predicted_ms": 131.489,
+        "predicted_per_token_ms": 21.914833333333334,
+        "predicted_per_second": 45.631193483865566
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "place balloon under ball.",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"balloon\",\"relation\":\"below\",\"anchor\":\"ball\"}}\n</tool_call>",
+      "output": "place 2 below 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 358,
+      "promptTokens": 520,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 19,
+        "prompt_ms": 223.606,
+        "prompt_per_token_ms": 11.768736842105262,
+        "prompt_per_second": 84.97088629106553,
+        "predicted_n": 7,
+        "predicted_ms": 131.479,
+        "predicted_per_token_ms": 21.91316666666667,
+        "predicted_per_second": 45.6346640908434
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place ramp to the right of scissors now",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"right of\",\"anchor\":\"scissors\"}}\n</tool_call>",
+      "output": "place 2 right 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 529,
+      "promptTokens": 535,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 504,
+        "prompt_n": 31,
+        "prompt_ms": 405.602,
+        "prompt_per_token_ms": 13.083935483870967,
+        "prompt_per_second": 76.42960340432246,
+        "predicted_n": 7,
+        "predicted_ms": 120.64,
+        "predicted_per_token_ms": 20.106666666666666,
+        "predicted_per_second": 49.734748010610076
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "okay so add a ball on the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 above 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 558,
+      "promptTokens": 532,
+      "generatedTokens": 9,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 31,
+        "prompt_ms": 360.091,
+        "prompt_per_token_ms": 11.61583870967742,
+        "prompt_per_second": 86.08934963661963,
+        "predicted_n": 9,
+        "predicted_ms": 195.736,
+        "predicted_per_token_ms": 24.467,
+        "predicted_per_second": 40.87137777414477
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the bucket to the left of the balloon",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"balloon\"}}\n</tool_call>",
+      "output": "place 5 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 5 is not a part",
+      "elapsedMs": 650,
+      "promptTokens": 547,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 46,
+        "prompt_ms": 528.18,
+        "prompt_per_token_ms": 11.482173913043477,
+        "prompt_per_second": 87.09152182967928,
+        "predicted_n": 6,
+        "predicted_ms": 120.109,
+        "predicted_per_token_ms": 24.0218,
+        "predicted_per_second": 41.62885379113972
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "delete the candle go",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 381,
+      "promptTokens": 519,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 18,
+        "prompt_ms": 249.461,
+        "prompt_per_token_ms": 13.858944444444445,
+        "prompt_per_second": 72.15556740332156,
+        "predicted_n": 7,
+        "predicted_ms": 129.176,
+        "predicted_per_token_ms": 21.52933333333333,
+        "predicted_per_second": 46.4482566421007
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "add a scissors left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 left 6",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "scissors",
+          "relation": "left of",
+          "anchor": "bucket"
+        }
+      },
+      "elapsedMs": 453,
+      "promptTokens": 529,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 29,
+        "prompt_ms": 332.16,
+        "prompt_per_token_ms": 11.453793103448277,
+        "prompt_per_second": 87.3073217726397,
+        "predicted_n": 7,
+        "predicted_ms": 119.028,
+        "predicted_per_token_ms": 19.838,
+        "predicted_per_second": 50.40830728904123
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Drop the trampoline underneath the candle",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"trampoline\",\"relation\":\"below\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 below 5",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "trampoline",
+          "relation": "below",
+          "anchor": "candle"
+        }
+      },
+      "elapsedMs": 464,
+      "promptTokens": 529,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 29,
+        "prompt_ms": 331.213,
+        "prompt_per_token_ms": 11.421137931034483,
+        "prompt_per_second": 87.55694975740685,
+        "predicted_n": 7,
+        "predicted_ms": 130.139,
+        "predicted_per_token_ms": 21.689833333333336,
+        "predicted_per_second": 46.10454975065122
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it over the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 above 4",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 432,
+      "promptTokens": 523,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 22,
+        "prompt_ms": 298.782,
+        "prompt_per_token_ms": 13.581,
+        "prompt_per_second": 73.63228039172374,
+        "predicted_n": 7,
+        "predicted_ms": 130.365,
+        "predicted_per_token_ms": 21.727500000000003,
+        "predicted_per_second": 46.024623173397764
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Place scissors right of bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"scissors\",\"relation\":\"right of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 4 null null",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "bucket",
+          "relation": null,
+          "anchor": null
+        }
+      },
+      "elapsedMs": 366,
+      "promptTokens": 523,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 22,
+        "prompt_ms": 254.537,
+        "prompt_per_token_ms": 11.569863636363637,
+        "prompt_per_second": 86.43144218718693,
+        "predicted_n": 6,
+        "predicted_ms": 109.159,
+        "predicted_per_token_ms": 21.8318,
+        "predicted_per_second": 45.804743539240924
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "candle left of ramp",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"left of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 left 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 341,
+      "promptTokens": 518,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 18,
+        "prompt_ms": 209.596,
+        "prompt_per_token_ms": 11.644222222222222,
+        "prompt_per_second": 85.87950151720452,
+        "predicted_n": 7,
+        "predicted_ms": 128.754,
+        "predicted_per_token_ms": 21.459,
+        "predicted_per_second": 46.60049396523604
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put the ramp somewhere!",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":null,\"anchor\":null}}\n</tool_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 410,
+      "promptTokens": 520,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 20,
+        "prompt_ms": 228.277,
+        "prompt_per_token_ms": 11.41385,
+        "prompt_per_second": 87.61285631053502,
+        "predicted_n": 7,
+        "predicted_ms": 179.618,
+        "predicted_per_token_ms": 29.936333333333334,
+        "predicted_per_second": 33.40422452092775
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Put it above the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 4 above 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 333,
+      "promptTokens": 523,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 505,
+        "prompt_n": 18,
+        "prompt_ms": 210.962,
+        "prompt_per_token_ms": 11.72011111111111,
+        "prompt_per_second": 85.32342317573782,
+        "predicted_n": 7,
+        "predicted_ms": 119.044,
+        "predicted_per_token_ms": 19.840666666666667,
+        "predicted_per_second": 50.40153220657908
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "can you put the candle right of the ramp now?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"candle\",\"relation\":\"right of\",\"anchor\":\"ramp\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 610,
+      "promptTokens": 542,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 41,
+        "prompt_ms": 468.532,
+        "prompt_per_token_ms": 11.42760975609756,
+        "prompt_per_second": 87.50736342448329,
+        "predicted_n": 7,
+        "predicted_ms": 139.041,
+        "predicted_per_token_ms": 23.1735,
+        "predicted_per_second": 43.152739120115655
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "hold on please",
+      "expected": "<no_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 274,
+      "promptTokens": 514,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 13,
+        "prompt_ms": 152.763,
+        "prompt_per_token_ms": 11.751000000000001,
+        "prompt_per_second": 85.09914049868097,
+        "predicted_n": 6,
+        "predicted_ms": 118.496,
+        "predicted_per_token_ms": 23.699199999999998,
+        "predicted_per_second": 42.195517148258176
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ADD A RAMP TO THE RIGHT OF THE BUCKET",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"right of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 right 8",
+      "ok": true,
+      "strict": true,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "ramp",
+          "relation": "right of",
+          "anchor": "bucket"
+        }
+      },
+      "elapsedMs": 580,
+      "promptTokens": 536,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 36,
+        "prompt_ms": 457.299,
+        "prompt_per_token_ms": 12.70275,
+        "prompt_per_second": 78.72311113735215,
+        "predicted_n": 7,
+        "predicted_ms": 121.127,
+        "predicted_per_token_ms": 20.187833333333334,
+        "predicted_per_second": 49.534785803330394
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "um delete the balloon",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"balloon\"}}\n</tool_call>",
+      "output": "place 2 null 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 359,
+      "promptTokens": 520,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 20,
+        "prompt_ms": 228.673,
+        "prompt_per_token_ms": 11.43365,
+        "prompt_per_second": 87.46113445837507,
+        "predicted_n": 7,
+        "predicted_ms": 128.779,
+        "predicted_per_token_ms": 21.463166666666666,
+        "predicted_per_second": 46.59144736331234
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "alright what part should I use?",
+      "expected": "<no_call>",
+      "output": "remove 3",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 3 is not a part",
+      "elapsedMs": 373,
+      "promptTokens": 527,
+      "generatedTokens": 4,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 26,
+        "prompt_ms": 310.775,
+        "prompt_per_token_ms": 11.952884615384615,
+        "prompt_per_second": 83.6618132089132,
+        "predicted_n": 4,
+        "predicted_ms": 60.302,
+        "predicted_per_token_ms": 20.100666666666665,
+        "predicted_per_second": 49.74959371165136
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "put it on top of the bucket now",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":null,\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 above 7",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 565,
+      "promptTokens": 534,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 33,
+        "prompt_ms": 431.477,
+        "prompt_per_token_ms": 13.075060606060605,
+        "prompt_per_second": 76.48148105229248,
+        "predicted_n": 7,
+        "predicted_ms": 131.838,
+        "predicted_per_token_ms": 21.973,
+        "predicted_per_second": 45.51039912620034
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Uh go?",
+      "expected": "<tool_call>\n{\"name\":\"run\",\"arguments\":{}}\n</tool_call>",
+      "output": "none",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "not_a_command",
+        "arguments": {}
+      },
+      "elapsedMs": 143,
+      "promptTokens": 511,
+      "generatedTokens": 2,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 10,
+        "prompt_ms": 121.236,
+        "prompt_per_token_ms": 12.1236,
+        "prompt_per_second": 82.48375070111187,
+        "predicted_n": 2,
+        "predicted_ms": 19.81,
+        "predicted_per_token_ms": 19.81,
+        "predicted_per_second": 50.47955577990914
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "remove the fan now!",
+      "expected": "<tool_call>\n{\"name\":\"remove\",\"arguments\":{\"part\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 null null",
+      "ok": false,
+      "strict": false,
+      "decodedCall": {
+        "name": "place",
+        "arguments": {
+          "part": "fan",
+          "relation": null,
+          "anchor": null
+        }
+      },
+      "elapsedMs": 322,
+      "promptTokens": 519,
+      "generatedTokens": 6,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 18,
+        "prompt_ms": 209.922,
+        "prompt_per_token_ms": 11.662333333333333,
+        "prompt_per_second": 85.74613427844628,
+        "predicted_n": 6,
+        "predicted_ms": 109.439,
+        "predicted_per_token_ms": 21.8878,
+        "predicted_per_second": 45.68755196959037
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Ok can you put the ramp left of the bucket",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"left of\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 null 9",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 664,
+      "promptTokens": 542,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 41,
+        "prompt_ms": 522.817,
+        "prompt_per_token_ms": 12.751634146341464,
+        "prompt_per_second": 78.42132141839305,
+        "predicted_n": 7,
+        "predicted_ms": 139.406,
+        "predicted_per_token_ms": 23.234333333333336,
+        "predicted_per_second": 43.039754386468296
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "fan above bucket?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"fan\",\"relation\":\"above\",\"anchor\":\"bucket\"}}\n</tool_call>",
+      "output": "place 2 above 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 291,
+      "promptTokens": 515,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 168.139,
+        "prompt_per_token_ms": 12.009928571428572,
+        "prompt_per_second": 83.26444192007803,
+        "predicted_n": 7,
+        "predicted_ms": 120.69,
+        "predicted_per_token_ms": 20.115,
+        "predicted_per_second": 49.71414367387521
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "Add a ramp above the fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ramp\",\"relation\":\"above\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 4 above 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 4 is not a part",
+      "elapsedMs": 412,
+      "promptTokens": 525,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 25,
+        "prompt_ms": 288.772,
+        "prompt_per_token_ms": 11.55088,
+        "prompt_per_second": 86.57349050461957,
+        "predicted_n": 7,
+        "predicted_ms": 120.605,
+        "predicted_per_token_ms": 20.100833333333334,
+        "predicted_per_second": 49.74918121139257
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "bucket to the left of candle?",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"bucket\",\"relation\":\"left of\",\"anchor\":\"candle\"}}\n</tool_call>",
+      "output": "place 2 left 5",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 2 is not a part",
+      "elapsedMs": 432,
+      "promptTokens": 526,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 500,
+        "prompt_n": 26,
+        "prompt_ms": 305.772,
+        "prompt_per_token_ms": 11.760461538461538,
+        "prompt_per_second": 85.03067645173527,
+        "predicted_n": 7,
+        "predicted_ms": 123.746,
+        "predicted_per_token_ms": 20.624333333333333,
+        "predicted_per_second": 48.486415722528406
+      }
+    },
+    {
+      "task": "machine-commands",
+      "input": "ball under fan",
+      "expected": "<tool_call>\n{\"name\":\"place\",\"arguments\":{\"part\":\"ball\",\"relation\":\"below\",\"anchor\":\"fan\"}}\n</tool_call>",
+      "output": "place 2 above 1",
+      "ok": false,
+      "strict": false,
+      "decodingError": "Reference 1 is not a part",
+      "elapsedMs": 334,
+      "promptTokens": 515,
+      "generatedTokens": 7,
+      "timings": {
+        "cache_n": 501,
+        "prompt_n": 14,
+        "prompt_ms": 202.307,
+        "prompt_per_token_ms": 14.4505,
+        "prompt_per_second": 69.20175772464621,
+        "predicted_n": 7,
+        "predicted_ms": 129.483,
+        "predicted_per_token_ms": 21.5805,
+        "predicted_per_second": 46.33812932971896
+      }
+    }
+  ]
+}

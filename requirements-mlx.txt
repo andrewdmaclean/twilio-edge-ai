@@ -1,0 +1,4 @@
+# Tested on Apple M3 / Python 3.9.6. Full resolved lock is saved by setup-granite-mlx.sh.
+mlx==0.29.3
+mlx-lm[train]==0.29.1
+transformers==4.57.6

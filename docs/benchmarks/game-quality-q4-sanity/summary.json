@@ -1,0 +1,85 @@
+{
+  "note": "Local Mac quality smoke test. Two fixed seeds, 4 prompts each. Grammar-assisted scores are separate; valid JSON is not game correctness. No puzzle solver or Twilio performance test.",
+  "results": [
+    {
+      "model": "falcon90",
+      "passed": 2,
+      "total": 8,
+      "categories": {
+        "arithmetic-control": {
+          "passed": 0,
+          "total": 4
+        },
+        "fewshot-control": {
+          "passed": 0,
+          "total": 2
+        },
+        "copy-control": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "errors": 0
+    },
+    {
+      "model": "smol135",
+      "passed": 2,
+      "total": 8,
+      "categories": {
+        "arithmetic-control": {
+          "passed": 0,
+          "total": 4
+        },
+        "fewshot-control": {
+          "passed": 0,
+          "total": 2
+        },
+        "copy-control": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "errors": 0
+    },
+    {
+      "model": "smol360",
+      "passed": 2,
+      "total": 8,
+      "categories": {
+        "arithmetic-control": {
+          "passed": 0,
+          "total": 4
+        },
+        "fewshot-control": {
+          "passed": 0,
+          "total": 2
+        },
+        "copy-control": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "errors": 0
+    },
+    {
+      "model": "lfm350",
+      "passed": 6,
+      "total": 8,
+      "categories": {
+        "arithmetic-control": {
+          "passed": 4,
+          "total": 4
+        },
+        "fewshot-control": {
+          "passed": 0,
+          "total": 2
+        },
+        "copy-control": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "errors": 0
+    }
+  ]
+}

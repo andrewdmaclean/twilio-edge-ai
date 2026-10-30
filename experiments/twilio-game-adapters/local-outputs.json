@@ -1,0 +1,16 @@
+[
+ "<tool_call>\n{\"name\": \"fire\", \"arguments\": {\"angle\": 32, \"power\": 74}}\n</tool_call>",
+ "<tool_call>\n{\"name\": \"new_match\", \"arguments\": {}}\n</tool_call>",
+ "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+ "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"scissors\", \"relation\": \"left of\", \"anchor\": \"balloon\"}}\n</tool_call>",
+ "<tool_call>\n{\"name\": \"place\", \"arguments\": {\"part\": \"fan\", \"relation\": null, \"anchor\": null}}\n</tool_call>",
+ "<tool_call>\n{\"name\": \"not_a_command\", \"arguments\": {}}\n</tool_call>",
+ "{\"name\": \"fire\", \"arguments\": {\"angle\": 40, \"power\": 71}, \"reply\": \"A friendly hello from my cannon!\"}",
+ "{\"name\": \"move\", \"arguments\": {\"direction\": \"right\", \"distance\": 28}, \"reply\": \"A quick roll to the right!\"}",
+ "{\"name\": \"fire\", \"arguments\": {\"angle\": 50, \"power\": 73}, \"reply\": \"A friendly hello from my cannon!\"}",
+ "{\"name\": \"fire\", \"arguments\": {\"angle\": 50, \"power\": 73}, \"reply\": \"A friendly hello from my cannon!\"}",
+ "fixed: bucket 11 9, ball 5 1\nbin: trampoline, trampoline\nsolution: trampoline 5 3",
+ "fixed: ball 1 0, bucket 5 8\nbin: trampoline, trampoline\nsolution: trampoline 1 7",
+ "fixed: ramp 6 11, ramp 8 8, bucket 10 12, ball 6 2\nbin: ramp, ramp\nsolution: ramp 6 8",
+ "fixed: bucket 11 8, scissors 10 2, trampoline 8 6, ball 6 1\nbin: ramp, fan, ramp\nsolution: ramp 6 4, fan 4 5"
+]

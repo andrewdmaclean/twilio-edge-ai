@@ -1,0 +1,22 @@
+[
+  {"game":"tanks","text":"fire at angle 45 power 70","name":"fire","args":{"angle":45,"power":70}},
+  {"game":"tanks","text":"shoot at 30 degrees with 80 power","name":"fire","args":{"angle":30,"power":80}},
+  {"game":"tanks","text":"move east 12","name":"move","args":{"direction":"east","distance":12}},
+  {"game":"tanks","text":"drive west by 5 units","name":"move","args":{"direction":"west","distance":5}},
+  {"game":"tanks","text":"switch to bouncer","name":"select_weapon","args":{"weapon":"bouncer"}},
+  {"game":"tanks","text":"select cluster","name":"select_weapon","args":{"weapon":"cluster"}},
+  {"game":"tanks","text":"start a new match","name":"new_match","args":{}},
+  {"game":"tanks","text":"fire at angle 45","name":null,"args":{}},
+  {"game":"tanks","text":"hello","name":null,"args":{}},
+  {"game":"tanks","text":"what does the wind do?","name":null,"args":{}},
+  {"game":"machine","text":"place the ramp under the bucket","name":"place","args":{"part":"ramp","relation":"under","anchor":"bucket"}},
+  {"game":"machine","text":"put the ball beside the ramp","name":"place","args":{"part":"ball","relation":"beside","anchor":"ramp"}},
+  {"game":"machine","text":"connect the ramp to the fan using a rope","name":"connect","args":{"from":"ramp","to":"fan","with":"rope"}},
+  {"game":"machine","text":"attach a rope between the bucket and pulley","name":"connect","args":{"from":"bucket","to":"pulley","with":"rope"}},
+  {"game":"machine","text":"rotate the gear clockwise","name":"adjust","args":{"part":"gear","change":"clockwise"}},
+  {"game":"machine","text":"lower the ramp slightly","name":"adjust","args":{"part":"ramp","change":"lower slightly"}},
+  {"game":"machine","text":"remove the balloon","name":"remove","args":{"part":"balloon"}},
+  {"game":"machine","text":"take out the spring","name":"remove","args":{"part":"spring"}},
+  {"game":"machine","text":"run the machine","name":"run","args":{}},
+  {"game":"machine","text":"how do I make a good puzzle?","name":null,"args":{}}
+]

@@ -1,0 +1,10 @@
+{"model":"hf/qwen-0.6B","modelFile":"hf/qwen-0.6B/onnx/model_q4.onnx","modelBytes":919096585,"loadMs":3349.760875,"rss":2394423296,"modelType":"qwen3","thinking":false}
+{"fact":"The kitchen door is locked. It has a small keyhole.","text":"I'm not sure if I can open the door.","tokens":11,"promptTokens":106,"stopReason":"eos","accepted":true,"ms":4745.492749999999,"rss":2125283328}
+{"fact":"You fish the key out of the coat pocket.","text":"I consider this an unpaid internship in locksmithing.","tokens":10,"promptTokens":103,"stopReason":"eos","accepted":true,"ms":4463.954959000001,"rss":2111782912}
+{"fact":"The kitchen door swings open. A sandwich sits on top of the fridge.","text":"I'm glad the door is open, but I don't need a","tokens":14,"promptTokens":108,"stopReason":"deadline","accepted":true,"ms":6253.081375,"rss":1367982080}
+{"fact":"You jump, but the sandwich is too high.","text":"I'm not sure if I can jump that high.","tokens":11,"promptTokens":103,"stopReason":"eos","accepted":true,"ms":5025.7770420000015,"rss":1445494784}
+{"fact":"You push the chair against the fridge. The sandwich is within reach.","text":"I'm not sure if that's a good idea.","tokens":11,"promptTokens":107,"stopReason":"eos","accepted":true,"ms":4721.532999999999,"rss":1513914368}
+{"fact":"You nudge the sandwich off the fridge with the broom. It lands on the floor.","text":"I think this is a funny moment in the kitchen.","tokens":11,"promptTokens":112,"stopReason":"eos","accepted":false,"ms":4755.7329590000045,"rss":1521778688}
+{"fact":"The sandwich has no keyhole. Security through mayonnaise.","text":"I think this is a joke about security.","tokens":9,"promptTokens":106,"stopReason":"eos","accepted":true,"ms":4110.789875000002,"rss":1456193536}
+{"fact":"You eat the sandwich. You win!","text":"I'm not a raccoon, but I'd say this is funny!","tokens":15,"promptTokens":101,"stopReason":"eos","accepted":true,"ms":5235.388125000005,"rss":1455128576}
+{"model":"hf/qwen-0.6B","medianMs":4755.7329590000045,"maxMs":6253.081375,"maxRSS":2360400,"note":"Automatic acceptance is not a semantic correctness or humour score. Review each output."}

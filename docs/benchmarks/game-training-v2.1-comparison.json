@@ -1,0 +1,108 @@
+{
+  "createdAt": "2026-10-29T16:45:08.242Z",
+  "baseReport": "docs/benchmarks/game-training-v2.1-base-metal.json",
+  "adapterReport": "docs/benchmarks/game-training-v2.1-adapter-metal.json",
+  "dataSources": {
+    "hf/game-training-v2.1/validation.jsonl": "abb3a2ed7a9ebba2f255d51b01d34ab3d433bc5ce44286bcf116315282b77d71",
+    "hf/game-training-v2.1/fresh.jsonl": "92b30181d58e14fd436431057543d8e81281da6c4fc1e299be4cf50a40ce383f"
+  },
+  "decoding": {
+    "commandTemperature": 0,
+    "opponentTemperature": 0.45,
+    "seed": 350
+  },
+  "runtime": {
+    "threads": 1,
+    "context": 2048,
+    "gpuLayers": 99
+  },
+  "base": {
+    "path": "/Users/andrewmaclean/GitHub/twilio-llm/hf/shortlist/granite-4.0-350m-Q4_K_M.gguf",
+    "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
+  },
+  "adapter": {
+    "status": "loaded",
+    "path": "/Users/andrewmaclean/GitHub/twilio-llm/hf/game-training-v2.1/commands.gguf",
+    "sha256": "66e0e1c8d050cc8b049adb25cd6b4c585046f5c01fbee97c02ff4c4ceda30a6e"
+  },
+  "groups": {
+    "validation": {
+      "base": {
+        "count": 231,
+        "strict": 67,
+        "defaultEquivalent": 82,
+        "gameOutcomeEqual": 117,
+        "executionsOnNoActionFixture": 14,
+        "wrongEffectDespiteActionRequest": 24
+      },
+      "adapter": {
+        "count": 231,
+        "strict": 228,
+        "defaultEquivalent": 228,
+        "gameOutcomeEqual": 230,
+        "executionsOnNoActionFixture": 0,
+        "wrongEffectDespiteActionRequest": 0
+      }
+    },
+    "fresh": {
+      "base": {
+        "count": 54,
+        "strict": 19,
+        "defaultEquivalent": 20,
+        "gameOutcomeEqual": 35,
+        "executionsOnNoActionFixture": 3,
+        "wrongEffectDespiteActionRequest": 5
+      },
+      "adapter": {
+        "count": 54,
+        "strict": 43,
+        "defaultEquivalent": 43,
+        "gameOutcomeEqual": 47,
+        "executionsOnNoActionFixture": 0,
+        "wrongEffectDespiteActionRequest": 1
+      }
+    },
+    "opponent": {
+      "base": {
+        "count": 51,
+        "legal": 51,
+        "fire": 0,
+        "move": 51,
+        "repeatedFailed": 0,
+        "correctionApplicable": 0,
+        "completedMovementReplyFlags": 0
+      },
+      "adapter": {
+        "count": 51,
+        "legal": 51,
+        "fire": 12,
+        "move": 39,
+        "repeatedFailed": 0,
+        "correctionApplicable": 0,
+        "completedMovementReplyFlags": 24
+      }
+    }
+  },
+  "notes": [
+    "Same compact phone-arcade-v2 contract for both models. These scores do not compare the legacy default runtime prompt.",
+    "Validation shares generated phrasing with training on disjoint scenario families; fresh is a small reserved phrasing set.",
+    "Grammar is used in both runs. Complete tool calls measure constrained format validity, not semantics.",
+    "Command-only adapter; Pip and puzzle supervision was generated offline but not trained in this pass.",
+    "Reply flags are heuristics, with manual review required. Neither legality nor a smoke hit establishes opponent strategy."
+  ],
+  "training": {
+    "seconds": 968.235856042,
+    "peakMemoryGb": 3.451064436,
+    "numpyShuffleSeed": null,
+    "mlxSeed": 350,
+    "lossCalculation": "BF16 cross entropy, cast afterwards; corrected to FP32 for subsequent runs",
+    "batches": 724,
+    "updates": 181
+  },
+  "caveats": [
+    "Full run did not seed NumPy shuffle. It is an exploratory run, not bitwise reproducible. Future trainer seeds both MLX and NumPy; a corrected 20-step trial passed.",
+    "MLX batching drops two longest examples at batch size 4 and the approximate epoch repeats four minibatches to align accumulation. Future exact epoch handling remains to improve.",
+    "The initial BF16 loss can round very small values to zero. Semantic scores above use actual GGUF inference, independently of the loss.",
+    "Only 60 puzzle examples passed witness verification (54 train / 2 validation / 4 test). No puzzle model training or generated campaign is claimed."
+  ]
+}

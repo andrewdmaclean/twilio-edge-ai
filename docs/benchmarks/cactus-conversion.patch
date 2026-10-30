@@ -1,0 +1,25 @@
+diff --git a/python/cactus/convert/quantization/cq.py b/python/cactus/convert/quantization/cq.py
+index 2d39423..fc05b41 100644
+--- a/python/cactus/convert/quantization/cq.py
++++ b/python/cactus/convert/quantization/cq.py
+@@ -20,7 +20,7 @@ from ..cactus_adapters.tensor_io import (
+ )
+ 
+ HEADER_SIZE = 84
+-GROUP_SIZE = 128
++GROUP_SIZE = 32
+ PRECISION_CQ = {1: 3, 2: 4, 3: 5, 4: 6}
+ FLAG_ORTHOGONAL_ROTATION = 1 << 1
+ FLAG_INTERLEAVED_4ROW = 1 << 2
+diff --git a/python/cactus/transpiler/Generator/constants.py b/python/cactus/transpiler/Generator/constants.py
+index 1bdff2d..4db5881 100644
+--- a/python/cactus/transpiler/Generator/constants.py
++++ b/python/cactus/transpiler/Generator/constants.py
+@@ -50,6 +50,7 @@ STATIC_CACHE_OUTPUT_COMPONENTS = {
+ }
+ 
+ PASS_THROUGH_TARGETS = {
++    "aten.alias.default",
+     "aten._assert_tensor_metadata.default",
+     "aten.clone.default",
+     "aten.contiguous.default",
