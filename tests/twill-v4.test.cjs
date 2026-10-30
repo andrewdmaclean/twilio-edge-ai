@@ -26,11 +26,6 @@ test('reply checks catch lines that contradict the action',()=>{
   assert.ok(replyProblems({name:'move',arguments:{direction:'right',distance:30},reply:'You are now at your new position.'},o).includes('claims-completed-move'));
   assert.deepEqual(replyProblems({name:'fire',arguments:{angle:45,power:66},reply:'A little more power this time.'},o),[]);
 });
-test('TWILL_LORA loads only on TWILL; the command adapter stays on commands',()=>{
-  const made=[];const factory=o=>{made.push(o);return{name:'m',metadata:{},close(){}};};
-  createGameModel({factory,commands:{loraPath:'commands.gguf'},opponent:{loraPath:'twill.gguf'}});
-  assert.equal(made[0].loraPath,'commands.gguf');assert.equal(made[1].loraPath,'twill.gguf');
-});
 test('TWILL checkpoint choice uses validation only and prefers earlier epochs on ties',()=>{
   assert.throws(()=>score({rows:[{split:'test'}]}),/validation only/);
   const s={count:5,errors:0,actionType:4,replyConsistent:5,exact:2};

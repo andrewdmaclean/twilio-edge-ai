@@ -44,8 +44,8 @@
       const r=await fetch('/api/preview/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:target,text,session}),signal:AbortSignal.timeout(240000)});
       const out=await r.json();if(!r.ok)throw new Error(out.error||'Preview request failed.');
       $('preview-trace').hidden=false;$('preview-flag').hidden=false;$('preview-flag-send').disabled=false;$('preview-flag-note').value='';$('preview-flag-status').textContent='';
-      $('preview-raw').textContent=(out.raw||'(empty output)')+(out.opponent?.raw?'\n\nTWILL — REAL MODEL OUTPUT\n'+out.opponent.raw:'')+(out.designer?.tries?'\n\nPUZZLE DESIGNER — REAL MODEL OUTPUT\n'+out.designer.tries.map((t,i)=>`Try ${i+1}: ${t.valid&&t.fits?'accepted':'rejected — '+(t.reason||'does not match the request')}\n${t.raw}`).join('\n\n'):'');
-      $('preview-call').textContent=(out.call?JSON.stringify(out.call,null,2):'No tool call returned.')+(out.opponent?.call?'\n\nTWILL ACTION\n'+JSON.stringify(out.opponent.call,null,2):'');
+      $('preview-raw').textContent=(out.raw||'(empty output)');
+      $('preview-call').textContent=(out.call?JSON.stringify(out.call,null,2):'No tool call returned.')+(out.opponent?.call?'\n\nTWILL (RULE-BASED BOT)\n'+JSON.stringify(out.opponent.call,null,2):'');
       $('preview-result').textContent=JSON.stringify(out.validation,null,2)+'\n\n'+out.detail+(out.opponent?.error?'\n\nOpponent error: '+out.opponent.error:'');
       $('preview-status').textContent=`${out.applied?'Applied to preview': 'Board unchanged'} · ${(out.ms/1000).toFixed(1)}s · ${out.detail}`;
       // Board updates arrive exclusively through the mock Sync event stream.

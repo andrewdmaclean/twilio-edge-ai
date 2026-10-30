@@ -11,15 +11,15 @@ function harness(model=opponent) {
   const events=[];
   return {events,run:(state,call=shot)=>playTurn({state,call,model,publish:e=>{if(e.state)assert.equal(validateSnapshot(e.state),true,JSON.stringify(e.state).slice(0,400));events.push(structuredClone(e));},wait:async()=>{},now:()=>1000})};
 }
-test('turn orders animated player shot, impact, model reply, opponent shot and return to player',async()=>{
+test('turn orders animated player shot, impact, TWILL reply, opponent shot and return to player',async()=>{
   const h=harness(),r=await h.run(previews.tanks);
   const phases=h.events.map(e=>e.state.phase);
   assert.deepEqual(phases,['player-shot','ready','opponent-thinking','opponent-thinking','opponent-shot','ready','ready']);
   assert.equal(h.events[0].state.players[1].health,100);
   assert.equal(h.events[1].state.players[1].health,65);
-  assert.equal(r.state.opponent.source,'model');assert.equal(r.state.round,2);
+  assert.equal(r.state.opponent.source,'bot');assert.equal(r.state.round,2);
   assert.equal(r.state.phase,'ready');assert.ok(r.state.players[0].health<100);
-  assert.ok(h.events.some(e=>e.activity?.label==='TWILL · MODEL'));
+  assert.ok(h.events.some(e=>e.activity?.label==='TWILL'));
 });
 test('match victory ends the turn without asking the opponent for another move',async()=>{
   const s=structuredClone(previews.tanks);s.players[1].health=35;
@@ -60,9 +60,11 @@ test('fans, trampolines, scissors and candle flames change physical state',()=>{
 test('machine run publishes animation then its outcome and supports late-join playback',async()=>{
   const s=structuredClone(previews.machine);s.parts.push({part:'ramp',x:3,y:4});
   const h=harness(),r=await h.run(s,{name:'run',arguments:{}});
-  assert.equal(h.events[0].state.phase,'machine-running');assert.equal(r.state.simulation.won,true);
-  assert.equal(r.state.phase,'ready');assert.equal(validateMotion(r.state.motion),true);
-  const end=sample(r.state.motion,100000);assert.equal(end.progress,1);assert.equal(end.bodies[0].x,406);
+  assert.equal(h.events[0].state.phase,'machine-running');
+  const solved=h.events.find(e=>e.state.simulation?.won).state;
+  assert.equal(validateMotion(solved.motion),true);
+  const end=sample(solved.motion,100000);assert.equal(end.progress,1);assert.equal(end.bodies[0].x,406);
+  assert.equal(r.state.level,2,'a solved level moves straight on');assert.equal(r.state.phase,'ready');
 });
 test('motion sampling interpolates shots and rejects malformed animation payloads',()=>{
   const m={id:'test',kind:'shot',actor:0,startedAt:100,duration:1000,path:[[10,20],[30,40]],impact:[30,40],damage:5};
@@ -95,47 +97,15 @@ function solvedBoard() {
   return {...s,level:1};
 }
 const run={name:'run',arguments:{}};
-test('solving a level asks the LLM designer and shows its verified level next',async()=>{
-  const next=generatorPuzzle(3).puzzle,levels=[];
-  const h=harness({designPuzzle:async level=>{levels.push(level);return {state:{...puzzleState(next),level,title:`Level ${level}: designed by the LLM.`},attempts:3,tries:[{raw:'x',valid:false,reason:'overlap'},{raw:'y',valid:true,fits:true}]};}});
-  const r=await h.run(solvedBoard(),run);
-  assert.deepEqual(levels,[2]);
-  assert.ok(h.events.some(e=>e.state.phase==='designing'));
-  assert.equal(r.state.level,2);assert.equal(r.state.designer.source,'model');assert.match(r.state.title,/designed by the LLM/);
-  assert.equal(r.state.fixedCount,next.fixed.length);assert.deepEqual(r.state.bin,next.bin);
-  assert.ok(h.events.some(e=>e.activity?.label==='DESIGNER · MODEL'&&/try 2 of 3/.test(e.activity.text)));
+test('solving a level loads the next generated level at once, and it is solvable and harder over time',async()=>{
+  const {verify}=require('../scripts/machine-puzzles.cjs');
+  const h=harness(),r=await h.run(solvedBoard(),run);
+  assert.equal(r.state.level,2);assert.equal(r.state.phase,'ready');assert.match(r.state.title,/^Level 2/);
+  assert.ok(h.events.some(e=>e.activity?.label==='NEW LEVEL'));
+  assert.equal(r.state.designer,undefined,'no LLM designer');
+  for(const level of [2,12,30]){const g=generatorPuzzle(level);assert.equal(verify(g.puzzle,{requireEveryPart:true}).valid,true,'level '+level);}
 });
-test('when no LLM design passes, the generator level is used and labelled honestly',async()=>{
-  const h=harness({designPuzzle:async()=>({puzzle:null,tries:[{},{},{}]})}),r=await h.run(solvedBoard(),run);
-  assert.equal(r.state.level,2);assert.equal(r.state.designer.source,'generator');
-  assert.match(r.state.title,/puzzle generator/);assert.match(r.state.detail,/None of the LLM's 3 designs passed/);
-});
-test('a designer error falls back to the generator and reports the error',async()=>{
-  const h=harness({designPuzzle:async()=>{throw new Error('Designer model unavailable');}}),r=await h.run(solvedBoard(),run);
-  assert.equal(r.state.designer.source,'generator');assert.match(r.state.detail,/Designer model unavailable/);
-});
-test('a failed run never asks the designer',async()=>{
-  const h=harness({designPuzzle:()=>{throw new Error('Should not run');}}),r=await h.run(previews.machine,run);
-  assert.equal(r.state.level,1);assert.equal(r.designer,undefined);
-});
-test('the designer rejects a design that repeats a recent level and remembers new ones',async()=>{
-  const {designPuzzle,campaign}=require('../scripts/puzzle-designer.cjs');
-  const seen=[],raw='fixed: ball 3 2, bucket 9 10\nbin: ramp\nsolution: ramp 3 4';
-  const out=await designPuzzle({complete:async o=>{seen.push(o.seed);return raw;}},4,{avoid:[raw]});
-  assert.equal(out.puzzle,null);assert.deepEqual(out.tries.map(t=>t.reason),Array(3).fill('repeats a recent level'));
-  assert.deepEqual(seen,[362,363,364],'seeds differ per level');
-  assert.equal(campaign(4).difficulty,'easy');
-  const next=generatorPuzzle(3).puzzle,h=harness({designPuzzle:async(level,o)=>({state:{...puzzleState(next),level,title:'t'},tries:[{raw:' new design '}],avoid:o.avoid})});
-  const r=await h.run({...solvedBoard(),recentDesigns:['old']},run);
-  assert.deepEqual(r.state.recentDesigns,['old','new design']);
-});
-test('a hosted turn can stop at TWILL thinking and finish in a separate opponentTurn call',async()=>{
-  const {opponentTurn}=require('../scripts/play-turn.cjs');
-  const events=[],publish=e=>{assert.equal(validateSnapshot(e.state),true);events.push(e);};
-  const first=await playTurn({state:previews.tanks,call:shot,model:opponent,publish,wait:async()=>{},now:()=>1000,opponent:false});
-  assert.equal(first.state.phase,'opponent-thinking');assert.equal(first.state.players[0].health,100);
-  const second=await opponentTurn({state:first.state,model:opponent,publish,wait:async()=>{},now:()=>2000});
-  assert.equal(second.state.phase,'ready');assert.equal(second.state.round,2);assert.ok(second.state.players[0].health<100);
-  const whole=await playTurn({state:previews.tanks,call:shot,model:opponent,publish:()=>{},wait:async()=>{},now:()=>1000});
-  assert.deepEqual({...second.state,motion:undefined},{...whole.state,motion:undefined},'split turn ends where the single call does');
+test('a failed run stays on the same level',async()=>{
+  const h=harness(),r=await h.run(previews.machine,run);
+  assert.equal(r.state.level,1);
 });

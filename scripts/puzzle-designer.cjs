@@ -38,7 +38,7 @@ function generatorPuzzle(level) {
   const { difficulty } = campaign(level);
   for (let k = 0; k < 20; k++) {
     const [row] = generate({ count: 1, seed: `campaign:${level}:${k}`, maxTries: 500, difficulty });
-    if (row) return { puzzle: row.puzzle, state: { ...puzzleState(row.puzzle), level, title: `Level ${level}: built by the puzzle generator.` } };
+    if (row) return { puzzle: row.puzzle, state: { ...puzzleState(row.puzzle), level, title: `Level ${level}` } };
   }
   return null;
 }

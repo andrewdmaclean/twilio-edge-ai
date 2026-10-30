@@ -1,6 +1,6 @@
 /* Hosted display bridge: Twilio Sync -> PhoneArcade.receive(). Plays each turn's timeline with the same
-   timing the local preview uses, warms the model step by step, asks for TWILL's turn or the next designed level
-   when the board says so, and tells the server which game this screen shows (calls control that game). */
+   timing the local preview uses, warms the model step by step, and tells the server which game this screen
+   shows (calls control that game). */
 (function (root) {
   'use strict';
   // Re-time one timeline item for this browser. `base` is the browser time of the turn's first item; motion
@@ -19,33 +19,15 @@
   const getJson = async url => { const r = await fetch(url, { method: 'POST', cache: 'no-store' }); const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.status); return j; };
   const bases = new Map();
   let ready = false;
-  const running = new Set();
 
   function apply(e) {
-    if (e.state) {
-      api.receive({ type: 'snapshot', state: e.state });
-      if (e.state.phase === 'opponent-thinking') loop('/twill');
-      if (e.state.phase === 'designing') loop('/design');
-    }
+    if (e.state) api.receive({ type: 'snapshot', state: e.state });
     if (e.activity) api.receive({ type: 'activity', ...e.activity });
   }
   function play(item) {
     if (!bases.has(item.turn)) bases.set(item.turn, Date.now() + 150 - item.at);
     const e = retime(item, bases.get(item.turn));
     setTimeout(() => apply(e), Math.max(0, e.when - Date.now()));
-  }
-  // Call a bounded step (/twill or /design) until it reports done or idle.
-  async function loop(url) {
-    if (running.has(url)) return;
-    running.add(url);
-    try {
-      for (let i = 0; i < 20; i++) {
-        const r = await getJson(url);
-        if (r.done || r.idle) return;
-        await sleep(r.busy || r.warming ? 1500 : 50);
-      }
-    } catch (error) { status((url === '/twill' ? 'TWILL' : 'The designer') + ' could not finish: ' + error.message); }
-    finally { running.delete(url); }
   }
   const shown = () => (location.hash === '#machine' ? 'machine' : 'tanks');
   const select = () => getJson('/select?game=' + shown()).catch(() => {});
@@ -72,8 +54,7 @@
     list.on('itemAdded', e => play(e.item.data));
     select(); window.addEventListener('hashchange', select);
     await warm();
-    for (const b of boards) { if (b.state?.phase === 'opponent-thinking') loop('/twill'); if (b.state?.phase === 'designing') loop('/design'); }
     // Keep this container warm while the display is open, and re-warm if Twilio moved us to a new one.
-    setInterval(() => { if (!running.size) warm(); }, 180000);
+    setInterval(warm, 180000);
   })().catch(error => status('Sync connection failed: ' + error.message));
 })(typeof window === 'undefined' ? globalThis : window);

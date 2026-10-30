@@ -5,7 +5,7 @@ const fs = require('fs'), crypto = require('crypto'), zlib = require('zlib');
 const { pipeline } = require('stream/promises');
 const { Readable } = require('stream');
 const m = JSON.parse(fs.readFileSync(process.env.MANIFEST, 'utf8'));
-const ADAPTERS = ['commands', 'twill', 'designer'];
+const ADAPTERS = ['commands'];
 async function asset(path) {
   const url = `https://${process.env.DOMAIN_NAME}${path}`;
   const r = await fetch(url, { headers: { 'X-Twilio-Signature': crypto.createHmac('sha1', process.env.AUTH_TOKEN).update(url).digest('base64') } });

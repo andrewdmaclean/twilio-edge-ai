@@ -7,6 +7,7 @@ const { playTurn } = require('./play-turn.cjs');
 const { createMockSync } = require('./mock-sync.cjs');
 const { buildReport, misses } = require('./eval-report.cjs');
 const { createReviewQueue } = require('./review-queue.cjs');
+const { describe } = require('../games/shared/commands');
 const model = createGameModel();
 const sync = createMockSync();
 const reviews = createReviewQueue();
@@ -75,6 +76,7 @@ const server = http.createServer(async (req, res) => {
     publish({state:{...before,phase:'parsing',title:'Listening to your move.',detail:'The model is translating your command.'},activity:{game:body.game,text:body.text.slice(0,200),label:'INPUT'}});
     try {
       const result=await model.infer(body.game,body.text.trim(),before);
+      publish({activity:{game:body.game,text:describe(result.call),label:'AI UNDERSTOOD'}});
       let outcome;
       if(result.validation.kind==='call') {
         outcome=await playTurn({state:before,call:result.call,model,publish});
@@ -83,7 +85,7 @@ const server = http.createServer(async (req, res) => {
         publish({state:before,activity:{game:body.game,text:outcome.detail.slice(0,200),label:'COMMAND FEEDBACK'}});
       }
       reviews.remember(body.session,{game:body.game,text:body.text.trim(),before,raw:result.raw,call:result.call,validation:result.validation,
-        applied:outcome.applied,detail:outcome.detail,after:outcome.state,opponent:outcome.opponent??null,designer:outcome.designer??null,model:model.metadata});
+        applied:outcome.applied,detail:outcome.detail,after:outcome.state,opponent:outcome.opponent??null,model:model.metadata});
       json(res,200,{...result,...outcome,revision:sync.room(body.session).revision,model:model.name,modelMetadata:model.metadata,ms:Math.round(performance.now()-start)});
     } catch(error) {
       // Parsing errors leave the player's previous board intact and unlock every display.

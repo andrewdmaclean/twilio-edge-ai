@@ -1,2 +1,33 @@
-{"requests":10,"designs":30,"parsed":30,"valid":3,"fitsRequest":30,"validAndFits":3,"copiedFromTraining":0,"distinctAccepted":2,"requestsWithAnAcceptedDesign":3,"reasons":{"answer does not win":26,"overlap":1}}
-{"requests":20,"designs":60,"parsed":60,"valid":9,"fitsRequest":60,"validAndFits":9,"copiedFromTraining":0,"distinctAccepted":8,"requestsWithAnAcceptedDesign":8,"reasons":{"answer does not win":49,"overlap":1,"starting board already wins":1}}
+{"requests":10,"designs":30,"parsed":30,"valid":3,"fitsRequest":30,"validAndFits":3,"copiedFromTraining":0,"distinctAccepted":2,"requestsWithAnAcceptedDesign":3,"reasons":{"answer does not win":25,"an answer part is unnecessary":1,"overlap":1}}
+{"requests":20,"designs":60,"parsed":60,"valid":9,"fitsRequest":60,"validAndFits":9,"copiedFromTraining":0,"distinctAccepted":8,"requestsWithAnAcceptedDesign":8,"reasons":{"answer does not win":48,"an answer part is unnecessary":1,"overlap":1,"starting board already wins":1}}
+{"requests":30,"designs":90,"parsed":90,"valid":13,"fitsRequest":90,"validAndFits":13,"copiedFromTraining":0,"distinctAccepted":10,"requestsWithAnAcceptedDesign":12,"reasons":{"answer does not win":72,"an answer part is unnecessary":1,"overlap":3,"starting board already wins":1}}
+{"requests":40,"designs":120,"parsed":120,"valid":20,"fitsRequest":120,"validAndFits":20,"copiedFromTraining":0,"distinctAccepted":12,"requestsWithAnAcceptedDesign":18,"reasons":{"answer does not win":93,"an answer part is unnecessary":2,"overlap":3,"starting board already wins":2}}
+{"requests":50,"designs":150,"parsed":150,"valid":23,"fitsRequest":150,"validAndFits":23,"copiedFromTraining":0,"distinctAccepted":15,"requestsWithAnAcceptedDesign":21,"reasons":{"answer does not win":116,"an answer part is unnecessary":3,"overlap":4,"starting board already wins":4}}
+{"requests":60,"designs":180,"parsed":180,"valid":28,"fitsRequest":180,"validAndFits":28,"copiedFromTraining":0,"distinctAccepted":18,"requestsWithAnAcceptedDesign":25,"reasons":{"answer does not win":140,"an answer part is unnecessary":3,"overlap":4,"starting board already wins":5}}
+{"requests":70,"designs":210,"parsed":210,"valid":34,"fitsRequest":210,"validAndFits":34,"copiedFromTraining":0,"distinctAccepted":20,"requestsWithAnAcceptedDesign":30,"reasons":{"answer does not win":163,"an answer part is unnecessary":3,"overlap":4,"starting board already wins":6}}
+{"requests":80,"designs":240,"parsed":240,"valid":39,"fitsRequest":240,"validAndFits":39,"copiedFromTraining":0,"distinctAccepted":23,"requestsWithAnAcceptedDesign":34,"reasons":{"answer does not win":183,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":8}}
+{"requests":90,"designs":270,"parsed":270,"valid":43,"fitsRequest":270,"validAndFits":43,"copiedFromTraining":0,"distinctAccepted":23,"requestsWithAnAcceptedDesign":38,"reasons":{"answer does not win":209,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":8}}
+{"requests":100,"designs":300,"parsed":300,"valid":47,"fitsRequest":300,"validAndFits":47,"copiedFromTraining":0,"distinctAccepted":23,"requestsWithAnAcceptedDesign":42,"reasons":{"answer does not win":234,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":9}}
+{"requests":110,"designs":330,"parsed":330,"valid":49,"fitsRequest":330,"validAndFits":49,"copiedFromTraining":0,"distinctAccepted":24,"requestsWithAnAcceptedDesign":44,"reasons":{"answer does not win":257,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":13,"answer uses a part not in the bin":1}}
+{"requests":120,"designs":360,"parsed":360,"valid":52,"fitsRequest":360,"validAndFits":52,"copiedFromTraining":0,"distinctAccepted":24,"requestsWithAnAcceptedDesign":47,"reasons":{"answer does not win":283,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":14,"answer uses a part not in the bin":1}}
+{"requests":130,"designs":390,"parsed":390,"valid":52,"fitsRequest":390,"validAndFits":52,"copiedFromTraining":0,"distinctAccepted":24,"requestsWithAnAcceptedDesign":47,"reasons":{"answer does not win":309,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":18,"answer uses a part not in the bin":1}}
+{"requests":140,"designs":420,"parsed":420,"valid":54,"fitsRequest":420,"validAndFits":54,"copiedFromTraining":0,"distinctAccepted":24,"requestsWithAnAcceptedDesign":49,"reasons":{"answer does not win":335,"an answer part is unnecessary":3,"overlap":7,"starting board already wins":20,"answer uses a part not in the bin":1}}
+{"requests":150,"designs":450,"parsed":450,"valid":59,"fitsRequest":450,"validAndFits":59,"copiedFromTraining":0,"distinctAccepted":24,"requestsWithAnAcceptedDesign":53,"reasons":{"answer does not win":359,"an answer part is unnecessary":4,"overlap":7,"starting board already wins":20,"answer uses a part not in the bin":1}}
+{
+  "requests": 150,
+  "designs": 450,
+  "parsed": 450,
+  "valid": 59,
+  "fitsRequest": 450,
+  "validAndFits": 59,
+  "copiedFromTraining": 0,
+  "distinctAccepted": 24,
+  "requestsWithAnAcceptedDesign": 53,
+  "reasons": {
+    "answer does not win": 359,
+    "an answer part is unnecessary": 4,
+    "overlap": 7,
+    "starting board already wins": 20,
+    "answer uses a part not in the bin": 1
+  }
+}

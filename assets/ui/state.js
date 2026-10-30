@@ -21,7 +21,7 @@
     if(s.recentDesigns!==undefined&&(!Array.isArray(s.recentDesigns)||s.recentDesigns.length>10||!s.recentDesigns.every(d=>short(d,400))))return false;
     if(s.designer!==undefined&&(!s.designer||!['model','generator'].includes(s.designer.source)))return false;
     if(s.motion!==undefined&&!validateMotion(s.motion))return false;
-    if(s.opponent!==undefined&&(!s.opponent||!short(s.opponent.reply)||!['model','unavailable'].includes(s.opponent.source)))return false;
+    if(s.opponent!==undefined&&(!s.opponent||!short(s.opponent.reply)||!['model','bot','unavailable'].includes(s.opponent.source)))return false;
     if(s.simulation!==undefined&&(!s.simulation||typeof s.simulation.won!=='boolean'||!short(s.simulation.reason)||!finite(s.simulation.elapsed,0,12000)))return false;
     if (s.game === 'tanks') {
       if(s.terrain!==undefined&&(!Array.isArray(s.terrain)||s.terrain.length!==181||!s.terrain.every(v=>finite(v,180,390))))return false;

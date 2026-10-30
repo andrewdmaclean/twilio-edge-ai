@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble the Phone Arcade Service: model + command/TWILL/designer adapters + llama.cpp as PROTECTED assets, the big-screen
+# Assemble the Phone Arcade Service: model + command adapter + llama.cpp as PROTECTED assets, the big-screen
 # display as public assets, and the Functions (sms, twill, warm, sync-token). Keeps OUT/.env and deploy info.
 # Usage: build.sh OUT_DIR PHONE_NUMBER
 set -euo pipefail
@@ -10,8 +10,6 @@ mkdir -p "$OUT"; rm -rf "$OUT/assets" "$OUT/functions"; mkdir -p "$OUT/assets/ui
 split -b 20000000 -d -a 2 hf/shortlist/granite-4.0-350m-Q4_K_M.gguf "$OUT/assets/model-"
 for f in "$OUT"/assets/model-??; do mv "$f" "$f.protected.bin"; done
 cp hf/game-training-v3/selected.gguf "$OUT/assets/commands.protected.bin"
-cp hf/twill-training-v5/selected.gguf "$OUT/assets/twill.protected.bin"
-cp hf/puzzle-training-v5.1/selected.gguf "$OUT/assets/designer.protected.bin"
 for f in hf/llamacpp-bundle/*.gz; do cp "$f" "$OUT/assets/llama-$(basename "$f").protected.bin"; done
 node -e '
 const fs=require("fs"),d=process.argv[1]+"/assets",names=fs.readdirSync(d).filter(f=>f.includes(".protected.")).map(f=>f.replace(".protected",""));

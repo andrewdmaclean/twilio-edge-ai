@@ -33,24 +33,15 @@ function designerMisses(report) {
   return report.rows.flatMap(r => r.samples.filter(s => !s.accepted).map(s => ({ request: r.request, design: s.raw, reason: s.reason || (s.fits ? null : 'does not match the request') })));
 }
 
-// Each section lists the models to compare; missing files show as "not run yet".
+// Each section lists the models to compare; missing files show as "not run yet". The game's one model job is
+// understanding commands (TWILL is a rule-based bot; levels come from the verified generator).
 function sections() {
-  const twillEpoch = selectedEpoch('hf/twill-training-v5/checkpoint-selection.json');
   return [
     { id: 'commands', title: 'Player commands', subtitle: 'Reserved commands never used in training or model selection: 54 original + 100 newer.',
       kind: 'commands', splits: ['fresh', 'blind'], models: [
         { label: 'Base Granite', file: 'docs/benchmarks/game-training-v3-base-reserved.json' },
         { label: 'Command adapter v2', file: 'docs/benchmarks/game-training-v3-old-adapter-reserved.json' },
         { label: 'Command adapter v3', file: 'docs/benchmarks/game-training-v3-selected-adapter-reserved.json' }] },
-    { id: 'twill', title: 'TWILL — single turns', subtitle: 'Held-out validation turns with the notebook prompt.', kind: 'twill', models: [
-        { label: 'Base Granite', file: 'docs/benchmarks/twill-training-v5-base-validation-metal.json' },
-        { label: twillEpoch ? `TWILL adapter (pass ${twillEpoch})` : 'TWILL adapter', file: twillEpoch ? `docs/benchmarks/twill-training-v5-epoch-${twillEpoch}-validation-metal.json` : null }] },
-    { id: 'matches', title: 'TWILL — full matches', subtitle: 'The same 20 matches against a scripted player.', kind: 'matches', models: [
-        { label: 'Base Granite', file: 'docs/benchmarks/twill-v5-base-matches.json' },
-        { label: 'TWILL adapter', file: 'docs/benchmarks/twill-v5-adapter-matches.json' }] },
-    { id: 'designer', title: 'Puzzle designer', subtitle: 'Held-out test requests (layouts never seen in training), three designs each. Accepted = the simulator verifies it and it matches the request.', kind: 'designer', models: [
-        { label: 'Base Granite', file: 'docs/benchmarks/designer-v5-base-test.json' },
-        { label: 'Designer adapter', file: 'docs/benchmarks/designer-v5-adapter-test.json' }] },
   ];
 }
 function summarize(section, model) {

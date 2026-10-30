@@ -3,7 +3,7 @@
   const { previews, validateSnapshot, validateActivity } = window.PhoneArcadeState;
   const $ = id => document.getElementById(id);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const states = structuredClone(previews), logs = { tanks: [], machine: [] };
+  const states = structuredClone(previews), logs = { tanks: [], machine: [] }, heard = { tanks: null, machine: null };
   let current = location.hash === '#machine' ? 'machine' : 'tanks';
   let source = null;
   let transportConnected = false;
@@ -59,9 +59,10 @@
     $('scene').innerHTML = current === 'tanks' ? tanksScene(s) : machineScene(s);
     $('scene').classList.toggle('simulation-running',s.phase==='machine-running');
     window.PhoneArcadePlayback?.attach($('scene'),s.motion);
+    $('ai-panel').hidden = !heard[current]; if (heard[current]) { $('ai-heard').textContent = `“${heard[current].said}”`; $('ai-understood').textContent = heard[current].understood; }
     $('opponent-line').hidden=current!=='tanks';
     $('opponent-reply').textContent=s.opponent?.reply || (s.phase==='opponent-thinking'?'Choosing an action and a few words for you…':'Take your turn. TWILL will choose its next move.');
-    $('opponent-source').textContent=s.opponent?.source==='model'?'MODEL':s.opponent?.source==='unavailable'?'UNAVAILABLE':s.phase==='opponent-thinking'?'THINKING':'READY';
+    $('opponent-source').textContent=s.opponent?.source==='model'?'MODEL':s.opponent?.source==='bot'?'BOT':s.opponent?.source==='unavailable'?'UNAVAILABLE':s.phase==='opponent-thinking'?'THINKING':'READY';
     $('opponent-line').classList.toggle('thinking',s.phase==='opponent-thinking');
     $('parts-inventory').hidden=current!=='machine';
     if(current==='machine') {
@@ -112,6 +113,9 @@
     }
     if (event.type === 'activity' && validateActivity(event)) {
       logs[event.game].unshift({text:event.text,label:event.label}); logs[event.game] = logs[event.game].slice(0,8);
+      // The latest thing the player said, and what the model made of it.
+      if (event.label === 'INPUT') heard[event.game] = { said: event.text, understood: 'Understanding…' };
+      if (event.label === 'AI UNDERSTOOD' && heard[event.game]) heard[event.game].understood = event.text;
       if (event.game === current) render();
       return true;
     }

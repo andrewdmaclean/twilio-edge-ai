@@ -54,4 +54,22 @@ function check(call, tools) {
   return { kind: 'call', call };
 }
 
-module.exports = { normalize, check };
+// Plain-English summary of what the model understood, for the "AI understood" panel. "?" marks a value not said.
+function describe(call) {
+  if (!call) return 'No command understood.';
+  const a = call.arguments || {}, v = (x) => (x == null ? '?' : x), cells = a.distance ?? 1;
+  switch (call.name) {
+    case 'fire': return `Fire · angle ${v(a.angle)}° · power ${v(a.power)}`;
+    case 'move': return `Move ${v(a.direction)} ${v(a.distance)} px`;
+    case 'new_match': return 'Start a new match';
+    case 'place': return `Place the ${v(a.part)} ${v(a.relation)} the ${v(a.anchor)}`;
+    case 'adjust': return `Move the ${v(a.part)} ${v(a.direction)} ${cells} cell${cells === 1 ? '' : 's'}`;
+    case 'remove': return `Remove the ${v(a.part)}`;
+    case 'run': return 'Run the machine';
+    case 'ask_player': return `Needs more: ${String(a.question || '').slice(0, 150)}`;
+    case 'not_a_command': return 'Not a game command';
+    default: return String(call.name).slice(0, 60);
+  }
+}
+
+module.exports = { normalize, check, describe };

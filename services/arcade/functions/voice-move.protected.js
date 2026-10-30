@@ -11,7 +11,7 @@ exports.handler = async (context, event, callback) => {
     else {
       const r = await game.playerMove(sync, text);
       current = r.game;
-      line = r.reply || (r.won ? 'You solved it! The LLM is designing your next level.' : LINES[r.call?.name] || 'Done. Watch the screen.');
+      line = r.reply || (r.won ? 'You solved it! Here comes the next level.' : LINES[r.call?.name] || 'Done. Watch the screen.');
     }
   } catch (error) { console.error(error); line = 'Your move could not be run. Please try again.'; }
   const gather = twiml.gather({ input: 'speech', action: '/voice-move', method: 'POST', speechTimeout: 'auto', timeout: 30, hints: game.HINTS[current], language: 'en-US' });

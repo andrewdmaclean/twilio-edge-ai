@@ -88,8 +88,8 @@ function forced(rules, stacks) {
   }
 }
 
-// llama.cpp defaults after the grammar: top_k 40, top_p 0.95, min_p 0.05, then temperature.
-function choose(cands, temperature, rand) {
+// llama.cpp's default chain: top_k 40, top_p 0.95, min_p 0.05, then temperature, then a random draw.
+function sampleChain(cands, temperature, rand) {
   const sorted = [...cands].sort((a, b) => b.logprob - a.logprob);
   if (!temperature) return sorted[0];
   let ps = sorted.slice(0, 40).map(c => Math.exp(c.logprob)), sum = ps.reduce((a, b) => a + b, 0);
@@ -100,6 +100,13 @@ function choose(cands, temperature, rand) {
   let r = rand() * total;
   for (let k = 0; k < w.length; k++) { r -= w[k]; if (r <= 0) return sorted[k]; }
   return sorted[w.length - 1];
+}
+// Like llama.cpp's sampler (grammar not first): draw from the model's own distribution; only if that token breaks
+// the grammar, draw again from the grammar-allowed tokens. Filtering first changes the odds at sampled positions.
+function choose(all, valid, temperature, rand) {
+  if (!temperature) return sampleChain(valid, 0, rand);
+  const pick = sampleChain(all, temperature, rand);
+  return valid.includes(pick) ? pick : sampleChain(valid, temperature, rand);
 }
 
 // post(route, body) talks to llama-server. Returns the completion text plus pass counts for timing.
@@ -140,13 +147,13 @@ async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperatu
     // The end-of-text token is reported with empty text (or as <|...|>); it is allowed only where the grammar is complete.
     const isEnd = c => c.token === '' || /^<\|.*\|>$/.test(c.token);
     const ok = c => isEnd(c) ? complete(rules, stacks) : advance(rules, stacks, c.token).length > 0;
-    let cands = (r.completion_probabilities?.[0]?.top_logprobs || []).filter(ok);
+    let all = r.completion_probabilities?.[0]?.top_logprobs || [], cands = all.filter(ok);
     if (!cands.length) { // rare: the allowed token is outside the top candidates; look wider once
       r = await post('/completion', { prompt: ids, n_predict: 1, n_probs: 2000, temperature: 0, cache_prompt: true, ...extra });
-      cands = (r.completion_probabilities?.[0]?.top_logprobs || []).filter(ok);
+      all = r.completion_probabilities?.[0]?.top_logprobs || []; cands = all.filter(ok);
       if (!cands.length) throw new Error('No grammar-valid token among the model\'s candidates.');
     }
-    const pick = choose(cands, temperature, rand);
+    const pick = choose(all, cands, temperature, rand);
     if (isEnd(pick)) break; // end of output
     ids.push(pick.id); text += pick.token; stacks = advance(rules, stacks, pick.token);
   }

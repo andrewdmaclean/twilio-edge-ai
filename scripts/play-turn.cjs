@@ -35,28 +35,16 @@ async function playTurn({state,call,model,publish,wait=sleep,now=Date.now,oppone
     emit(settled,result.detail,motion.kind==='machine'?(settled.simulation.won?'PUZZLE SOLVED':'TRY AGAIN'):motion.kind==='move'?'MOVE':'IMPACT');
     return settled;
   }
-  // A solved level asks the LLM designer for the next one. Only simulator-verified designs are used; otherwise the
-  // generator supplies the level and the board says so.
-  async function nextLevel(solved) {
-    const level=solved.level+1;
-    emit({...solved,phase:'designing',title:`Level ${solved.level} solved!`,detail:`The LLM is designing level ${level}. The simulator checks every design.`},`The LLM is designing level ${level}.`,'DESIGNER');
-    let design,error;
-    try {design=await model.designPuzzle(level,{avoid:solved.recentDesigns||[]});} catch(e) {error=e.message;}
-    if(design?.state) {
-      const next={...design.state,detail:'Designed by the LLM and checked by the simulator. Place parts, then say “run the machine”.',designer:{source:'model'},
-        recentDesigns:[...(solved.recentDesigns||[]),design.tries.at(-1).raw.trim()].slice(-10)};
-      emit(next,`Level ${level} was designed by the LLM and passed the simulator check on try ${design.tries.length} of ${design.attempts??design.tries.length}.`,'DESIGNER · MODEL');
-      return {state:next,designer:{source:'model',tries:design.tries}};
-    }
-    const why=error?`The designer failed: ${error}`:`None of the LLM's ${design?.tries?.length??0} designs passed the simulator check.`;
-    const fallback=generatorPuzzle(level);
-    if(!fallback){const s={...solved,phase:'ready',detail:why.slice(0,200)};emit(s,s.detail,'DESIGNER · ERROR');return {state:s,designer:{source:'none',error,tries:design?.tries}};}
-    const next={...fallback.state,detail:`${why} This level comes from the puzzle generator instead.`.slice(0,200),designer:{source:'generator'},recentDesigns:solved.recentDesigns||[]};
-    emit(next,why.slice(0,200),'DESIGNER · FALLBACK');
-    return {state:next,designer:{source:'generator',error,tries:design?.tries}};
+  // A solved level moves straight on to the next one: generated, simulator-verified, harder as levels go up.
+  function nextLevel(solved) {
+    const level=solved.level+1,next=generatorPuzzle(level);
+    if(!next){const s={...solved,phase:'ready',detail:'The next level could not be generated. Run this one again.'};emit(s,s.detail,'GAME UPDATE');return {state:s};}
+    const s={...next.state,detail:'Place parts, then say “run the machine”.'};
+    emit(s,`Level ${level}. Get the ball into the bucket.`,'NEW LEVEL');
+    return {state:s};
   }
   let s=await present(state,outcome);
-  if(s.game==='machine'&&call.name==='run'&&s.simulation?.won&&typeof model.designPuzzle==='function')return {...outcome,...await nextLevel(s)};
+  if(s.game==='machine'&&call.name==='run'&&s.simulation?.won)return {...outcome,...nextLevel(s)};
   if(s.game!=='tanks'||call.name==='new_match'||s.winner)return {...outcome,state:s};
   s={...s,phase:'opponent-thinking',title:'TWILL is deciding its next move.',detail:'Your rival is choosing a move and a reply…'};
   // The previous reply belongs to the previous turn, so hide it while a new one is generated.
@@ -91,8 +79,8 @@ async function opponentTurn({state,model,publish,wait=sleep,now=Date.now}) {
     emit(s,s.detail,'OPPONENT ERROR');
     return {state:s,opponent:{error:error.message},detail:'TWILL is unavailable; your turn.'};
   }
-  s={...s,opponent:{source:'model',reply:opponent.reply}};
-  emit(s,opponent.reply,'TWILL · MODEL');
+  s={...s,opponent:{source:'bot',reply:opponent.reply}};
+  emit(s,opponent.reply,'TWILL');
   await wait(500);
   const reply=opponent.call.name==='fire'?resolveShot(s,1,opponent.call.arguments):resolveMove(s,1,opponent.call.arguments);
   s=await present(s,reply);
