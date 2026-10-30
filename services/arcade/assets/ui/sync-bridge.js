@@ -21,7 +21,11 @@
   let ready = false;
 
   function apply(e) {
-    if (e.state) api.receive({ type: 'snapshot', state: e.state });
+    if (e.state) {
+      // Calls pick their game at /arcade; show whichever game a move arrives for.
+      if (e.state.game !== shown()) document.querySelector(`[data-game="${e.state.game}"]`)?.click();
+      api.receive({ type: 'snapshot', state: e.state });
+    }
     if (e.activity) api.receive({ type: 'activity', ...e.activity });
   }
   function play(item) {

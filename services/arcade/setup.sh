@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup + deploy for Phone Arcade (Tiny Tanks + The Incredible Machine) on Twilio. Creates: 1 Sync Service (not public), 1 API key (for display
 # tokens; the secret goes only into the deploy folder's .env, never printed), 1 Serverless Service (public
-# *.twil.io domain), and points (613) 704-5493's incoming calls at /voice (voice only). Safe to re-run: existing pieces are reused.
+# *.twil.io domain), and points (613) 704-5493's incoming calls at /arcade (voice only). Safe to re-run: existing pieces are reused.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # Credentials from the repo's .env (git-ignored; see .env.example). The Twilio CLI reads TWILIO_ACCOUNT_SID and
@@ -38,6 +38,6 @@ echo "Deploying (about 3 minutes to upload 245 MB)…"
 twilio serverless:deploy --cwd "$D" --service-name phone-arcade --runtime node24 --production > "$D/../arcade-deploy.log" 2>&1 || { tail -20 "$D/../arcade-deploy.log"; exit 1; }
 SID=$(node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Object.values(j)[0].serviceSid)' "$D/.twiliodeployinfo")
 DOMAIN=$(twilio api:serverless:v1:services:environments:list --service-sid "$SID" -o json | json domainName)
-twilio phone-numbers:update "$NUMBER_SID" --voice-url "https://$DOMAIN/voice" > /dev/null
+twilio phone-numbers:update "$NUMBER_SID" --voice-url "https://$DOMAIN/arcade" > /dev/null
 echo "Done. Big screen: https://$DOMAIN/index.html"
 echo "Call $PHONE and say your move."

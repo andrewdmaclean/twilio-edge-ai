@@ -7,7 +7,9 @@ Call the game number and say a move; the big screen (a public asset of this Serv
 Twilio `<Gather input="speech">`) into a game command. TWILL is a rule-based bot (`games/tanks/twill.js`) and
 machine levels come from the simulator-verified generator, so a whole turn runs in one Function call.
 
-- `/voice`, `/voice-move` (Twilio-signed webhooks): speech in; a short spoken line back; listen again.
+- `/arcade` (the number's webhook): "Press 1 for Tiny Tanks, 2 for The Incredible Machine", then the call moves to
+  `/tanks` or `/machine` (greeting + speech `<Gather>`), whose moves go to `/move-tanks` or `/move-machine`.
+  The big screen switches to whichever game a move arrives for.
 - `/warm`: model warm-up, one step per call (download, start, cache each game's prompt), driven by the display.
 - `/select`: the display switched games. `/sync-token`: Sync access token for the display.
 

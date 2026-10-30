@@ -51,8 +51,10 @@ async function room(sync, game) {
 const currentGame = async sync => ((await sync.getDoc(ARCADE))?.data?.current === 'machine' ? 'machine' : 'tanks');
 async function selectGame(sync, game) { if (GAMES.includes(game)) await sync.setDoc(ARCADE, { current: game }); return { current: game }; }
 
-async function playerMove(sync, text) {
-  const game = await currentGame(sync), doc = await room(sync, game), state = doc.data.state;
+// game comes from the endpoint (/move-tanks or /move-machine).
+async function playerMove(sync, text, game) {
+  if (!GAMES.includes(game)) throw new Error('Unknown game: ' + game);
+  const doc = await room(sync, game), state = doc.data.state;
   if (!engine.status().ready) return { game, reply: 'The game is still warming up. Keep the big screen open and try again in about 30 seconds.' };
   const result = await commands[game].infer(game, text, state);
   const tl = timeline();
@@ -68,9 +70,17 @@ async function playerMove(sync, text) {
   return { game, reply: result.validation.kind === 'call' && outcome.applied ? '' : outcome.detail, call: result.call, won: game === 'machine' && result.call?.name === 'run' && outcome.state.level > state.level };
 }
 
+// What the phone says: the greeting per game, and a short line after each move.
+const GREETING = { tanks: 'Tiny Tanks! Watch the big screen and say a move, like fire at 45 degrees, power 70, or move left 20.',
+  machine: 'The Incredible Machine! Watch the big screen and say a move, like put the ramp below the ball, then say run the machine.' };
+const LINES = { fire: 'Shot away! Watch the screen.', adjust_shot: 'Shot away! Watch the screen.', repeat_shot: 'Same again! Watch the screen.',
+  move: 'On the move! Watch the screen.', reverse_move: 'Going back! Watch the screen.', new_match: 'New match. Your turn!',
+  place: 'Placed. Say run the machine when you are ready.', adjust: 'Adjusted.', remove: 'Removed.', undo: 'Undone.', run: 'Here goes!' };
+const spokenLine = r => r.reply || (r.won ? 'You solved it! Here comes the next level.' : LINES[r.call?.name] || 'Done. Watch the screen.');
+
 // Engine warm-up, driven by the display one step per call. Warms with the current boards' prompts.
 async function warmStep(sync, env) {
   const boards = { tanks: (await room(sync, 'tanks')).data.state, machine: (await room(sync, 'machine')).data.state };
   return engine.step(env, { command: game => buildCommandPrompt(game, game === 'tanks' ? 'fire' : 'run the machine', boards[game], { version: PROMPT }) });
 }
-module.exports = { HINTS, createSync, syncToken, playerMove, warmStep, selectGame, currentGame, status: engine.status, DOC, EVENTS, ARCADE, timeline, fit };
+module.exports = { HINTS, GREETING, spokenLine, createSync, syncToken, playerMove, warmStep, selectGame, currentGame, status: engine.status, DOC, EVENTS, ARCADE, timeline, fit };

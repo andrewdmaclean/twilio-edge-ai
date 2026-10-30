@@ -33,6 +33,6 @@ test('an empty board document (created by a display) is treated as a fresh game'
   const sync={getDoc:async n=>docs.get(n)??null,setDoc:async(n,d)=>{docs.set(n,{data:d,revision:'2'});return '2';},addItem:async()=>0};
   const warm=await game.warmStep({...sync},{}).catch(e=>e);
   assert.ok(!(warm instanceof TypeError),'warm-up reads a usable board: '+warm?.message);
-  const r=await game.playerMove(sync,'fire at 45 power 70');
+  const r=await game.playerMove(sync,'fire at 45 power 70','tanks');
   assert.match(r.reply,/warming up/);engine.status=status;
 });
