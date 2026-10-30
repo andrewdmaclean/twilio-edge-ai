@@ -5,7 +5,7 @@
 // Turns are published as timelines (Sync List items with relative times) plus each game's board (Sync Document).
 const { randomUUID } = require('node:crypto');
 const { createModel } = require('../../../scripts/preview-model.cjs');
-const { playTurn } = require('../../../scripts/play-turn.cjs');
+const { playCommand } = require('../../../scripts/play-turn.cjs');
 const { buildCommandPrompt } = require('../../../scripts/command-prompt.cjs');
 const { describe } = require('../../../games/shared/commands');
 const { twill } = require('../../../games/tanks/twill');
@@ -54,7 +54,7 @@ async function playerMove(sync, text) {
   tl.publish({ activity: { game, text: text.slice(0, 200), label: 'INPUT' } });
   tl.publish({ activity: { game, text: describe(result.call), label: 'AI UNDERSTOOD' } });
   let outcome;
-  if (result.validation.kind === 'call') outcome = await playTurn({ state, call: result.call, model: twill, publish: tl.publish, wait: tl.wait, now: tl.now });
+  if (result.validation.kind === 'call') outcome = await playCommand({ state, call: result.call, model: twill, publish: tl.publish, wait: tl.wait, now: tl.now });
   else {
     outcome = { state, detail: result.validation.question || 'No game command detected.', applied: false };
     tl.publish({ state, activity: { game, text: outcome.detail.slice(0, 200), label: 'COMMAND FEEDBACK' } });

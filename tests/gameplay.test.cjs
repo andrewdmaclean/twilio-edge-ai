@@ -109,3 +109,23 @@ test('a failed run stays on the same level',async()=>{
   const h=harness(),r=await h.run(previews.machine,run);
   assert.equal(r.state.level,1);
 });
+test('one command can place a part and then run the machine',async()=>{
+  const {playCommand}=require('../scripts/play-turn.cjs');
+  const events=[],r=await playCommand({state:previews.machine,call:{name:'place',arguments:{part:'ramp',relation:'below',anchor:'ball',then_run:true}},model:{},publish:e=>events.push(e),wait:async()=>{},now:()=>1});
+  assert.equal(r.state.level,2,'placed, ran, solved');
+  assert.ok(events.some(e=>e.state?.phase==='machine-running'));
+  const stop=await playCommand({state:previews.machine,call:{name:'place',arguments:{part:'ramp',relation:'below',anchor:'bucket',then_run:true}},model:{},publish:()=>{},wait:async()=>{},now:()=>1});
+  assert.equal(stop.state.level,1);
+});
+test('relative shots, reversing a move and undo work from the last action',()=>{
+  const {apply}=require('../scripts/preview-game.cjs');
+  assert.equal(apply(previews.tanks,{name:'repeat_shot',arguments:{}}).applied,false,'no shot yet');
+  const shot=apply(previews.tanks,{name:'fire',arguments:{angle:45,power:70}}).state;
+  const more=apply(shot,{name:'adjust_shot',arguments:{angle_change:-5,power_change:5}});
+  assert.deepEqual([more.state.lastShots[0].angle,more.state.lastShots[0].power],[40,75]);
+  assert.equal(apply(shot,{name:'reverse_move',arguments:{}}).applied,false,'last action was a shot');
+  const moved=apply(shot,{name:'move',arguments:{direction:'left',distance:20}}).state,back=apply(moved,{name:'reverse_move',arguments:{}}).state;
+  assert.equal(back.players[0].x,shot.players[0].x);
+  const placed=apply(previews.machine,{name:'place',arguments:{part:'ramp',relation:'below',anchor:'ball'}}).state,undone=apply(placed,{name:'undo',arguments:{}}).state;
+  assert.deepEqual([undone.parts,undone.bin],[previews.machine.parts,previews.machine.bin]);
+});

@@ -5,7 +5,7 @@ const net = require('node:net');
 const { opponentPrompt,validateOpponentPlan } = require('./opponent-prompt.cjs');
 const { buildCommandPrompt } = require('./command-prompt.cjs');
 const { toolCallGrammar } = require('../games/shared/grammars');
-const { normalize, check } = require('../games/shared/commands');
+const { normalize, check, vagueAllowed } = require('../games/shared/commands');
 const { createHash } = require('node:crypto');
 const { guidedComplete } = require('./guided-decode.cjs');
 const { VERSION } = require('./training-contract.cjs');
@@ -27,7 +27,7 @@ function createModel(options={}) {
   let base = external;
   const promptVersion=options.promptVersion??process.env.PREVIEW_COMMAND_PROMPT??'legacy';
   const twillPrompt=options.opponentPrompt??process.env.TWILL_PROMPT??'legacy';
-  if(!['legacy',VERSION].includes(promptVersion))throw new Error('Unknown PREVIEW_COMMAND_PROMPT: '+promptVersion);
+  if(!['legacy',VERSION,'phone-arcade-v3','phone-arcade-v4'].includes(promptVersion))throw new Error('Unknown PREVIEW_COMMAND_PROMPT: '+promptVersion);
   const gpuLayers=options.gpuLayers??Number(process.env.PREVIEW_GPU_LAYERS||0);
   const configuredLora=options.loraPath??process.env.PREVIEW_LORA;
   if(external&&configuredLora)throw new Error('PREVIEW_LORA requires a managed server. External adapter identity must be reported by its owner.');
@@ -101,7 +101,7 @@ function createModel(options={}) {
       if (validation.kind==='call') {
         const numbers=(normalize(text).match(/[+-]?\d+(?:\.\d+)?/g)||[]).map(Number);
         for(const [key,value] of Object.entries(call.arguments)) {
-          if(typeof value==='number'&&!numbers.includes(value)&&!(call.name==='adjust'&&key==='distance'&&value===1&&numbers.length===0)) return {raw,call,validation:{kind:'ask',question:`The model supplied ${key} without an explicit matching number. Please state ${key}.`}};
+          if(typeof value==='number'&&!numbers.includes(value)&&!(/_change$/.test(key)&&numbers.includes(Math.abs(value)))&&!(vagueAllowed(call,key,value)&&(call.name!=='adjust'||numbers.length===0))) return {raw,call,validation:{kind:'ask',question:`The model supplied ${key} without an explicit matching number. Please state ${key}.`}};
         }
       }
       return {raw,call,validation};

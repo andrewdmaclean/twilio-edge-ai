@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createGameModel } = require('./game-model.cjs');
-const { playTurn } = require('./play-turn.cjs');
+const { playCommand } = require('./play-turn.cjs');
 const { createMockSync } = require('./mock-sync.cjs');
 const { buildReport, misses } = require('./eval-report.cjs');
 const { createReviewQueue } = require('./review-queue.cjs');
@@ -79,7 +79,7 @@ const server = http.createServer(async (req, res) => {
       publish({activity:{game:body.game,text:describe(result.call),label:'AI UNDERSTOOD'}});
       let outcome;
       if(result.validation.kind==='call') {
-        outcome=await playTurn({state:before,call:result.call,model,publish});
+        outcome=await playCommand({state:before,call:result.call,model,publish});
       } else {
         outcome={state:before,detail:result.validation.question || 'No game command detected.',applied:false};
         publish({state:before,activity:{game:body.game,text:outcome.detail.slice(0,200),label:'COMMAND FEEDBACK'}});

@@ -54,17 +54,28 @@ function check(call, tools) {
   return { kind: 'call', call };
 }
 
+// Values a model may use without a matching number in the player's words: the documented vague sizes
+// ("a bit more power" = +5, "a few cells" = 3) and "unchanged" (0). Anything else must be said explicitly.
+const VAGUE = { adjust_shot: [0, 2, 5, 15, -2, -5, -15], adjust: [1] };
+const vagueAllowed = (call, key, value) => (call.name === 'adjust_shot' && /_change$/.test(key) && VAGUE.adjust_shot.includes(value))
+  || (call.name === 'adjust' && key === 'distance' && VAGUE.adjust.includes(value));
+
 // Plain-English summary of what the model understood, for the "AI understood" panel. "?" marks a value not said.
 function describe(call) {
   if (!call) return 'No command understood.';
-  const a = call.arguments || {}, v = (x) => (x == null ? '?' : x), cells = a.distance ?? 1;
+  const a = call.arguments || {}, v = (x) => (x == null ? '?' : x), cells = a.distance ?? 1, signed = (n) => (n > 0 ? `+${n}` : String(n));
+  const run = a.then_run ? ', then run the machine' : '';
   switch (call.name) {
     case 'fire': return `Fire · angle ${v(a.angle)}° · power ${v(a.power)}`;
     case 'move': return `Move ${v(a.direction)} ${v(a.distance)} px`;
+    case 'adjust_shot': return 'Last shot again · ' + ([a.angle_change ? `angle ${signed(a.angle_change)}°` : '', a.power_change ? `power ${signed(a.power_change)}` : ''].filter(Boolean).join(' · ') || 'unchanged');
+    case 'repeat_shot': return 'Repeat the last shot';
+    case 'reverse_move': return 'Reverse the last move';
+    case 'undo': return 'Undo the last change';
     case 'new_match': return 'Start a new match';
-    case 'place': return `Place the ${v(a.part)} ${v(a.relation)} the ${v(a.anchor)}`;
-    case 'adjust': return `Move the ${v(a.part)} ${v(a.direction)} ${cells} cell${cells === 1 ? '' : 's'}`;
-    case 'remove': return `Remove the ${v(a.part)}`;
+    case 'place': return `Place the ${v(a.part)} ${v(a.relation)} the ${v(a.anchor)}${run}`;
+    case 'adjust': return `Move the ${v(a.part)} ${v(a.direction)} ${cells} cell${cells === 1 ? '' : 's'}${run}`;
+    case 'remove': return `Remove the ${v(a.part)}${run}`;
     case 'run': return 'Run the machine';
     case 'ask_player': return `Needs more: ${String(a.question || '').slice(0, 150)}`;
     case 'not_a_command': return 'Not a game command';
@@ -72,4 +83,4 @@ function describe(call) {
   }
 }
 
-module.exports = { normalize, check, describe };
+module.exports = { normalize, check, describe, VAGUE, vagueAllowed };

@@ -90,4 +90,19 @@ async function opponentTurn({state,model,publish,wait=sleep,now=Date.now}) {
   emit(s,null);
   return {state:s,opponent,detail:reply.detail};
 }
-module.exports={playTurn,opponentTurn};
+// One spoken command can hold two steps ("put the ramp under the ball and run it"): the change, then a run.
+function expandCalls(call){
+  if(!call?.arguments?.then_run)return [call];
+  const {then_run,...args}=call.arguments;
+  return [{name:call.name,arguments:args},{name:'run',arguments:{}}];
+}
+// Play every step of a command in order; stop at the first step that cannot be applied.
+async function playCommand({state,call,...rest}){
+  let outcome={state,applied:false,detail:''};
+  for(const step of expandCalls(call)){
+    outcome=await playTurn({...rest,state:outcome.state,call:step});
+    if(!outcome.applied)break;
+  }
+  return outcome;
+}
+module.exports={playTurn,opponentTurn,playCommand,expandCalls};

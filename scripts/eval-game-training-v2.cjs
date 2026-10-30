@@ -17,6 +17,8 @@ function defaultCall(call) {
   if(!call)return null;
   const result=structuredClone(call);
   if(result.name==='adjust')result.arguments.distance??=1;
+  // then_run absent, null and false all mean "don't run".
+  if(['place','adjust','remove'].includes(result.name)){if(!result.arguments.then_run)delete result.arguments.then_run;}
   return result;
 }
 function commandMetrics(row,result) {
@@ -74,8 +76,10 @@ async function main() {
       counts[row.task]=(counts[row.task]||0)+1;if(counts[row.task]<=limit)selected.push({...row,split});
     }
   }
-  const model=createModel({runtime:get('runtime'),loraPath:get('lora'),promptVersion:VERSION,context:2048,threads:Number(get('threads','1')),gpuLayers:Number(get('gpu-layers','0')),logPath:report+'.server.log'});
-  const output={createdAt:new Date().toISOString(),version:VERSION,data,sources,decoding:{commandTemperature:0,opponentTemperature:.45,seed:350},rows:[]};
+  // Command prompts follow the dataset's version (all rows of one dataset share it); --prompt-version overrides.
+  const commandVersion=get('prompt-version',selected.find(r=>r.task.endsWith('commands'))?.version||VERSION);
+  const model=createModel({runtime:get('runtime'),loraPath:get('lora'),promptVersion:commandVersion,context:2048,threads:Number(get('threads','1')),gpuLayers:Number(get('gpu-layers','0')),logPath:report+'.server.log'});
+  const output={createdAt:new Date().toISOString(),version:commandVersion,data,sources,decoding:{commandTemperature:0,opponentTemperature:.45,seed:350},rows:[]};
   fs.mkdirSync(path.dirname(report),{recursive:true});
   const save=()=>{output.model=model.metadata;output.summary=summarize(output.rows);fs.writeFileSync(report,JSON.stringify(output,null,2)+'\n');};
   for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{output.interrupted=true;save();model.close();process.exit(130);});
@@ -85,7 +89,7 @@ async function main() {
         fixtureSha256:createHash('sha256').update(JSON.stringify(row)).digest('hex'),input:finalCompletion(row).input.at(-1).content,gold:row.gold};
       try {
         if(row.task.endsWith('commands')) {
-          const prompt=buildCommandPrompt(row.state.game,result.input,row.state,{version:VERSION});
+          const prompt=buildCommandPrompt(row.state.game,result.input,row.state,{version:commandVersion});
           if(!equal(prompt.messages,finalCompletion(row).input))throw new Error('Runtime/dataset prompt mismatch');
           const inference=await model.infer(row.state.game,result.input,row.state);
           Object.assign(result,{raw:inference.raw,call:inference.call,validation:inference.validation,metrics:commandMetrics(row,inference)});

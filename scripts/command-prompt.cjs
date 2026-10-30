@@ -2,7 +2,7 @@ const {TOOLS,SYSTEM}=require('../games/shared/tools');
 const {normalize}=require('../games/shared/commands');
 const {previews}=require('../assets/ui/state');
 function buildCommandPrompt(game,text,state,options={}) {
-  if(options.version==='phone-arcade-v2')return require('./training-contract.cjs').compactCommandPrompt(game,text,state);
+  if(['phone-arcade-v2','phone-arcade-v3','phone-arcade-v4'].includes(options.version))return require('./training-contract.cjs').compactCommandPrompt(game,text,state,options.version);
   const task=game==='tanks'?'tanks-commands':'machine-commands',tools=TOOLS[task];
   let system=SYSTEM[task]+' Copy only explicit values. Missing required values must be null. Greetings and unrelated text use not_a_command. Available tools: '+JSON.stringify(tools);
   const messages=[{role:'system',content:system}];

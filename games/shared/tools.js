@@ -22,21 +22,31 @@ const TANKS = [
   fn('move', 'Drive the tank left or right, when the player gave a distance.', {
     direction: str('Which way', { enum: ['left', 'right'] }), distance: int('Pixels', 0, 100),
   }),
+  fn('adjust_shot', 'Fire again, changing the last shot by an amount. Vague sizes: a smidge 2, a bit 5, a lot 15; 0 = unchanged.', {
+    angle_change: int('Degrees to add (negative = lower)', -45, 45), power_change: int('Power to add (negative = softer)', -50, 50),
+  }),
+  fn('repeat_shot', 'Fire the last shot again, unchanged.'),
+  fn('reverse_move', 'Undo the last move: drive back the same distance the other way.'),
   fn('new_match', 'Start a new match.'),
   ASK,
   NOT_A_COMMAND,
 ];
 
+// "...and run it": the change, then a run, from one sentence.
+const THEN_RUN = { type: 'boolean', description: 'Also run the machine right after this change' };
 const MACHINE = [
   fn('place', 'Place an available part, or reposition an already placed movable part, relative to another part.', {
     part: str('Part to place', { enum: PARTS }), relation: str('Where', { enum: RELATIONS }), anchor: str('Other part', { enum: PARTS }),
-  }),
+    then_run: THEN_RUN,
+  }, ['part', 'relation', 'anchor']),
   fn('adjust', 'Move an already placed part left, right, up or down. Distance is optional and defaults to one grid cell.', {
     part: str('Placed part to move', { enum: PARTS }),
     direction: str('Which way to move', { enum: ['left', 'right', 'up', 'down'] }),
     distance: int('Grid cells to move; default 1 when unspecified', 1, 6),
+    then_run: THEN_RUN,
   }, ['part', 'direction']),
-  fn('remove', 'Take a part out.', { part: str('Part', { enum: PARTS }) }),
+  fn('remove', 'Take a part out.', { part: str('Part', { enum: PARTS }), then_run: THEN_RUN }, ['part']),
+  fn('undo', 'Undo the last change to the board.'),
   fn('run', 'Start the machine.'),
   ASK,
   NOT_A_COMMAND,

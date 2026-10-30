@@ -13,9 +13,31 @@ function apply(state, call) {
     s.terrain ||= newTerrain();
     if(call.name==='new_match')return {state:structuredClone(previews.tanks),detail:'New match. Your turn!',applied:true};
     if(s.players.some(p=>p.health===0))return {state:state,detail:'Match complete. Ask for a new match.',applied:false};
-    if(call.name==='fire')return resolveShot(s,0,a);
-    return resolveMove(s,0,a);
+    // "A bit more power", "same again" and "the other way" work from the player's last shot or move.
+    const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),remember=(r,name,args)=>{if(r.applied)r.state.playerLast={name,arguments:args};return r;};
+    if(call.name==='adjust_shot'||call.name==='repeat_shot') {
+      const last=s.lastShots?.[0];
+      if(!last)return {state:state,detail:'Fire a first shot with an angle and power. Then you can say things like “a bit more power”.',applied:false};
+      const shot={angle:clamp(last.angle+(a.angle_change||0),0,90),power:clamp(last.power+(a.power_change||0),0,100)};
+      return remember(resolveShot(s,0,shot),'fire',shot);
+    }
+    if(call.name==='reverse_move') {
+      const last=s.playerLast;
+      if(last?.name!=='move')return {state:state,detail:'There is no move to reverse. Shots cannot be undone.',applied:false};
+      const back={direction:last.arguments.direction==='left'?'right':'left',distance:last.arguments.distance};
+      return remember(resolveMove(s,0,back),'move',back);
+    }
+    if(call.name==='fire')return remember(resolveShot(s,0,a),'fire',{angle:a.angle,power:a.power});
+    return remember(resolveMove(s,0,a),'move',{direction:a.direction,distance:a.distance});
   } else {
+    if(call.name==='undo') {
+      if(!s.undo)return {state:state,detail:'Nothing to undo.',applied:false};
+      s.parts=s.undo.parts;s.bin=s.undo.bin;delete s.undo;detail='Undid the last change.';
+      s.phase='ready';s.status='preview';s.title='Build your chain reaction.';s.detail=detail;
+      return {state:s,detail,applied:true};
+    }
+    // Every board change can be undone once.
+    if(['place','adjust','remove'].includes(call.name))s.undo={parts:structuredClone(state.parts),bin:[...state.bin]};
     if(call.name==='run') {
       const simulation=simulate(s.parts);
       if(!simulation.frames.length)return {state:state,detail:simulation.reason,applied:false};

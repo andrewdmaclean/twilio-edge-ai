@@ -59,7 +59,8 @@ function toolCallGrammar(tools, { restate = false } = {}) {
       let value;
       // Any value the player may leave out can be null ("not said"); the game then asks for it.
       if (v.enum) value = `(${v.enum.map((e) => lit(JSON.stringify(e))).join(' | ')} | "null")`;
-      else if (v.type === 'integer' || (Array.isArray(v.type) && v.type.includes('integer'))) value = '(int | "null")';
+      else if (v.type === 'integer' || (Array.isArray(v.type) && v.type.includes('integer'))) value = v.minimum < 0 ? '(sint | "null")' : '(int | "null")';
+      else if (v.type === 'boolean') value = '("true" | "false" | "null")';
       else if (k === 'question') value = 'question';
       else value = 'text';
       return `${lit(`${j ? ', ' : ''}${JSON.stringify(k)}: `)} ${value}`;
@@ -70,6 +71,7 @@ function toolCallGrammar(tools, { restate = false } = {}) {
   const head = restate ? '"<tool_call>\\n{\\"heard\\": \\"" [a-z0-9 ]{1,40} "\\", "' : '"<tool_call>\\n"';
   return [`root ::= ${head} (${calls.join(' | ')}) "\\n</tool_call>"`, ...rules,
     'int ::= [0-9] | [1-9] [0-9] | [1-9] [0-9] [0-9]', // any 0-999: the game checks the real range
+    'sint ::= "-"? int', // signed changes, e.g. "a bit less power" = -5
     'question ::= "\\"" [A-Z] [a-zA-Z0-9 ,\']{2,60} "?\\""',
     'text ::= "\\"" [a-z] [a-z ]{0,40} "\\""'].join('\n');
 }
