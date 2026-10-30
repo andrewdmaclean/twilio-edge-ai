@@ -42,3 +42,13 @@ test('guided decoding ends only where the grammar is complete',async()=>{
   const out=await guidedComplete(fake(answer).post,{prompt:PROMPT,grammar:designerGrammar(),temperature:0,nPredict:200});
   assert.equal(out.text,answer);
 });
+test('a deadline stops decoding and resume continues to the identical result',async()=>{
+  const answer='<tool_call>\n{"name": "move", "arguments": {"direction": "left", "distance": 25}}\n</tool_call>';
+  const g={prompt:PROMPT,grammar:toolCallGrammar(tools),temperature:.7,seed:9};
+  const whole=await guidedComplete(fake(answer).post,g);
+  // A clock that ticks once per check: each call gets 3 checks before its deadline.
+  let t=0,out=null,calls=0;const now=()=>t++;
+  do {calls++;out=await guidedComplete(fake(answer).post,{...g,now,deadline:t+3,resume:out?.resume});} while(!out.done&&calls<50);
+  assert.ok(calls>2,'stopped and resumed several times');
+  assert.equal(out.text,whole.text);assert.equal(out.passes,whole.passes);
+});

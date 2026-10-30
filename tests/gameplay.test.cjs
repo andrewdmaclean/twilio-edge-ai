@@ -129,3 +129,13 @@ test('the designer rejects a design that repeats a recent level and remembers ne
   const r=await h.run({...solvedBoard(),recentDesigns:['old']},run);
   assert.deepEqual(r.state.recentDesigns,['old','new design']);
 });
+test('a hosted turn can stop at TWILL thinking and finish in a separate opponentTurn call',async()=>{
+  const {opponentTurn}=require('../scripts/play-turn.cjs');
+  const events=[],publish=e=>{assert.equal(validateSnapshot(e.state),true);events.push(e);};
+  const first=await playTurn({state:previews.tanks,call:shot,model:opponent,publish,wait:async()=>{},now:()=>1000,opponent:false});
+  assert.equal(first.state.phase,'opponent-thinking');assert.equal(first.state.players[0].health,100);
+  const second=await opponentTurn({state:first.state,model:opponent,publish,wait:async()=>{},now:()=>2000});
+  assert.equal(second.state.phase,'ready');assert.equal(second.state.round,2);assert.ok(second.state.players[0].health<100);
+  const whole=await playTurn({state:previews.tanks,call:shot,model:opponent,publish:()=>{},wait:async()=>{},now:()=>1000});
+  assert.deepEqual({...second.state,motion:undefined},{...whole.state,motion:undefined},'split turn ends where the single call does');
+});

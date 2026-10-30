@@ -81,8 +81,10 @@ function createModel(options={}) {
     const {prompt}=await post('/apply-template',{messages,...(tools?{tools}:{})});
     if(typeof prompt!=='string')throw new Error('Model server did not render a chat prompt.');
     // GUIDED_DECODING=1: code types grammar-forced text and the model only makes the real choices (for slow CPUs).
-    if(grammar&&(options.guided??process.env.GUIDED_DECODING==='1'))return (await guidedComplete(post,{prompt,grammar,nPredict,temperature,seed})).text.trim();
-    const result=await post('/completion',{prompt,grammar,n_predict:nPredict,temperature,seed,cache_prompt:true});
+    // requestExtra: per-request server fields, e.g. a LoRA choice and prompt-cache slot on a shared server.
+    const extra=options.requestExtra||{};
+    if(grammar&&(options.guided??process.env.GUIDED_DECODING==='1'))return (await guidedComplete(post,{prompt,grammar,nPredict,temperature,seed,extra})).text.trim();
+    const result=await post('/completion',{prompt,grammar,n_predict:nPredict,temperature,seed,cache_prompt:true,...extra});
     return (result.content||'').trim();
   }
   return {

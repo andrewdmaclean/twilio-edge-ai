@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One-time setup + deploy for Tiny Tanks on Twilio. Creates: 1 Sync Service (not public), 1 API key (for display
+# tokens; the secret goes only into the deploy folder's .env, never printed), 1 Serverless Service (public
+# *.twil.io domain), and points (613) 704-5493's incoming SMS at /sms. Safe to re-run: existing pieces are reused.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+D=/private/tmp/claude-501/-Users-andrewmaclean-GitHub-twilio-llm/b9258595-a799-46f9-ba95-195cd288cd7c/scratchpad/tanks-deploy
+NUMBER_SID=PN839e4cf5b8d4804e0eee1896a0ec2df7
+PHONE=+16137045493
+services/tanks/build.sh "$D" "$PHONE" > /dev/null
+touch "$D/.env"; chmod 600 "$D/.env"
+json() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const x=Array.isArray(j)?j[0]:j;process.stdout.write(String(x[process.argv[1]]))})' "$1"; }
+if ! grep -q '^SYNC_SERVICE_SID=' "$D/.env"; then
+  echo "Creating Sync Service…"
+  echo "SYNC_SERVICE_SID=$(twilio api:sync:v1:services:create --friendly-name phone-arcade-tanks -o json | json sid)" >> "$D/.env"
+fi
+if ! grep -q '^API_KEY=' "$D/.env"; then
+  echo "Creating API key…"
+  K=$(twilio api:core:keys:create --friendly-name phone-arcade-tanks -o json)
+  { echo "API_KEY=$(echo "$K" | json sid)"; echo "API_SECRET=$(echo "$K" | json secret)"; } >> "$D/.env"
+fi
+echo "Deploying (about 3 minutes to upload 245 MB)…"
+twilio serverless:deploy --cwd "$D" --service-name phone-arcade-tanks --runtime node24 --production > "$D/../tanks-deploy.log" 2>&1 || { tail -20 "$D/../tanks-deploy.log"; exit 1; }
+SID=$(node -e 'const j=require(process.argv[1]);console.log(Object.values(j)[0].serviceSid)' "$D/.twiliodeployinfo")
+DOMAIN=$(twilio api:serverless:v1:services:environments:list --service-sid "$SID" -o json | json domainName)
+twilio phone-numbers:update "$NUMBER_SID" --sms-url "https://$DOMAIN/sms" > /dev/null
+echo "Done. Big screen: https://$DOMAIN/index.html"
+echo "Text $PHONE to play."

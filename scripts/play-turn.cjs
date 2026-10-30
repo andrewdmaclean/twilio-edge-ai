@@ -6,7 +6,9 @@ const {TOOLS}=require('../games/shared/tools');
 const {generatorPuzzle}=require('./puzzle-designer.cjs');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // Model and clock are injected so turn ordering and failure recovery can be tested independently.
-async function playTurn({state,call,model,publish,wait=sleep,now=Date.now}) {
+// opponent:false stops after the player's move (phase 'opponent-thinking'); a hosted game runs opponentTurn() in a
+// separate call so each stays under the 10 s Function limit.
+async function playTurn({state,call,model,publish,wait=sleep,now=Date.now,opponent:runOpponent=true}) {
   const outcome=apply(state,call);
   const emit=(s,text,label)=>publish({state:s,activity:text?{game:s.game,text:text.slice(0,200),label}:undefined});
   if(!outcome.applied){emit(state,outcome.detail,'COMMAND FEEDBACK');return outcome;}
@@ -60,6 +62,26 @@ async function playTurn({state,call,model,publish,wait=sleep,now=Date.now}) {
   // The previous reply belongs to the previous turn, so hide it while a new one is generated.
   delete s.opponent;
   emit(s,null);
+  if(!runOpponent)return {...outcome,state:s};
+  const turn=await opponentTurn({state:s,model,publish,wait,now});
+  return {...outcome,...turn,detail:`${outcome.detail} ${turn.detail}`};
+}
+// TWILL's reply to a state in phase 'opponent-thinking'.
+async function opponentTurn({state,model,publish,wait=sleep,now=Date.now}) {
+  let s=state;
+  const emit=(st,text,label)=>publish({state:st,activity:text?{game:st.game,text:text.slice(0,200),label}:undefined});
+  const present=async(before,result)=>{
+    if(!result.animation){emit(result.state,result.detail,'GAME UPDATE');return result.state;}
+    const motion={...result.animation,id:randomUUID(),startedAt:now()+120},visual=structuredClone(before),actor=motion.actor;
+    visual.motion=motion;
+    if(motion.kind==='shot'){visual.players[actor].angle=result.state.players[actor].angle;visual.phase='opponent-shot';visual.title='TWILL fires back!';visual.detail='Watch the shell. Damage resolves on impact.';}
+    else {visual.phase='opponent-move';visual.title='TWILL is repositioning.';visual.detail='Finding a better firing position.';}
+    emit(visual,visual.title,'IN MOTION');
+    await wait(motion.duration+120+(motion.kind==='shot'?300:0));
+    const settled={...result.state,motion};
+    emit(settled,result.detail,motion.kind==='move'?'MOVE':'IMPACT');
+    return settled;
+  };
   let opponent;
   try {
     opponent=await model.opponent(s);
@@ -67,7 +89,7 @@ async function playTurn({state,call,model,publish,wait=sleep,now=Date.now}) {
   } catch(error) {
     s={...s,phase:'ready',title:'Your turn.',detail:'TWILL could not choose a valid move. Your turn continues.',opponent:{source:'unavailable',reply:error.message.slice(0,200)}};
     emit(s,s.detail,'OPPONENT ERROR');
-    return {...outcome,state:s,opponent:{error:error.message},detail:`${outcome.detail} TWILL is unavailable; your turn.`};
+    return {state:s,opponent:{error:error.message},detail:'TWILL is unavailable; your turn.'};
   }
   s={...s,opponent:{source:'model',reply:opponent.reply}};
   emit(s,opponent.reply,'TWILL · MODEL');
@@ -78,6 +100,6 @@ async function playTurn({state,call,model,publish,wait=sleep,now=Date.now}) {
   s.round++;s.phase=s.winner?'finished':'ready';
   if(!s.winner){s.title='Your turn.';s.detail=`${reply.detail} Text your next move.`;}
   emit(s,null);
-  return {...outcome,state:s,opponent,detail:`${outcome.detail} ${reply.detail}`};
+  return {state:s,opponent,detail:reply.detail};
 }
-module.exports={playTurn};
+module.exports={playTurn,opponentTurn};

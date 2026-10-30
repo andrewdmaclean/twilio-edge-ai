@@ -103,12 +103,23 @@ function choose(cands, temperature, rand) {
 }
 
 // post(route, body) talks to llama-server. Returns the completion text plus pass counts for timing.
-async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperature = 0, seed = 350, extra = {}, nProbs = 64 }) {
-  const rules = parseGbnf(grammar), rand = seededRandom(seed);
+// With a deadline (epoch ms) it may stop early and return { done: false, resume }; passing that `resume` back
+// continues exactly where it stopped (same tokens, same random draws), e.g. in the next Function call.
+async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperature = 0, seed = 350, extra = {}, nProbs = 64, deadline = Infinity, resume = null, now = Date.now }) {
+  const rules = parseGbnf(grammar), random = seededRandom(seed);
+  let draws = 0;
+  const rand = () => { draws++; return random(); };
   let stacks = [push(rules.root, null)], text = '', passes = 0, forcedChars = 0, hold = false;
-  const ids = (await post('/tokenize', { content: prompt, add_special: false, parse_special: true })).tokens;
+  const ids = (await post('/tokenize', { content: prompt, add_special: false, parse_special: true })).tokens, promptLength = ids.length;
+  if (resume) {
+    ids.push(...resume.ids); text = resume.text; passes = resume.passes; forcedChars = resume.forcedChars; hold = resume.hold;
+    for (let k = 0; k < resume.draws; k++) rand();
+    stacks = advance(rules, stacks, text);
+    if (!stacks.length) throw new Error('Resume text does not fit the grammar.');
+  }
   const timings = { promptMs: 0, promptN: 0 };
   for (;;) {
+    if (now() > deadline) return { done: false, text, passes, forcedChars, ...timings, resume: { text, ids: ids.slice(promptLength), passes, forcedChars, hold, draws } };
     // Type the forced text, except its last token when a choice follows: the model writes that one itself, so it
     // can merge it with what comes next (" null", " 42") exactly as in normal generation.
     const f = hold ? '' : forced(rules, stacks);
@@ -139,6 +150,6 @@ async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperatu
     if (isEnd(pick)) break; // end of output
     ids.push(pick.id); text += pick.token; stacks = advance(rules, stacks, pick.token);
   }
-  return { text, passes, forcedChars, ...timings };
+  return { done: true, text, passes, forcedChars, ...timings };
 }
 module.exports = { parseGbnf, advance, complete, forced, guidedComplete, choose };
