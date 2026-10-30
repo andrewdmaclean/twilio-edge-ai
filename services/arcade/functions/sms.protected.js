@@ -5,7 +5,7 @@ exports.handler = async (context, event, callback) => {
   const twiml = new Twilio.twiml.MessagingResponse(), text = String(event.Body || '').trim().slice(0, 300);
   try {
     if (!text) twiml.message('Text a move, like "fire at 45 degrees, power 70" or "move left 20".');
-    else { const r = await game.playerMove(sync, text, 'tanks'); if (r.reply) twiml.message(r.reply); }
+    else { const r = await game.tanks.playerMove(sync, text); if (r.reply) twiml.message(r.reply); }
   } catch (error) { console.error(error); twiml.message('Your move could not be run. Please try again.'); }
   return callback(null, twiml);
 };

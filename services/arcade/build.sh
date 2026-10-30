@@ -20,19 +20,32 @@ for f in style.css state.js app.js playback.js; do cp assets/ui/$f "$OUT/assets/
 cp "$SDK/builds/twilio-sync.min.js" "$OUT/assets/ui/twilio-sync.min.js"
 cp "$SDK/LICENSE" "$OUT/assets/ui/twilio-sync-LICENSE.txt"
 cp $HERE/assets/ui/sync-bridge.js "$OUT/assets/ui/sync-bridge.js"
-cat > "$OUT/assets/ui/config.js" <<JS
-// Public display settings only. Never put credentials here.
-window.PHONE_ARCADE_CONFIG = { phoneNumber: '$PHONE', roomCode: null, eventsUrl: null, syncTokenUrl: '/sync-token', rooms: { tanks: 'tanks-main', machine: 'machine-main' }, arcade: 'arcade', events: 'arcade-events', contact: 'call' };
-JS
-node -e '
-const fs=require("fs");let h=fs.readFileSync("assets/index.html","utf8");
-h=h.replace("<script src=\"/ui/preview.js\" defer></script>","<script src=\"/ui/twilio-sync.min.js\" defer></script><script src=\"/ui/sync-bridge.js\" defer></script>");
-// Call-only copy for the hosted page; every phrase must exist so a wording change upstream fails the build.
-for(const [a,b] of [["Text it. Say it. Watch it happen.","Say it. Watch it happen."],["Make your next move with a text or a call.","Make your next move with a call."],
-  ["<li>Text or call the displayed game number and use the room code to join.</li>","<li>Call the number on the screen, then press 1 for Tiny Tanks or 2 for The Incredible Machine.</li>"]]){
-  if(!h.includes(a))throw Error("hosted copy not found: "+a);h=h.replace(a,b);}
-if(!h.includes("sync-bridge"))throw Error("display script tag not found");fs.writeFileSync(process.argv[1]+"/assets/index.html",h);' "$OUT"
-node $HERE/bundle.cjs $HERE/lib/hosted.cjs "$OUT/functions/game.private.js"
+# One page per game (/tanks.html, /machine.html), each with its own config: its board, its events list and its key
+# on the /arcade menu. The landing page (/index.html) links to both.
+node - "$OUT" "$PHONE" <<'NODE'
+const fs = require('fs'), [out, phone] = process.argv.slice(2);
+const display = /^\+1(\d{3})(\d{3})(\d{4})$/.test(phone) ? phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3') : phone;
+const GAMES = { tanks: { name: 'Tiny Tanks', key: 1, room: 'tanks-main', events: 'tanks-events' },
+  machine: { name: 'The Incredible Machine', key: 2, room: 'machine-main', events: 'machine-events' } };
+const base = fs.readFileSync('assets/index.html', 'utf8');
+const swap = (h, a, b) => { if (!h.includes(a)) throw Error('hosted page text not found: ' + a); return h.replace(a, b); };
+for (const [game, g] of Object.entries(GAMES)) {
+  const config = { game, phoneNumber: phone, phoneDisplay: display, key: g.key, syncTokenUrl: '/sync-token', room: g.room, events: g.events, contact: 'call', roomCode: null, eventsUrl: null };
+  fs.writeFileSync(`${out}/assets/ui/config-${game}.js`, '// Public display settings only. Never put credentials here.\nwindow.PHONE_ARCADE_CONFIG = ' + JSON.stringify(config) + ';\n');
+  let h = base;
+  h = swap(h, '<title>Phone Arcade · Tiny Tanks & The Incredible Machine</title>', `<title>${g.name} · Phone Arcade</title>`);
+  h = swap(h, '<script src="/ui/config.js" defer></script>', `<script src="/ui/config-${game}.js" defer></script>`);
+  h = swap(h, '<script src="/ui/preview.js" defer></script>', '<script src="/ui/twilio-sync.min.js" defer></script><script src="/ui/sync-bridge.js" defer></script>');
+  // Call-only copy; every phrase must exist so a wording change upstream fails the build.
+  h = swap(h, 'Text it. Say it. Watch it happen.', 'Say it. Watch it happen.');
+  h = swap(h, 'Make your next move with a text or a call.', 'Make your next move with a call.');
+  h = swap(h, '<li>Text or call the displayed game number and use the room code to join.</li>', `<li>Call the number on the screen and press ${g.key} for ${g.name}.</li>`);
+  h = swap(h, '<a class="brand" href="/"', '<a class="brand" href="/index.html"');
+  fs.writeFileSync(`${out}/assets/${game}.html`, h);
+}
+fs.writeFileSync(`${out}/assets/index.html`, fs.readFileSync('services/arcade/assets/index.html', 'utf8').replaceAll('{{PHONE}}', phone).replaceAll('{{PHONE_DISPLAY}}', display));
+NODE
+node $HERE/bundle.cjs $HERE/lib/arcade.cjs "$OUT/functions/game.private.js"
 cp $HERE/lib/loader.cjs "$OUT/functions/loader.private.js"
 for f in $HERE/functions/*.js; do [ "$(basename "$f")" = sms.protected.js ] || cp "$f" "$OUT/functions/"; done
 cat > "$OUT/package.json" <<'JSON'

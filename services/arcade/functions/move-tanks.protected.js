@@ -5,9 +5,9 @@ exports.handler = async (context, event, callback) => {
   let line;
   try {
     const sync = game.createSync({ accountSid: context.ACCOUNT_SID, authToken: context.AUTH_TOKEN, serviceSid: context.SYNC_SERVICE_SID });
-    line = text ? game.spokenLine(await game.playerMove(sync, text, 'tanks')) : 'I did not catch that. Say your move again.';
+    line = text ? game.tanks.spokenLine(await game.tanks.playerMove(sync, text)) : 'I did not catch that. Say your move again.';
   } catch (error) { console.error(error); line = 'Your move could not be run. Please try again.'; }
-  const gather = twiml.gather({ input: 'speech', action: '/move-tanks', method: 'POST', speechTimeout: 'auto', timeout: 30, hints: game.HINTS.tanks, language: 'en-US' });
+  const gather = twiml.gather({ input: 'speech', action: '/move-tanks', method: 'POST', speechTimeout: 'auto', timeout: 30, hints: game.tanks.HINTS, language: 'en-US' });
   gather.say(line.slice(0, 300));
   twiml.say('Still there? Call back any time to keep playing.');
   return callback(null, twiml);

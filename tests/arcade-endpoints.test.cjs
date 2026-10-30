@@ -9,10 +9,12 @@ function handler(name,stub){
   const file=path.join(FN,name);delete require.cache[require.resolve(file)];return require(file).handler;
 }
 const run=(h,event)=>new Promise((ok,no)=>{const r=h({ACCOUNT_SID:'AC1',AUTH_TOKEN:'t',SYNC_SERVICE_SID:'IS1'},event,(e,t)=>e?no(e):ok(t));if(r?.catch)r.catch(no);});
+// The bundle exports one module per game ({ tanks, machine }); each stub game records its own moves.
 function stub(over={}){
-  const calls={selected:[],moves:[]};
-  return {calls,createSync:()=>({}),selectGame:async(sync,g)=>{calls.selected.push(g);},HINTS:{tanks:'fire',machine:'ramp'},GREETING:{tanks:'Tiny Tanks!',machine:'The Incredible Machine!'},
-    playerMove:async(sync,text,g)=>{calls.moves.push([text,g]);return {reply:'',call:{name:'fire'}};},spokenLine:r=>'line for '+r.call.name,...over};
+  const calls={moves:[]};
+  const game=g=>({HINTS:g==='tanks'?'fire':'ramp',GREETING:g==='tanks'?'Tiny Tanks!':'The Incredible Machine!',
+    playerMove:async(sync,text)=>{calls.moves.push([text,g]);return {reply:'',call:{name:'fire'}};},spokenLine:r=>'line for '+r.call.name});
+  return {calls,createSync:()=>({}),tanks:game('tanks'),machine:game('machine'),...over};
 }
 test('/arcade asks for 1 or 2, and loops back on silence',async()=>{
   const t=await run(handler('arcade.protected.js',stub()),{});
@@ -20,15 +22,13 @@ test('/arcade asks for 1 or 2, and loops back on silence',async()=>{
   assert.match(t.steps[0].said[0],/Press 1 for Tiny Tanks, or 2 for The Incredible Machine/);
   assert.deepEqual(t.steps[1],{type:'redirect',url:'/arcade'});
 });
-test('pressing 1 or 2 tells the screens (Sync) and moves the call to that game',async()=>{
+test('pressing 1 or 2 moves the call to that game; other keys ask again',async()=>{
   for(const [digit,game] of [['1','tanks'],['2','machine']]){
-    const s=stub(),t=await run(handler('arcade.protected.js',s),{Digits:digit});
-    assert.deepEqual(s.calls.selected,[game]);assert.deepEqual(t.steps,[{type:'redirect',url:'/'+game}]);
+    const t=await run(handler('arcade.protected.js',stub()),{Digits:digit});
+    assert.deepEqual(t.steps,[{type:'redirect',url:'/'+game}]);
   }
-  const s=stub(),t=await run(handler('arcade.protected.js',s),{Digits:'7'});
-  assert.deepEqual(s.calls.selected,[],'other keys re-prompt');assert.equal(t.steps[0].type,'gather');
-  const failing=stub({selectGame:async()=>{throw new Error('Sync down');}}),t2=await run(handler('arcade.protected.js',failing),{Digits:'2'});
-  assert.deepEqual(t2.steps,[{type:'redirect',url:'/machine'}],'the call still works if Sync fails');
+  const t=await run(handler('arcade.protected.js',stub()),{Digits:'7'});
+  assert.equal(t.steps[0].type,'gather');
 });
 test('/tanks and /machine greet and listen; their moves go to their own game',async()=>{
   for(const game of ['tanks','machine']){
@@ -41,10 +41,14 @@ test('/tanks and /machine greet and listen; their moves go to their own game',as
   const s=stub(),m=await run(handler('move-tanks.protected.js',s),{SpeechResult:''});
   assert.deepEqual(s.calls.moves,[]);assert.match(m.steps[0].said[0],/did not catch that/);
 });
-test('the deployed game bundle exports everything the endpoints use',()=>{
+test('the deployed bundle has two separate games plus the shared model warm-up',()=>{
   const {bundle}=require('../services/arcade/bundle.cjs'),out=path.join(os.tmpdir(),`arcade-bundle-${process.pid}.js`);
-  fs.writeFileSync(out,bundle(path.join(__dirname,'../services/arcade/lib/hosted.cjs')));
+  fs.writeFileSync(out,bundle(path.join(__dirname,'../services/arcade/lib/arcade.cjs')));
   const g=require(out);
-  for(const k of ['createSync','selectGame','playerMove','spokenLine','syncToken','warmStep','status'])assert.equal(typeof g[k],'function',k);
-  for(const game of ['tanks','machine'])assert.ok(g.HINTS[game]&&g.GREETING[game],game);
+  for(const k of ['createSync','syncToken','warmStep','status'])assert.equal(typeof g[k],'function',k);
+  for(const game of ['tanks','machine']){
+    for(const k of ['playerMove','spokenLine','room','prompt'])assert.equal(typeof g[game][k],'function',game+'.'+k);
+    assert.ok(g[game].HINTS&&g[game].GREETING,game);assert.equal(g[game].game,game);
+  }
+  assert.notEqual(g.tanks.GREETING,g.machine.GREETING);
 });

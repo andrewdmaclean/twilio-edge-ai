@@ -108,3 +108,20 @@ test('machine inventory respects explicit fixedCount on variable layouts',()=>{
   assert.doesNotMatch(elements.get('fixed-parts').innerHTML,/fan/);
   assert.match(elements.get('placed-parts').innerHTML,/fan/);
 });
+test('a single-game page (hosted /machine.html) shows only its game: no tabs, LIVE, its own key and number', () => {
+  const elements = new Map(), listeners = [];
+  const element = () => ({ textContent: '', innerHTML: '', hidden: false, attrs: {}, dataset: {}, classList: {toggle(){}}, addEventListener(){}, setAttribute(k,v){this.attrs[k]=v;}, querySelector(){return element();} });
+  const tabs = ['tanks','machine'].map(game => Object.assign(element(),{dataset:{game},addEventListener(t){listeners.push(t);}}));
+  const nav = element();
+  const config = { game: 'machine', phoneNumber: '+16137045493', phoneDisplay: '(613) 704-5493', contact: 'call' };
+  const context = { structuredClone, URL, location: {hash:'#tanks',href:'http://x/machine.html#tanks',origin:'http://x'}, history:{replaceState(){}},
+    document:{getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},querySelectorAll(){return tabs;},querySelector(sel){return sel==='.game-tabs'?nav:null;}},
+    window:{PhoneArcadeState:contract,PHONE_ARCADE_CONFIG:config,addEventListener(t){listeners.push('window:'+t);}} };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/ui/app.js'),'utf8'),context);
+  assert.equal(elements.get('game-title').textContent,'The Incredible Machine','ignores the #tanks hash');
+  assert.equal(nav.attrs.hidden,'','tabs hidden');
+  assert.equal(elements.get('board-status').textContent,'LIVE');
+  assert.match(elements.get('join-instruction').textContent,/press 2 for The Incredible Machine/);
+  assert.equal(elements.get('phone-number').textContent,'(613) 704-5493');assert.equal(elements.get('phone-number').href,'tel:+16137045493');
+  assert.ok(!listeners.includes('click')&&!listeners.includes('window:hashchange'),'no tab switching');
+});

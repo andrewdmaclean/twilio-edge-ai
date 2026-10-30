@@ -39,5 +39,7 @@ twilio serverless:deploy --cwd "$D" --service-name phone-arcade --runtime node24
 SID=$(node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(Object.values(j)[0].serviceSid)' "$D/.twiliodeployinfo")
 DOMAIN=$(twilio api:serverless:v1:services:environments:list --service-sid "$SID" -o json | json domainName)
 twilio phone-numbers:update "$NUMBER_SID" --voice-url "https://$DOMAIN/arcade" > /dev/null
-echo "Done. Big screen: https://$DOMAIN/index.html"
-echo "Call $PHONE and say your move."
+echo "Done. Tiny Tanks screen:    https://$DOMAIN/tanks.html"
+echo "      Machine screen:       https://$DOMAIN/machine.html"
+echo "      Arcade (both links):  https://$DOMAIN/index.html"
+echo "Call $PHONE: press 1 for Tiny Tanks, 2 for The Incredible Machine."

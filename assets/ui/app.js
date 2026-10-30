@@ -4,12 +4,14 @@
   const $ = id => document.getElementById(id);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const states = structuredClone(previews), logs = { tanks: [], machine: [] }, heard = { tanks: null, machine: null };
-  let current = location.hash === '#machine' ? 'machine' : 'tanks';
+  const config = window.PHONE_ARCADE_CONFIG || {};
+  // A page for one game (config.game, the hosted /tanks.html or /machine.html) has no tabs and is always live.
+  const single = ['tanks', 'machine'].includes(config.game) ? config.game : null;
+  let current = single || (location.hash === '#machine' ? 'machine' : 'tanks');
   let source = null;
   let transportConnected = false;
   let mockTransport = false;
   let instructions = false;
-  const config = window.PHONE_ARCADE_CONFIG || {};
   const examples = { tanks: ['“Fire at angle 45, power 70”', '“Move left 20 pixels”', '“Start a new match”'], machine: ['“Put the ramp below the ball”', '“Move the fan left”', '“Remove the fan”', '“Run the machine”'] };
   const svgStart = '<svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   function tank(p, enemy, index) {
@@ -51,10 +53,10 @@
     const s = states[current], preview = s.status === 'preview';
     document.querySelectorAll('[data-game]').forEach(b => { const active = b.dataset.game === current; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
     $('game-title').textContent = current === 'tanks' ? 'Tiny Tanks' : 'The Incredible Machine';
-    $('board-status').textContent = preview ? (s.phase==='machine-running'?'RUNNING':s.phase==='designing'?'DESIGNING':s.phase==='opponent-thinking'?'TWILL THINKING':s.phase==='finished'?'MATCH OVER':'PREVIEW') : s.status.toUpperCase();
+    $('board-status').textContent = preview ? (s.phase==='machine-running'?'RUNNING':s.phase==='designing'?'DESIGNING':s.phase==='opponent-thinking'?'TWILL THINKING':s.phase==='finished'?'MATCH OVER':single?'LIVE':'PREVIEW') : s.status.toUpperCase();
     $('board-meta').textContent = current === 'tanks' ? `HILLSIDE / ${String(s.round).padStart(2,'0')}` : `WORKSHOP / ${String(s.level).padStart(2,'0')}`;
     $('turn-title').textContent = s.title; $('turn-detail').textContent = s.detail;
-    $('scene').setAttribute('aria-label', current === 'tanks' ? `${preview?'Preview. ':''}${s.players.map(p=>`${p.name}: ${p.health} health`).join('. ')}. ${s.detail}` : `${preview?'Preview. ':''}${s.goal} Board parts: ${s.parts.map(p=>p.part).join(', ')}. ${s.detail}`);
+    $('scene').setAttribute('aria-label', current === 'tanks' ? `${preview&&!single?'Preview. ':''}${s.players.map(p=>`${p.name}: ${p.health} health`).join('. ')}. ${s.detail}` : `${preview&&!single?'Preview. ':''}${s.goal} Board parts: ${s.parts.map(p=>p.part).join(', ')}. ${s.detail}`);
     $('scoreboard').innerHTML = current === 'tanks' ? `${playerScore(s.players[0],false)}<div class="wind">WIND<strong>${s.wind < 0 ? '←' : '→'} ${Math.abs(s.wind)}</strong></div>${playerScore(s.players[1],true)}` : `<div class="machine-score">THE OBJECTIVE<strong>${esc(s.goal)}</strong></div><div class="parts">PARTS AVAILABLE<br>${esc(s.bin.join(' · ').toUpperCase()) || 'ALL PARTS PLACED'}</div>`;
     $('scene').innerHTML = current === 'tanks' ? tanksScene(s) : machineScene(s);
     $('scene').classList.toggle('simulation-running',s.phase==='machine-running');
@@ -94,10 +96,10 @@
     const room = typeof next.roomCode === 'string' && /^[A-Za-z0-9-]{1,20}$/.test(next.roomCode) ? next.roomCode : null;
     $('phone-number').hidden = !phone; $('phone-unavailable').hidden = Boolean(phone);
     const callOnly = next?.contact === 'call', verb = callOnly ? 'Call' : 'Text or call';
-    if(phone) { $('phone-number').textContent = phone; $('phone-number').href = `${callOnly ? 'tel' : 'sms'}:${phone}`; }
+    if(phone) { $('phone-number').textContent = typeof next.phoneDisplay === 'string' && next.phoneDisplay.length <= 30 ? next.phoneDisplay : phone; $('phone-number').href = `${callOnly ? 'tel' : 'sms'}:${phone}`; }
     $('session-line').hidden = !room; $('session-code').textContent = room || '';
     instructions = Boolean(phone);
-    $('join-instruction').textContent = phone ? (room ? `${verb} this number. Use room ${room} when prompted by the phone service.` : callOnly ? 'Call this number, press 1 for Tiny Tanks or 2 for The Incredible Machine, then say your move.' : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
+    $('join-instruction').textContent = phone ? (room ? `${verb} this number. Use room ${room} when prompted by the phone service.` : callOnly ? (single ? `Call this number and press ${single === 'tanks' ? '1 for Tiny Tanks' : '2 for The Incredible Machine'}, then say your move.` : 'Call this number, press 1 for Tiny Tanks or 2 for The Incredible Machine, then say your move.') : 'Text or call this number. Follow the phone service instructions to join your game.') : 'This display is ready. A game phone number has not been configured yet.';
   }
   function receive(event) {
     if (!event || typeof event !== 'object') return false;
@@ -134,8 +136,11 @@
     source.onerror = () => setConnection(false,'Connection interrupted · reconnecting…');
     return true;
   }
-  document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{ current=b.dataset.game; history.replaceState(null,'',`#${current}`);render(); }));
-  window.addEventListener('hashchange',()=>{current=location.hash==='#machine'?'machine':'tanks';render();});
+  if (single) document.querySelector('.game-tabs')?.setAttribute('hidden', '');
+  else {
+    document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>{ current=b.dataset.game; history.replaceState(null,'',`#${current}`);render(); }));
+    window.addEventListener('hashchange',()=>{current=location.hash==='#machine'?'machine':'tanks';render();});
+  }
   const dialog = $('how-dialog');
   $('how-button').addEventListener('click',()=>dialog.showModal());
   dialog.querySelector('button').addEventListener('click',()=>dialog.close());

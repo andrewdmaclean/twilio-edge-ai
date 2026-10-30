@@ -17,7 +17,7 @@ test('Sync access token is a valid HS256 JWT with a Sync grant',()=>{
   assert.equal(body.iss,'SK1');assert.equal(body.sub,'AC1');assert.equal(body.exp-body.iat,3600);
 });
 test('long machine runs are thinned to fit a Sync item; short ones are untouched',()=>{
-  const {fit}=require('../services/arcade/lib/hosted.cjs');
+  const {fit}=require('../services/arcade/lib/core.cjs');
   const frame=i=>({t:i*40,bodies:Array.from({length:6},(_,k)=>({index:k,x:100.123456+i,y:200.654321+k,visible:true,lit:false}))});
   const big={game:'machine',motion:{kind:'machine',frames:Array.from({length:300},(_,i)=>frame(i)),duration:12000}};
   const out=fit(big);
@@ -26,13 +26,23 @@ test('long machine runs are thinned to fit a Sync item; short ones are untouched
   const small={game:'machine',motion:{kind:'machine',frames:[frame(0),frame(1)],duration:80}};
   assert.equal(fit(small),small);
 });
-test('an empty board document (created by a display) is treated as a fresh game',async()=>{
-  const engine=require('../services/arcade/lib/engine.cjs');const status=engine.status;engine.status=()=>({ready:false});
-  const game=require('../services/arcade/lib/hosted.cjs');
-  const docs=new Map([['tanks-main',{data:{},revision:'1'}],['arcade',{data:{current:'tanks'},revision:'1'}]]);
-  const sync={getDoc:async n=>docs.get(n)??null,setDoc:async(n,d)=>{docs.set(n,{data:d,revision:'2'});return '2';},addItem:async()=>0};
-  const warm=await game.warmStep({...sync},{}).catch(e=>e);
-  assert.ok(!(warm instanceof TypeError),'warm-up reads a usable board: '+warm?.message);
-  const r=await game.playerMove(sync,'fire at 45 power 70','tanks');
-  assert.match(r.reply,/warming up/);engine.status=status;
+test('each game reads only its own board; an empty board is a fresh game',async()=>{
+  const engine=require('../services/arcade/lib/engine.cjs'),status=engine.status;engine.status=()=>({ready:false});
+  const tanks=require('../services/arcade/lib/tanks.cjs'),machine=require('../services/arcade/lib/machine.cjs');
+  const {previews}=require('../assets/ui/state');
+  const solved={...structuredClone(previews.machine),level:7};
+  const docs=new Map([['tanks-main',{data:{},revision:'1'}],['machine-main',{data:{state:solved,activity:[]},revision:'1'}]]);
+  const sync={getDoc:async n=>docs.get(n)??null,setDoc:async()=>'2',addItem:async()=>0};
+  assert.equal((await tanks.room(sync)).data.state.game,'tanks','empty Tanks board starts fresh');
+  assert.equal((await machine.room(sync)).data.state.level,7,'Machine keeps its own board');
+  assert.match((await tanks.playerMove(sync,'fire at 45 power 70')).reply,/warming up/);
+  engine.status=status;
+});
+test('each game speaks its own lines; "...and run it" is a run, not a placement',()=>{
+  const tanks=require('../services/arcade/lib/tanks.cjs'),machine=require('../services/arcade/lib/machine.cjs');
+  assert.equal(tanks.spokenLine({reply:'',call:{name:'fire'}}),'Shot away! Watch the screen.');
+  assert.equal(machine.spokenLine({reply:'',call:{name:'place',arguments:{then_run:true}},won:false}),'Here goes! Watch the screen.');
+  assert.equal(machine.spokenLine({reply:'',call:{name:'place',arguments:{then_run:true}},won:true}),'You solved it! Here comes the next level.');
+  assert.equal(machine.spokenLine({reply:'',call:{name:'place',arguments:{then_run:false}}}),'Placed. Say run the machine when you are ready.');
+  assert.match(tanks.GREETING,/Tiny Tanks/);assert.match(machine.GREETING,/Incredible Machine/);
 });
