@@ -4,6 +4,9 @@
 # *.twil.io domain), and points (613) 704-5493's incoming calls at /voice (voice only). Safe to re-run: existing pieces are reused.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# Credentials from the repo's .env (git-ignored; see .env.example). The Twilio CLI reads TWILIO_ACCOUNT_SID and
+# TWILIO_AUTH_TOKEN from the environment, so every CLI step below runs with the account credentials.
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
 D=/private/tmp/claude-501/-Users-andrewmaclean-GitHub-twilio-llm/b9258595-a799-46f9-ba95-195cd288cd7c/scratchpad/arcade-deploy
 NUMBER_SID=PN839e4cf5b8d4804e0eee1896a0ec2df7
 PHONE=+16137045493
@@ -14,13 +17,20 @@ if ! grep -q '^SYNC_SERVICE_SID=' "$D/.env"; then
   echo "Creating Sync Service…"
   echo "SYNC_SERVICE_SID=$(twilio api:sync:v1:services:create --friendly-name phone-arcade -o json | json sid)" >> "$D/.env"
 fi
+if ! grep -q '^API_KEY=' "$D/.env" && [ -n "${SYNC_API_KEY:-}" ] && [ -n "${SYNC_API_SECRET:-}" ]; then
+  { echo "API_KEY=$SYNC_API_KEY"; echo "API_SECRET=$SYNC_API_SECRET"; } >> "$D/.env"
+fi
 if ! grep -q '^API_KEY=' "$D/.env"; then
   echo "Creating API key…"
   if ! K=$(twilio api:core:keys:create --friendly-name phone-arcade -o json 2>&1) || ! echo "$K" | grep -q '"secret"'; then
-    echo "Could not create an API key with your CLI login ($(echo "$K" | grep -o '"message": "[^"]*"' | head -1))."
-    echo "Create one in the Twilio Console (Account > API keys & tokens > Create API key, type Standard),"
-    echo "then run: bash services/arcade/add-key.sh   and then this script again."
-    exit 1
+    # A CLI profile logged in with an API key cannot create keys; the account Auth Token can. Ask for it once,
+    # use it for this one command only, and never store it.
+    echo "Your CLI login can't create API keys. Add TWILIO_AUTH_TOKEN to .env (see .env.example), or enter it now."
+    read -r -s -p "Auth Token (hidden, used once, not saved): " TOKEN; echo
+    ACCOUNT=$(twilio profiles:list 2>/dev/null | awk '$NF=="true"{print $2}')
+    K=$(TWILIO_ACCOUNT_SID="$ACCOUNT" TWILIO_AUTH_TOKEN="$TOKEN" twilio api:core:keys:create --friendly-name phone-arcade -o json 2>&1) || true
+    unset TOKEN
+    echo "$K" | grep -q '"secret"' || { echo "Still could not create the key: $(echo "$K" | grep -o '"message": "[^"]*"' | head -1)"; exit 1; }
   fi
   { echo "API_KEY=$(echo "$K" | json sid)"; echo "API_SECRET=$(echo "$K" | json secret)"; } >> "$D/.env"
 fi
