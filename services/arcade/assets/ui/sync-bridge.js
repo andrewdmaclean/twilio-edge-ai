@@ -53,7 +53,9 @@
     if (events.length) api.receive({ type: 'bootstrap', events: events.slice(0, 18) });
     const list = await client.list(cfg.events);
     list.on('itemAdded', e => play(e.item.data));
+    // The game tabs switch with history.replaceState (no hashchange event), so listen to the clicks themselves.
     select(); window.addEventListener('hashchange', select);
+    document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => setTimeout(select, 0)));
     await warm();
     // Keep this container warm while the display is open, and re-warm if Twilio moved us to a new one.
     setInterval(warm, 180000);
