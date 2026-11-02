@@ -3,15 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prep": "node scripts/prep.mjs",
-    "check-assets": "node scripts/check-assets.mjs",
-    "start": "twilio serverless:start --port 3000",
-    "deploy": "npm run check-assets && twilio serverless:deploy --runtime node24",
     "test": "node --test tests/*.test.cjs",
-    "bench:needle": "node scripts/bench-needle.cjs",
-    "play": "node scripts/play.cjs",
-    "bench:thoughts": "node scripts/bench-thoughts.cjs",
-    "ui": "node scripts/serve-ui.cjs"
+    "test:python": ".venv-mlx/bin/python -m unittest discover -s tests -p \"test_*.py\"",
+    "bench:system-prompt": "node experiments/system-prompt-bench/bench.cjs"
   },
   "engines": {
     "node": ">=22.18"

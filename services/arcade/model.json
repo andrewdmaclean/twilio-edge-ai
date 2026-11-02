@@ -1,5 +1,0 @@
-{
-  "adapter": "hf/game-training-v6/selected.gguf",
-  "promptVersion": "phone-arcade-v4",
-  "note": "v6: understands relative shots, repeat, reverse, undo and '...and run it' (hard speech 64% vs 16%); plain commands 139/154 vs v3's 146/154 with the same wrong-action count. Switch only after a new adapter beats this one."
-}
