@@ -150,5 +150,27 @@ const TASKS = [
       ['Customer: Grace. Appointment: Sunday noon.', { must: ['Grace', 'Sunday', 'noon'] }], ['Customer: Hugo. Appointment: Tuesday 6pm.', { must: ['Hugo', 'Tuesday', '6'] }],
     ],
   },
+  {
+    // A fun default for the playground: the model only pulls three things out of a messy self-description;
+    // code turns them into the hero reveal ("Behold CAPTAIN TACO! Dentist by day... Sworn enemy: Mondays").
+    id: 'superhero', title: 'Superhero origin (fun default)',
+    system: 'People tell you about themselves and you find their superhero ingredients. Reply with JSON {"job","food","nemesis"}: '
+      + 'job is what they do (a few words, as they said it, or null); food is a food or drink they love (or null); nemesis is something they hate or fear (or null).',
+    schema: object({ job: nullable('string'), food: nullable('string'), nemesis: nullable('string') }),
+    examples: [["I'm a teacher, I live on coffee and I can't stand traffic", { job: 'teacher', food: 'coffee', nemesis: 'traffic' }],
+      ['I love pancakes', { job: null, food: 'pancakes', nemesis: null }]],
+    cases: [
+      ["I'm a dentist who loves tacos and hates Mondays", { job: 'dentist', food: 'tacos', nemesis: 'mondays' }],
+      ['software engineer, obsessed with sushi, terrified of spiders', { job: 'software engineer', food: 'sushi', nemesis: 'spiders' }],
+      ['I drive a bus and eat way too many donuts. I hate slow walkers', { job: 'bus driver', food: 'donuts', nemesis: 'slow walkers' }],
+      ['nurse here! pizza is life. alarm clocks are evil', { job: 'nurse', food: 'pizza', nemesis: 'alarm clocks' }],
+      ["I'm a librarian and I can't live without tea, but I despise loud chewing", { job: 'librarian', food: 'tea', nemesis: 'loud chewing' }],
+      ['I work in marketing, love burritos', { job: 'marketing', food: 'burritos', nemesis: null }],
+      ['chef. hate onions. ironic, I know. love chocolate', { job: 'chef', food: 'chocolate', nemesis: 'onions' }],
+      ['retired plumber who fears geese and adores apple pie', { job: 'retired plumber', food: 'apple pie', nemesis: 'geese' }],
+      ['student, ramen every night, nemesis is my landlord', { job: 'student', food: 'ramen', nemesis: 'my landlord' }],
+      ["i'm a pilot and i hate turbulence lol", { job: 'pilot', food: null, nemesis: 'turbulence' }],
+    ],
+  },
 ];
 module.exports = { TASKS };
