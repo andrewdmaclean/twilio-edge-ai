@@ -46,3 +46,15 @@ test('each game speaks its own lines; "...and run it" is a run, not a placement'
   assert.equal(machine.spokenLine({reply:'',call:{name:'place',arguments:{then_run:false}}}),'Placed. Say run the machine when you are ready.');
   assert.match(tanks.GREETING,/Tiny Tanks/);assert.match(machine.GREETING,/Incredible Machine/);
 });
+test('a keypad choice opens that game on any other arcade page, and leaves its own page alone',async()=>{
+  const {navTarget}=require('../services/arcade/assets/ui/sync-bridge.js');
+  const pages={tanks:'/tanks.html',machine:'/machine.html'};
+  assert.equal(navTarget({game:'tanks',at:1},{pages}),'/tanks.html','landing page opens Tanks');
+  assert.equal(navTarget({game:'machine',at:1},{pages,game:'tanks'}),'/machine.html','Tanks page opens the Machine');
+  assert.equal(navTarget({game:'tanks',at:1},{pages,game:'tanks'}),null,'already showing');
+  assert.equal(navTarget({game:'chess'},{pages}),null);assert.equal(navTarget(null,{pages}),null);
+  const {choose}=require('../services/arcade/lib/arcade.cjs'),writes=[];
+  await choose({setDoc:async(n,d)=>writes.push([n,d.game])},'machine');
+  assert.deepEqual(writes,[['arcade','machine']]);
+  await assert.rejects(choose({setDoc:async()=>{}},'chess'));
+});

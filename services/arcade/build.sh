@@ -27,10 +27,12 @@ const fs = require('fs'), [out, phone] = process.argv.slice(2);
 const display = /^\+1(\d{3})(\d{3})(\d{4})$/.test(phone) ? phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3') : phone;
 const GAMES = { tanks: { name: 'Tiny Tanks', key: 1, room: 'tanks-main', events: 'tanks-events' },
   machine: { name: 'The Incredible Machine', key: 2, room: 'machine-main', events: 'machine-events' } };
+// Every page: the number, Sync access, the caller's keypad choice (Sync document) and where each game lives.
+const SHARED = { phoneNumber: phone, phoneDisplay: display, syncTokenUrl: '/sync-token', arcade: 'arcade', pages: { tanks: '/tanks.html', machine: '/machine.html' } };
 const base = fs.readFileSync('assets/index.html', 'utf8');
 const swap = (h, a, b) => { if (!h.includes(a)) throw Error('hosted page text not found: ' + a); return h.replace(a, b); };
 for (const [game, g] of Object.entries(GAMES)) {
-  const config = { game, phoneNumber: phone, phoneDisplay: display, key: g.key, syncTokenUrl: '/sync-token', room: g.room, events: g.events, contact: 'call', roomCode: null, eventsUrl: null };
+  const config = { ...SHARED, game, key: g.key, room: g.room, events: g.events, contact: 'call', roomCode: null, eventsUrl: null };
   fs.writeFileSync(`${out}/assets/ui/config-${game}.js`, '// Public display settings only. Never put credentials here.\nwindow.PHONE_ARCADE_CONFIG = ' + JSON.stringify(config) + ';\n');
   let h = base;
   h = swap(h, '<title>Phone Arcade · Tiny Tanks & The Incredible Machine</title>', `<title>${g.name} · Phone Arcade</title>`);
@@ -43,6 +45,7 @@ for (const [game, g] of Object.entries(GAMES)) {
   h = swap(h, '<a class="brand" href="/"', '<a class="brand" href="/index.html"');
   fs.writeFileSync(`${out}/assets/${game}.html`, h);
 }
+fs.writeFileSync(`${out}/assets/ui/config-arcade.js`, '// Public display settings only. Never put credentials here.\nwindow.PHONE_ARCADE_CONFIG = ' + JSON.stringify(SHARED) + ';\n');
 fs.writeFileSync(`${out}/assets/index.html`, fs.readFileSync('services/arcade/assets/index.html', 'utf8').replaceAll('{{PHONE}}', phone).replaceAll('{{PHONE_DISPLAY}}', display));
 NODE
 node $HERE/bundle.cjs $HERE/lib/arcade.cjs "$OUT/functions/game.private.js"

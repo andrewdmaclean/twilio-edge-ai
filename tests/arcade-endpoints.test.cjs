@@ -14,7 +14,7 @@ function stub(over={}){
   const calls={moves:[]};
   const game=g=>({HINTS:g==='tanks'?'fire':'ramp',GREETING:g==='tanks'?'Tiny Tanks!':'The Incredible Machine!',
     playerMove:async(sync,text)=>{calls.moves.push([text,g]);return {reply:'',call:{name:'fire'}};},spokenLine:r=>'line for '+r.call.name});
-  return {calls,createSync:()=>({}),tanks:game('tanks'),machine:game('machine'),...over};
+  return {calls,createSync:()=>({}),choose:async(sync,g)=>{calls.chosen=[...(calls.chosen||[]),g];},tanks:game('tanks'),machine:game('machine'),...over};
 }
 test('/arcade asks for 1 or 2, and loops back on silence',async()=>{
   const t=await run(handler('arcade.protected.js',stub()),{});
@@ -22,13 +22,15 @@ test('/arcade asks for 1 or 2, and loops back on silence',async()=>{
   assert.match(t.steps[0].said[0],/Press 1 for Tiny Tanks, or 2 for The Incredible Machine/);
   assert.deepEqual(t.steps[1],{type:'redirect',url:'/arcade'});
 });
-test('pressing 1 or 2 moves the call to that game; other keys ask again',async()=>{
+test('pressing 1 or 2 records the choice for open screens and moves the call; other keys ask again',async()=>{
   for(const [digit,game] of [['1','tanks'],['2','machine']]){
-    const t=await run(handler('arcade.protected.js',stub()),{Digits:digit});
-    assert.deepEqual(t.steps,[{type:'redirect',url:'/'+game}]);
+    const s=stub(),t=await run(handler('arcade.protected.js',s),{Digits:digit});
+    assert.deepEqual(s.calls.chosen,[game]);assert.deepEqual(t.steps,[{type:'redirect',url:'/'+game}]);
   }
-  const t=await run(handler('arcade.protected.js',stub()),{Digits:'7'});
-  assert.equal(t.steps[0].type,'gather');
+  const s=stub(),t=await run(handler('arcade.protected.js',s),{Digits:'7'});
+  assert.equal(s.calls.chosen,undefined);assert.equal(t.steps[0].type,'gather');
+  const down=stub({choose:async()=>{throw new Error('Sync down');}}),t2=await run(handler('arcade.protected.js',down),{Digits:'1'});
+  assert.deepEqual(t2.steps,[{type:'redirect',url:'/tanks'}],'the call still works if Sync fails');
 });
 test('/tanks and /machine greet and listen; their moves go to their own game',async()=>{
   for(const game of ['tanks','machine']){
@@ -45,7 +47,7 @@ test('the deployed bundle has two separate games plus the shared model warm-up',
   const {bundle}=require('../services/arcade/bundle.cjs'),out=path.join(os.tmpdir(),`arcade-bundle-${process.pid}.js`);
   fs.writeFileSync(out,bundle(path.join(__dirname,'../services/arcade/lib/arcade.cjs')));
   const g=require(out);
-  for(const k of ['createSync','syncToken','warmStep','status'])assert.equal(typeof g[k],'function',k);
+  for(const k of ['createSync','syncToken','warmStep','status','choose'])assert.equal(typeof g[k],'function',k);
   for(const game of ['tanks','machine']){
     for(const k of ['playerMove','spokenLine','room','prompt'])assert.equal(typeof g[game][k],'function',game+'.'+k);
     assert.ok(g[game].HINTS&&g[game].GREETING,game);assert.equal(g[game].game,game);

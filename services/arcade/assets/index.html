@@ -5,6 +5,7 @@
   <meta name="theme-color" content="#f4f3eb">
   <title>Phone Arcade</title>
   <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/config-arcade.js" defer></script><script src="/ui/twilio-sync.min.js" defer></script><script src="/ui/sync-bridge.js" defer></script>
   <style>
     .arcade{max-width:980px;margin:0 auto;padding:40px 24px 64px}
     .arcade h1{font:500 44px 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:10px 0 14px}
@@ -18,6 +19,7 @@
     .game-card h2{font:500 24px 'Space Grotesk',sans-serif;margin:10px 0 8px}
     .game-card p{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--muted)}
     .game-card .open{font:11px var(--mono);color:var(--green)}
+    #arcade-status{font:10px var(--mono);color:var(--muted);margin:14px 0 0}
     @media(max-width:740px){.arcade{padding:24px 16px 48px}.arcade h1{font-size:32px}.games{grid-template-columns:1fr}}
   </style>
 </head>
@@ -25,9 +27,10 @@
 <header class="masthead"><a class="brand" href="/index.html" aria-label="Phone Arcade home"><span class="brand-icon">p<span>·</span></span> phone arcade<span class="brand-period">.</span></a><div class="masthead-right"><span class="tag">BIG SCREEN. LITTLE PHONE.</span></div></header>
 <main class="arcade">
   <p class="eyebrow">TWO GAMES. ONE NUMBER. YOUR VOICE.</p>
-  <h1>Pick a game, then call<span>.</span></h1>
-  <p class="lede">Open a game's screen here, then call the number and press its key. Say your moves out loud; the screen shows what you said and what the AI understood.</p>
+  <h1>Call, press a key, play<span>.</span></h1>
+  <p class="lede">Call the number and press a game's key: this screen opens that game. Say your moves out loud; the screen shows what you said and what the AI understood.</p>
   <a class="number" href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a>
+  <p id="arcade-status" role="status">Connecting…</p>
   <div class="games">
     <a class="game-card" href="/tanks.html"><span class="key">PRESS 1</span><h2>Tiny Tanks</h2><p>An artillery duel against TWILL. Say an angle and power, or “a bit more power”, “same again”, “the other way”.</p><span class="open">Open the Tiny Tanks screen ↗</span></a>
     <a class="game-card" href="/machine.html"><span class="key">PRESS 2</span><h2>The Incredible Machine</h2><p>Build a chain reaction to get the ball in the bucket. Say “put the ramp under the ball and run it”, or “take that back”.</p><span class="open">Open the Incredible Machine screen ↗</span></a>
