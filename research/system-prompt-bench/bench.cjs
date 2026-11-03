@@ -1,6 +1,6 @@
 // Run every task twice on base Granite-4.0-350M: prompt only (JSON parsed from free output) and prompt plus an
 // enforced JSON schema (llama-server json_schema). Temperature 0. Writes results.json and prints a summary.
-// Usage: node bench.cjs LLAMA_SERVER [MODEL.gguf]
+// Usage: node bench.cjs LLAMA_SERVER [MODEL.gguf]   (env OUT=file to write elsewhere, TASKS=id,id to run only some)
 const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process');
 const { TASKS } = require('./tasks.cjs');
 const [runtime, model = path.resolve(__dirname, '../../hf/models/granite-4.0-350m-Q4_K_M.gguf')] = process.argv.slice(2);
@@ -34,7 +34,8 @@ async function main() {
   try {
     for (let i = 0; ; i++) { try { if ((await fetch(BASE + '/health')).ok) break; } catch {} if (i > 300) throw new Error('server did not start'); await new Promise(r => setTimeout(r, 200)); }
     const rows = [];
-    for (const task of TASKS) {
+    const only = process.env.TASKS ? process.env.TASKS.split(',') : null;
+    for (const task of TASKS.filter(t => !only || only.includes(t.id))) {
       for (const [input, gold] of task.cases) {
         // Modes: prompt only; plus an enforced JSON schema; plus one worked example per possible answer.
         for (const mode of ['prompt-only', 'enforced-json', 'balanced-examples']) {
@@ -49,9 +50,9 @@ async function main() {
         }
       }
     }
-    fs.writeFileSync(path.join(__dirname, 'results.json'), JSON.stringify({ createdAt: new Date().toISOString(), model: path.basename(model), rows }, null, 1) + '\n');
+    fs.writeFileSync(process.env.OUT || path.join(__dirname, 'results.json'), JSON.stringify({ createdAt: new Date().toISOString(), model: path.basename(model), rows }, null, 1) + '\n');
     console.log('all-correct (fields)'.padEnd(34), 'prompt only'.padEnd(16), '+ enforced JSON'.padEnd(18), '+ one example per answer');
-    for (const task of TASKS) {
+    for (const task of TASKS.filter(t => rows.some(x => x.task === t.id))) {
       const line = mode => { const r = rows.filter(x => x.task === task.id && x.mode === mode), n = r.length, f = r.reduce((a, x) => a + x.fields, 0), t = r.reduce((a, x) => a + x.total, 0);
         return `${Math.round(100 * r.filter(x => x.exact).length / n)}% (${Math.round(100 * f / t)}%)`; };
       console.log(task.title.padEnd(34), line('prompt-only').padEnd(16), line('enforced-json').padEnd(18), task.balanced ? line('balanced-examples') : '(same)');

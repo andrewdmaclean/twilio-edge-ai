@@ -6,8 +6,12 @@ experiments behind these numbers were removed once their findings were built int
 ## The Function environment
 
 **What a Function runs on:**
-- x86_64 Amazon Linux 2023, glibc 2.34, Node 24, 2 vCPU (Intel Xeon 2.5 GHz).
-- One CPU thread is about 2.4× slower than an M-series Mac.
+- x86_64 Amazon Linux 2023, glibc 2.34, Node 24, 2 vCPU (Intel Xeon 2.5 GHz), **AVX2 only** (no AVX-512, no AMX).
+- **A Function gets 0.29 of one core.** CPU time over wall time in a 2 s busy loop was 0.28–0.29, measured four times
+  (2026-11-03). That is why 2 threads run slower than 1.
+- One CPU thread is about 2.4× slower than an M-series Mac. Don't scale Mac timings by one factor, though: a decision
+  model came out ~2–3× slower than the factor measured with Granite predicted.
+- **Copies differ in speed.** The same request took 1.9–6.3 s depending on the copy.
 - Memory: 512 MB (`AWS_LAMBDA_FUNCTION_MEMORY_SIZE`). `/proc/meminfo` shows ~658 MB total.
 - If a process is killed for memory, the Function returns HTTP 200 with an **empty body and no logs**.
 
@@ -72,3 +76,42 @@ How llama.cpp gets into the Function:
 - **Prompt caching is essential.** Only the new message is read on each turn.
 - **Free generation is the slow part.** Guided decoding (`scripts/guided-decode.cjs`) has code write the forced text, so a JSON reply costs one model pass per real choice. Text replies are capped at about 40 tokens.
 - **Timed-out requests keep the server busy.** That's why every turn has a time budget below 10 s.
+
+## Repacking 4-bit weights (measured 2026-11-03)
+
+On Intel AVX2, llama.cpp b11976 repacks Q4_0, Q4_K, IQ4_NL and MXFP4 weights into a faster layout. It does not repack
+Q8_0 or Q6_K there (`ggml/src/ggml-cpu/repack.cpp`).
+- **The repacked copy costs ~200 MB** next to the memory-mapped file. The mapped pages are clean and reclaimable, so
+  this showed 0 disk page faults per request on Twilio: it does not thrash.
+- **Keep the default.** `--no-repack` saves that memory but was ~25% slower for Laya English and ~12% slower at reading
+  prompts for Granite (27.2 → 23.9 tokens/s). `--load-mode none` (repacked, no mapped file) has the same speed but
+  less free memory.
+
+Details: `research/twilio-bench/README.md`, run 3.
+
+## Parallel Function copies (fan-out)
+
+Twilio runs requests that arrive at the same time on **separate copies** of a Function. Each copy has its own
+0.29 of a core, its own memory and its own `/tmp`. So work that splits into independent pieces can run side by side:
+one Function (the coordinator) sends each piece to another Function of the same Service at the same moment, then
+combines the answers.
+
+Measured with a decision model, one question per request (2026-11-03, `research/twilio-bench/fanout.cjs`):
+
+| Questions | One after another | All at once |
+|---|---|---|
+| 4 | 24–26 s | 6.5–6.7 s |
+| 8 | 38–52 s | 6.5–6.7 s |
+
+**What it takes:**
+- **One endpoint, many copies.** You deploy one Function; Twilio decides how many copies run. Each answer returns on
+  its own request, so answers never mix, even with several callers at once.
+- **Warm copies.** Each copy loads its own model (~16–30 s). Warm several by keeping that many requests in flight at
+  once; 4 copies warmed from cold in 44 s. Copies are recycled after about 10 idle minutes.
+- **The slowest copy sets the time.** Copies differ in speed, so the whole job waits for the slowest piece.
+- **Capacity:** at most 30 Function copies run at once per account, and each message costs 1 + N Function runs.
+- **Plan for cold and slow pieces.** A request that lands on a copy still loading gets a warm-up answer, and the
+  coordinator has to handle it (retry, or answer with what is ready).
+
+Not used in the demo yet. Decide setups are kept to 2–4 questions per message instead (`services/llm/README.md`).
+

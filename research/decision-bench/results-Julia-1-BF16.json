@@ -1,0 +1,5263 @@
+{
+ "createdAt": "2026-11-03T04:13:06.557Z",
+ "model": "Julia-1-BF16.gguf",
+ "decision": {
+  "arch": {
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "decisions"
+   ]
+  },
+  "params": 144192769,
+  "rssMb": 430
+ },
+ "graniteCpu": null,
+ "rows": [
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.034,
+     "technical": 0.046,
+     "account": 0.115,
+     "shipping": 0.024,
+     "other": 0.78
+    },
+    "urgency": {
+     "low": 0.014,
+     "medium": 0.932,
+     "high": 0.054
+    }
+   },
+   "ms": 53,
+   "inputTokens": 73,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.005,
+     "technical": 0.259,
+     "account": 0.698,
+     "shipping": 0.002,
+     "other": 0.036
+    },
+    "urgency": {
+     "low": 0.025,
+     "medium": 0.764,
+     "high": 0.211
+    }
+   },
+   "ms": 999,
+   "inputTokens": 67,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.009,
+     "technical": 0.213,
+     "account": 0.027,
+     "shipping": 0.012,
+     "other": 0.738
+    },
+    "urgency": {
+     "low": 0.427,
+     "medium": 0.351,
+     "high": 0.222
+    }
+   },
+   "ms": 47,
+   "inputTokens": 75,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.002,
+     "technical": 0.035,
+     "account": 0.005,
+     "shipping": 0.846,
+     "other": 0.111
+    },
+    "urgency": {
+     "low": 0.063,
+     "medium": 0.573,
+     "high": 0.364
+    }
+   },
+   "ms": 50,
+   "inputTokens": 77,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.477,
+     "technical": 0.052,
+     "account": 0.01,
+     "shipping": 0.325,
+     "other": 0.136
+    },
+    "urgency": {
+     "low": 0.109,
+     "medium": 0.869,
+     "high": 0.022
+    }
+   },
+   "ms": 49,
+   "inputTokens": 75,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 0.005,
+     "account": 0.063,
+     "shipping": 0,
+     "other": 0.931
+    },
+    "urgency": {
+     "low": 0.016,
+     "medium": 0.969,
+     "high": 0.015
+    }
+   },
+   "ms": 943,
+   "inputTokens": 65,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.001,
+     "technical": 0.945,
+     "account": 0.006,
+     "shipping": 0.001,
+     "other": 0.048
+    },
+    "urgency": {
+     "low": 0.938,
+     "medium": 0.018,
+     "high": 0.044
+    }
+   },
+   "ms": 857,
+   "inputTokens": 61,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.001,
+     "technical": 0.002,
+     "account": 0.001,
+     "shipping": 0.905,
+     "other": 0.091
+    },
+    "urgency": {
+     "low": 0.024,
+     "medium": 0.889,
+     "high": 0.086
+    }
+   },
+   "ms": 41,
+   "inputTokens": 69,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.045,
+     "technical": 0.325,
+     "account": 0.161,
+     "shipping": 0.045,
+     "other": 0.424
+    },
+    "urgency": {
+     "low": 0.017,
+     "medium": 0.892,
+     "high": 0.091
+    }
+   },
+   "ms": 984,
+   "inputTokens": 67,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.002,
+     "technical": 0.028,
+     "account": 0.043,
+     "shipping": 0.004,
+     "other": 0.923
+    },
+    "urgency": {
+     "low": 0.871,
+     "medium": 0.105,
+     "high": 0.025
+    }
+   },
+   "ms": 885,
+   "inputTokens": 63,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "other",
+    "urgency": "high"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.023,
+     "technical": 0.106,
+     "account": 0.049,
+     "shipping": 0.014,
+     "other": 0.809
+    },
+    "urgency": {
+     "low": 0.168,
+     "medium": 0.376,
+     "high": 0.456
+    }
+   },
+   "ms": 43,
+   "inputTokens": 71,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "labels",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 1,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.023,
+     "medium": 0.961,
+     "high": 0.016
+    }
+   },
+   "ms": 39,
+   "inputTokens": 69,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 1,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.357,
+     "medium": 0.42,
+     "high": 0.223
+    }
+   },
+   "ms": 65,
+   "inputTokens": 130,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.019,
+     "technical": 0.121,
+     "account": 0.853,
+     "shipping": 0.003,
+     "other": 0.005
+    },
+    "urgency": {
+     "low": 1,
+     "medium": 0,
+     "high": 0
+    }
+   },
+   "ms": 62,
+   "inputTokens": 124,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 1,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0,
+     "medium": 0.999,
+     "high": 0.001
+    }
+   },
+   "ms": 65,
+   "inputTokens": 132,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.162,
+     "technical": 0.057,
+     "account": 0.001,
+     "shipping": 0.78,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.045,
+     "medium": 0.955,
+     "high": 0
+    }
+   },
+   "ms": 65,
+   "inputTokens": 134,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.005,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0.994,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.988,
+     "medium": 0.009,
+     "high": 0.003
+    }
+   },
+   "ms": 66,
+   "inputTokens": 132,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 0,
+     "account": 1,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0,
+     "medium": 1,
+     "high": 0
+    }
+   },
+   "ms": 62,
+   "inputTokens": 122,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 1,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.005,
+     "medium": 0.995,
+     "high": 0
+    }
+   },
+   "ms": 61,
+   "inputTokens": 118,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 0.98,
+     "account": 0,
+     "shipping": 0.02,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.19,
+     "medium": 0.81,
+     "high": 0
+    }
+   },
+   "ms": 65,
+   "inputTokens": 126,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.005,
+     "technical": 0.948,
+     "account": 0.045,
+     "shipping": 0.001,
+     "other": 0.002
+    },
+    "urgency": {
+     "low": 0.053,
+     "medium": 0.929,
+     "high": 0.018
+    }
+   },
+   "ms": 63,
+   "inputTokens": 124,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.242,
+     "technical": 0.062,
+     "account": 0.054,
+     "shipping": 0.631,
+     "other": 0.011
+    },
+    "urgency": {
+     "low": 0.998,
+     "medium": 0.001,
+     "high": 0
+    }
+   },
+   "ms": 55,
+   "inputTokens": 120,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.001,
+     "technical": 0.998,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.001,
+     "medium": 0.999,
+     "high": 0
+    }
+   },
+   "ms": 65,
+   "inputTokens": 128,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "described",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 1,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.841,
+     "medium": 0.159,
+     "high": 0
+    }
+   },
+   "ms": 65,
+   "inputTokens": 126,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 1,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.357,
+     "medium": 0.42,
+     "high": 0.223
+    }
+   },
+   "ms": 65,
+   "inputTokens": 130,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.019,
+     "technical": 0.121,
+     "account": 0.853,
+     "shipping": 0.003,
+     "other": 0.005
+    },
+    "urgency": {
+     "low": 1,
+     "medium": 0,
+     "high": 0
+    }
+   },
+   "ms": 66,
+   "inputTokens": 124,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 1,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0,
+     "medium": 0.999,
+     "high": 0.001
+    }
+   },
+   "ms": 65,
+   "inputTokens": 132,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.162,
+     "technical": 0.057,
+     "account": 0.001,
+     "shipping": 0.78,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.045,
+     "medium": 0.955,
+     "high": 0
+    }
+   },
+   "ms": 66,
+   "inputTokens": 134,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.005,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0.994,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.988,
+     "medium": 0.009,
+     "high": 0.003
+    }
+   },
+   "ms": 65,
+   "inputTokens": 132,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 0,
+     "account": 1,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0,
+     "medium": 1,
+     "high": 0
+    }
+   },
+   "ms": 63,
+   "inputTokens": 122,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 1,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.005,
+     "medium": 0.995,
+     "high": 0
+    }
+   },
+   "ms": 62,
+   "inputTokens": 118,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0,
+     "technical": 0.98,
+     "account": 0,
+     "shipping": 0.02,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.19,
+     "medium": 0.81,
+     "high": 0
+    }
+   },
+   "ms": 64,
+   "inputTokens": 126,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.005,
+     "technical": 0.948,
+     "account": 0.045,
+     "shipping": 0.001,
+     "other": 0.002
+    },
+    "urgency": {
+     "low": 0.053,
+     "medium": 0.929,
+     "high": 0.018
+    }
+   },
+   "ms": 64,
+   "inputTokens": 124,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "shipping",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.242,
+     "technical": 0.062,
+     "account": 0.054,
+     "shipping": 0.631,
+     "other": 0.011
+    },
+    "urgency": {
+     "low": 0.998,
+     "medium": 0.001,
+     "high": 0
+    }
+   },
+   "ms": 53,
+   "inputTokens": 120,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "out": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "detail": {
+    "category": {
+     "billing": 0.001,
+     "technical": 0.998,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.001,
+     "medium": 0.999,
+     "high": 0
+    }
+   },
+   "ms": 64,
+   "inputTokens": 128,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "style": "full",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "out": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "detail": {
+    "category": {
+     "billing": 1,
+     "technical": 0,
+     "account": 0,
+     "shipping": 0,
+     "other": 0
+    },
+    "urgency": {
+     "low": 0.841,
+     "medium": 0.159,
+     "high": 0
+    }
+   },
+   "ms": 64,
+   "inputTokens": 126,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.998,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0.001,
+     "stop": 0
+    }
+   },
+   "ms": 27,
+   "inputTokens": 50,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 26,
+   "inputTokens": 47,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.997,
+     "cancel": 0.002,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 28,
+   "inputTokens": 53,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.874,
+     "cancel": 0.055,
+     "reschedule": 0.054,
+     "question": 0.014,
+     "stop": 0.002
+    }
+   },
+   "ms": 27,
+   "inputTokens": 52,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.996,
+     "cancel": 0.001,
+     "reschedule": 0,
+     "question": 0.003,
+     "stop": 0
+    }
+   },
+   "ms": 28,
+   "inputTokens": 51,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.828,
+     "cancel": 0.074,
+     "reschedule": 0.001,
+     "question": 0.006,
+     "stop": 0.091
+    }
+   },
+   "ms": 26,
+   "inputTokens": 49,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 26,
+   "inputTokens": 47,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.917,
+     "cancel": 0.038,
+     "reschedule": 0.039,
+     "question": 0.002,
+     "stop": 0.004
+    }
+   },
+   "ms": 29,
+   "inputTokens": 54,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "cancel"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.063,
+     "cancel": 0.937,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 29,
+   "inputTokens": 54,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.977,
+     "cancel": 0.012,
+     "reschedule": 0.004,
+     "question": 0.004,
+     "stop": 0.002
+    }
+   },
+   "ms": 27,
+   "inputTokens": 51,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.995,
+     "cancel": 0.004,
+     "reschedule": 0.001,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 26,
+   "inputTokens": 47,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "labels",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.993,
+     "cancel": 0.003,
+     "reschedule": 0.003,
+     "question": 0.001,
+     "stop": 0
+    }
+   },
+   "ms": 28,
+   "inputTokens": 51,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 61,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 30,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.977,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0.022,
+     "stop": 0
+    }
+   },
+   "ms": 53,
+   "inputTokens": 64,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 35,
+   "inputTokens": 63,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 33,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.998,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0.001
+    }
+   },
+   "ms": 32,
+   "inputTokens": 60,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.997,
+     "cancel": 0.001,
+     "reschedule": 0,
+     "question": 0.002,
+     "stop": 0
+    }
+   },
+   "ms": 31,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 33,
+   "inputTokens": 65,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "reschedule"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.016,
+     "cancel": 0.001,
+     "reschedule": 0.984,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 33,
+   "inputTokens": 65,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.999,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0.001,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.99,
+     "cancel": 0.01,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 31,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "described",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 61,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 31,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.977,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0.022,
+     "stop": 0
+    }
+   },
+   "ms": 24,
+   "inputTokens": 64,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 63,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 33,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.998,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0.001
+    }
+   },
+   "ms": 31,
+   "inputTokens": 60,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.997,
+     "cancel": 0.001,
+     "reschedule": 0,
+     "question": 0.002,
+     "stop": 0
+    }
+   },
+   "ms": 31,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 65,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "out": {
+    "intent": "reschedule"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.016,
+     "cancel": 0.001,
+     "reschedule": 0.984,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 34,
+   "inputTokens": 65,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.999,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0.001,
+     "stop": 0
+    }
+   },
+   "ms": 59,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 0.99,
+     "cancel": 0.01,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 32,
+   "inputTokens": 58,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "style": "full",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "out": {
+    "intent": "confirm"
+   },
+   "detail": {
+    "intent": {
+     "confirm": 1,
+     "cancel": 0,
+     "reschedule": 0,
+     "question": 0,
+     "stop": 0
+    }
+   },
+   "ms": 33,
+   "inputTokens": 62,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 1,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 0.061
+   },
+   "ms": 47,
+   "inputTokens": 81,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "out": {
+    "vote": "tacos",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.43,
+     "pizza": 0.171,
+     "sushi": 0.038,
+     "salad": 0.135,
+     "none": 0.225
+    },
+    "against": 0.021
+   },
+   "ms": 47,
+   "inputTokens": 81,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.334,
+     "pizza": 0.037,
+     "sushi": 0.013,
+     "salad": 0.555,
+     "none": 0.061
+    },
+    "against": 0.011
+   },
+   "ms": 47,
+   "inputTokens": 83,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.034,
+     "pizza": 0.026,
+     "sushi": 0.008,
+     "salad": 0.089,
+     "none": 0.843
+    },
+    "against": 0.007
+   },
+   "ms": 50,
+   "inputTokens": 89,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.002,
+     "pizza": 0.002,
+     "sushi": 0.001,
+     "salad": 0.001,
+     "none": 0.995
+    },
+    "against": 0.302
+   },
+   "ms": 48,
+   "inputTokens": 87,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "out": {
+    "vote": "sushi",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 1,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 0.002
+   },
+   "ms": 47,
+   "inputTokens": 83,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.19,
+     "pizza": 0.073,
+     "sushi": 0.222,
+     "salad": 0.247,
+     "none": 0.267
+    },
+    "against": 0.006
+   },
+   "ms": 48,
+   "inputTokens": 83,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.997,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0.002,
+     "none": 0.001
+    },
+    "against": 0.469
+   },
+   "ms": 50,
+   "inputTokens": 89,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0.837,
+     "none": 0.163
+    },
+    "against": 0.005
+   },
+   "ms": 56,
+   "inputTokens": 103,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.05,
+     "pizza": 0.006,
+     "sushi": 0.001,
+     "salad": 0.556,
+     "none": 0.387
+    },
+    "against": 0.44
+   },
+   "ms": 47,
+   "inputTokens": 83,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.099,
+     "pizza": 0.103,
+     "sushi": 0.018,
+     "salad": 0.065,
+     "none": 0.715
+    },
+    "against": 0.014
+   },
+   "ms": 46,
+   "inputTokens": 79,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "labels",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.023,
+     "pizza": 0.02,
+     "sushi": 0.011,
+     "salad": 0.045,
+     "none": 0.901
+    },
+    "against": 0.388
+   },
+   "ms": 44,
+   "inputTokens": 77,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 1,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 0.061
+   },
+   "ms": 50,
+   "inputTokens": 89,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "out": {
+    "vote": "pizza",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.008,
+     "pizza": 0.767,
+     "sushi": 0,
+     "salad": 0.001,
+     "none": 0.225
+    },
+    "against": 0.021
+   },
+   "ms": 49,
+   "inputTokens": 89,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.011,
+     "pizza": 0.013,
+     "sushi": 0.023,
+     "salad": 0.002,
+     "none": 0.95
+    },
+    "against": 0.011
+   },
+   "ms": 50,
+   "inputTokens": 91,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0.999
+    },
+    "against": 0.007
+   },
+   "ms": 52,
+   "inputTokens": 97,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.005,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0.994
+    },
+    "against": 0.302
+   },
+   "ms": 51,
+   "inputTokens": 95,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "out": {
+    "vote": "sushi",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0.977,
+     "salad": 0,
+     "none": 0.022
+    },
+    "against": 0.002
+   },
+   "ms": 50,
+   "inputTokens": 91,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.005,
+     "pizza": 0.007,
+     "sushi": 0.013,
+     "salad": 0.008,
+     "none": 0.966
+    },
+    "against": 0.006
+   },
+   "ms": 50,
+   "inputTokens": 91,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 1,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 0.469
+   },
+   "ms": 52,
+   "inputTokens": 97,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0.049,
+     "none": 0.95
+    },
+    "against": 0.005
+   },
+   "ms": 58,
+   "inputTokens": 111,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.014,
+     "pizza": 0.01,
+     "sushi": 0.005,
+     "salad": 0.043,
+     "none": 0.929
+    },
+    "against": 0.44
+   },
+   "ms": 50,
+   "inputTokens": 91,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.033,
+     "pizza": 0.021,
+     "sushi": 0.013,
+     "salad": 0.007,
+     "none": 0.926
+    },
+    "against": 0.014
+   },
+   "ms": 49,
+   "inputTokens": 87,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "described",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": false
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.001,
+     "pizza": 0.002,
+     "sushi": 0.001,
+     "salad": 0.001,
+     "none": 0.996
+    },
+    "against": 0.388
+   },
+   "ms": 47,
+   "inputTokens": 85,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 1,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 1
+   },
+   "ms": 52,
+   "inputTokens": 97,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "out": {
+    "vote": "pizza",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.008,
+     "pizza": 0.767,
+     "sushi": 0,
+     "salad": 0.001,
+     "none": 0.225
+    },
+    "against": 0.997
+   },
+   "ms": 52,
+   "inputTokens": 97,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.011,
+     "pizza": 0.013,
+     "sushi": 0.023,
+     "salad": 0.002,
+     "none": 0.95
+    },
+    "against": 0.957
+   },
+   "ms": 53,
+   "inputTokens": 99,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0.999
+    },
+    "against": 0.993
+   },
+   "ms": 55,
+   "inputTokens": 105,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.005,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0.994
+    },
+    "against": 0.999
+   },
+   "ms": 55,
+   "inputTokens": 103,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0.977,
+     "salad": 0,
+     "none": 0.022
+    },
+    "against": 0.997
+   },
+   "ms": 53,
+   "inputTokens": 99,
+   "questions": 2,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.005,
+     "pizza": 0.007,
+     "sushi": 0.013,
+     "salad": 0.008,
+     "none": 0.966
+    },
+    "against": 0.999
+   },
+   "ms": 53,
+   "inputTokens": 99,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 1,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0,
+     "none": 0
+    },
+    "against": 1
+   },
+   "ms": 56,
+   "inputTokens": 105,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0,
+     "pizza": 0,
+     "sushi": 0,
+     "salad": 0.049,
+     "none": 0.95
+    },
+    "against": 1
+   },
+   "ms": 62,
+   "inputTokens": 119,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.014,
+     "pizza": 0.01,
+     "sushi": 0.005,
+     "salad": 0.043,
+     "none": 0.929
+    },
+    "against": 1
+   },
+   "ms": 53,
+   "inputTokens": 99,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.033,
+     "pizza": 0.021,
+     "sushi": 0.013,
+     "salad": 0.007,
+     "none": 0.926
+    },
+    "against": 0.993
+   },
+   "ms": 52,
+   "inputTokens": 95,
+   "questions": 2,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "style": "full",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "detail": {
+    "vote": {
+     "tacos": 0.001,
+     "pizza": 0.002,
+     "sushi": 0.001,
+     "salad": 0.001,
+     "none": 0.996
+    },
+    "against": 1
+   },
+   "ms": 51,
+   "inputTokens": 93,
+   "questions": 2,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.789,
+     "schedule_callback": 0.005,
+     "transfer_to_human": 0.018,
+     "none": 0.189
+    }
+   },
+   "ms": 23,
+   "inputTokens": 41,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.022,
+     "schedule_callback": 0.063,
+     "transfer_to_human": 0.071,
+     "none": 0.844
+    }
+   },
+   "ms": 23,
+   "inputTokens": 38,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.006,
+     "schedule_callback": 0.092,
+     "transfer_to_human": 0.267,
+     "none": 0.634
+    }
+   },
+   "ms": 22,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.001,
+     "schedule_callback": 0.005,
+     "transfer_to_human": 0.001,
+     "none": 0.993
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.011,
+     "schedule_callback": 0.049,
+     "transfer_to_human": 0.037,
+     "none": 0.903
+    }
+   },
+   "ms": 23,
+   "inputTokens": 40,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0,
+     "transfer_to_human": 0,
+     "none": 1
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0,
+     "transfer_to_human": 0,
+     "none": 0.999
+    }
+   },
+   "ms": 24,
+   "inputTokens": 40,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0,
+     "transfer_to_human": 0,
+     "none": 1
+    }
+   },
+   "ms": 25,
+   "inputTokens": 42,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.073,
+     "schedule_callback": 0.308,
+     "transfer_to_human": 0.119,
+     "none": 0.5
+    }
+   },
+   "ms": 22,
+   "inputTokens": 36,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "labels",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "none"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.028,
+     "schedule_callback": 0.039,
+     "transfer_to_human": 0.021,
+     "none": 0.912
+    }
+   },
+   "ms": 20,
+   "inputTokens": 33,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.999,
+     "schedule_callback": 0,
+     "transfer_to_human": 0,
+     "none": 0
+    }
+   },
+   "ms": 24,
+   "inputTokens": 43,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0.983,
+     "transfer_to_human": 0.017,
+     "none": 0
+    }
+   },
+   "ms": 23,
+   "inputTokens": 40,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "transfer_to_human"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0.006,
+     "transfer_to_human": 0.994,
+     "none": 0
+    }
+   },
+   "ms": 25,
+   "inputTokens": 41,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.951,
+     "schedule_callback": 0.011,
+     "transfer_to_human": 0.037,
+     "none": 0.002
+    }
+   },
+   "ms": 23,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.967,
+     "schedule_callback": 0.01,
+     "transfer_to_human": 0.016,
+     "none": 0.006
+    }
+   },
+   "ms": 24,
+   "inputTokens": 42,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.281,
+     "schedule_callback": 0.707,
+     "transfer_to_human": 0.012,
+     "none": 0
+    }
+   },
+   "ms": 22,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "transfer_to_human"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0,
+     "transfer_to_human": 1,
+     "none": 0
+    }
+   },
+   "ms": 24,
+   "inputTokens": 42,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.74,
+     "schedule_callback": 0.086,
+     "transfer_to_human": 0.006,
+     "none": 0.168
+    }
+   },
+   "ms": 24,
+   "inputTokens": 44,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 1,
+     "transfer_to_human": 0,
+     "none": 0
+    }
+   },
+   "ms": 23,
+   "inputTokens": 38,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "described",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.97,
+     "schedule_callback": 0.007,
+     "transfer_to_human": 0.005,
+     "none": 0.018
+    }
+   },
+   "ms": 21,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.999,
+     "schedule_callback": 0,
+     "transfer_to_human": 0,
+     "none": 0
+    }
+   },
+   "ms": 25,
+   "inputTokens": 43,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0.983,
+     "transfer_to_human": 0.017,
+     "none": 0
+    }
+   },
+   "ms": 26,
+   "inputTokens": 40,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "transfer_to_human"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0.006,
+     "transfer_to_human": 0.994,
+     "none": 0
+    }
+   },
+   "ms": 26,
+   "inputTokens": 41,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.951,
+     "schedule_callback": 0.011,
+     "transfer_to_human": 0.037,
+     "none": 0.002
+    }
+   },
+   "ms": 25,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.967,
+     "schedule_callback": 0.01,
+     "transfer_to_human": 0.016,
+     "none": 0.006
+    }
+   },
+   "ms": 27,
+   "inputTokens": 42,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.281,
+     "schedule_callback": 0.707,
+     "transfer_to_human": 0.012,
+     "none": 0
+    }
+   },
+   "ms": 27,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human"
+   },
+   "out": {
+    "tool": "transfer_to_human"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 0,
+     "transfer_to_human": 1,
+     "none": 0
+    }
+   },
+   "ms": 25,
+   "inputTokens": 42,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.74,
+     "schedule_callback": 0.086,
+     "transfer_to_human": 0.006,
+     "none": 0.168
+    }
+   },
+   "ms": 25,
+   "inputTokens": 44,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback"
+   },
+   "out": {
+    "tool": "schedule_callback"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0,
+     "schedule_callback": 1,
+     "transfer_to_human": 0,
+     "none": 0
+    }
+   },
+   "ms": 23,
+   "inputTokens": 38,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "tool-routing",
+   "style": "full",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none"
+   },
+   "out": {
+    "tool": "lookup_order"
+   },
+   "detail": {
+    "tool": {
+     "lookup_order": 0.97,
+     "schedule_callback": 0.007,
+     "transfer_to_human": 0.005,
+     "none": 0.018
+    }
+   },
+   "ms": 22,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "detail": {
+    "card": 0.475,
+    "phone": 0.262,
+    "email": 0.563,
+    "address": 0.329
+   },
+   "ms": 113,
+   "inputTokens": 205,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.361,
+    "phone": 0.143,
+    "email": 0.069,
+    "address": 0.118
+   },
+   "ms": 87,
+   "inputTokens": 149,
+   "questions": 4,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.97,
+    "phone": 0.6,
+    "email": 0.355,
+    "address": 0.765
+   },
+   "ms": 2584,
+   "inputTokens": 117,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.998,
+    "phone": 0.982,
+    "email": 0.442,
+    "address": 1
+   },
+   "ms": 2682,
+   "inputTokens": 121,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.999,
+    "phone": 0.996,
+    "email": 0.893,
+    "address": 0.998
+   },
+   "ms": 2925,
+   "inputTokens": 97,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.764,
+    "phone": 0.668,
+    "email": 0.277,
+    "address": 0.884
+   },
+   "ms": 2795,
+   "inputTokens": 125,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.8,
+    "phone": 0.75,
+    "email": 0.225,
+    "address": 0.382
+   },
+   "ms": 101,
+   "inputTokens": 185,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.82,
+    "phone": 0.87,
+    "email": 0.052,
+    "address": 0.419
+   },
+   "ms": 103,
+   "inputTokens": 185,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.924,
+    "phone": 0.395,
+    "email": 0.12,
+    "address": 0.679
+   },
+   "ms": 2615,
+   "inputTokens": 117,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "labels",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.989,
+    "phone": 0.921,
+    "email": 0.227,
+    "address": 0.578
+   },
+   "ms": 3417,
+   "inputTokens": 113,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "detail": {
+    "card": 0.475,
+    "phone": 0.262,
+    "email": 0.563,
+    "address": 0.329
+   },
+   "ms": 111,
+   "inputTokens": 205,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.361,
+    "phone": 0.143,
+    "email": 0.069,
+    "address": 0.118
+   },
+   "ms": 88,
+   "inputTokens": 149,
+   "questions": 4,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.97,
+    "phone": 0.6,
+    "email": 0.355,
+    "address": 0.765
+   },
+   "ms": 2614,
+   "inputTokens": 117,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.998,
+    "phone": 0.982,
+    "email": 0.442,
+    "address": 1
+   },
+   "ms": 2693,
+   "inputTokens": 121,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.999,
+    "phone": 0.996,
+    "email": 0.893,
+    "address": 0.998
+   },
+   "ms": 2936,
+   "inputTokens": 97,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.764,
+    "phone": 0.668,
+    "email": 0.277,
+    "address": 0.884
+   },
+   "ms": 2783,
+   "inputTokens": 125,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.8,
+    "phone": 0.75,
+    "email": 0.225,
+    "address": 0.382
+   },
+   "ms": 100,
+   "inputTokens": 185,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "detail": {
+    "card": 0.82,
+    "phone": 0.87,
+    "email": 0.052,
+    "address": 0.419
+   },
+   "ms": 101,
+   "inputTokens": 185,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.924,
+    "phone": 0.395,
+    "email": 0.12,
+    "address": 0.679
+   },
+   "ms": 2580,
+   "inputTokens": 117,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "described",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "detail": {
+    "card": 0.989,
+    "phone": 0.921,
+    "email": 0.227,
+    "address": 0.578
+   },
+   "ms": 3427,
+   "inputTokens": 113,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 1,
+    "phone": 1,
+    "email": 1,
+    "address": 1
+   },
+   "ms": 120,
+   "inputTokens": 227,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.995,
+    "phone": 1,
+    "email": 1,
+    "address": 1
+   },
+   "ms": 95,
+   "inputTokens": 171,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.993,
+    "phone": 1,
+    "email": 1,
+    "address": 0.968
+   },
+   "ms": 85,
+   "inputTokens": 139,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 1,
+    "phone": 1,
+    "email": 1,
+    "address": 1
+   },
+   "ms": 84,
+   "inputTokens": 143,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.989,
+    "phone": 1,
+    "email": 1,
+    "address": 0.988
+   },
+   "ms": 2688,
+   "inputTokens": 119,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.93,
+    "phone": 0.984,
+    "email": 1,
+    "address": 0.97
+   },
+   "ms": 86,
+   "inputTokens": 147,
+   "questions": 4,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.996,
+    "phone": 1,
+    "email": 1,
+    "address": 0.998
+   },
+   "ms": 109,
+   "inputTokens": 207,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.997,
+    "phone": 1,
+    "email": 1,
+    "address": 1
+   },
+   "ms": 111,
+   "inputTokens": 207,
+   "questions": 4,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.965,
+    "phone": 0.998,
+    "email": 0.999,
+    "address": 0.959
+   },
+   "ms": 115,
+   "inputTokens": 139,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "style": "full",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "detail": {
+    "card": 0.835,
+    "phone": 1,
+    "email": 1,
+    "address": 0.502
+   },
+   "ms": 79,
+   "inputTokens": 135,
+   "questions": 4,
+   "fields": 0,
+   "total": 4
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.818,
+     "spanish": 0.03,
+     "french": 0.007,
+     "german": 0.001,
+     "portuguese": 0.134,
+     "other": 0.012
+    }
+   },
+   "ms": 22,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.67,
+     "spanish": 0.087,
+     "french": 0.057,
+     "german": 0.003,
+     "portuguese": 0.136,
+     "other": 0.048
+    }
+   },
+   "ms": 21,
+   "inputTokens": 34,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.755,
+     "spanish": 0.023,
+     "french": 0.042,
+     "german": 0.012,
+     "portuguese": 0.15,
+     "other": 0.018
+    }
+   },
+   "ms": 21,
+   "inputTokens": 34,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.771,
+     "spanish": 0.024,
+     "french": 0.018,
+     "german": 0.003,
+     "portuguese": 0.173,
+     "other": 0.011
+    }
+   },
+   "ms": 21,
+   "inputTokens": 33,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "out": {
+    "language": "portuguese"
+   },
+   "detail": {
+    "language": {
+     "english": 0.137,
+     "spanish": 0.137,
+     "french": 0.016,
+     "german": 0.002,
+     "portuguese": 0.418,
+     "other": 0.29
+    }
+   },
+   "ms": 21,
+   "inputTokens": 33,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "out": {
+    "language": "portuguese"
+   },
+   "detail": {
+    "language": {
+     "english": 0.028,
+     "spanish": 0.067,
+     "french": 0.005,
+     "german": 0.003,
+     "portuguese": 0.672,
+     "other": 0.225
+    }
+   },
+   "ms": 931,
+   "inputTokens": 31,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "french"
+   },
+   "detail": {
+    "language": {
+     "english": 0.2,
+     "spanish": 0.062,
+     "french": 0.502,
+     "german": 0.012,
+     "portuguese": 0.096,
+     "other": 0.128
+    }
+   },
+   "ms": 22,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "labels",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.506,
+     "spanish": 0.034,
+     "french": 0.065,
+     "german": 0.017,
+     "portuguese": 0.18,
+     "other": 0.199
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.474,
+     "spanish": 0.036,
+     "french": 0.006,
+     "german": 0,
+     "portuguese": 0.258,
+     "other": 0.226
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.011,
+     "spanish": 0.003,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.004,
+     "other": 0.98
+    }
+   },
+   "ms": 22,
+   "inputTokens": 36,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.115,
+     "spanish": 0.035,
+     "french": 0.019,
+     "german": 0.003,
+     "portuguese": 0.065,
+     "other": 0.763
+    }
+   },
+   "ms": 22,
+   "inputTokens": 36,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.017,
+     "spanish": 0.006,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.02,
+     "other": 0.955
+    }
+   },
+   "ms": 21,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.009,
+     "spanish": 0.022,
+     "french": 0,
+     "german": 0,
+     "portuguese": 0.102,
+     "other": 0.868
+    }
+   },
+   "ms": 21,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.003,
+     "spanish": 0.014,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.021,
+     "other": 0.961
+    }
+   },
+   "ms": 21,
+   "inputTokens": 33,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.132,
+     "spanish": 0.049,
+     "french": 0.311,
+     "german": 0.004,
+     "portuguese": 0.063,
+     "other": 0.441
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "described",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.016,
+     "spanish": 0.004,
+     "french": 0.002,
+     "german": 0.001,
+     "portuguese": 0.023,
+     "other": 0.956
+    }
+   },
+   "ms": 22,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "out": {
+    "language": "english"
+   },
+   "detail": {
+    "language": {
+     "english": 0.474,
+     "spanish": 0.036,
+     "french": 0.006,
+     "german": 0,
+     "portuguese": 0.258,
+     "other": 0.226
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.011,
+     "spanish": 0.003,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.004,
+     "other": 0.98
+    }
+   },
+   "ms": 22,
+   "inputTokens": 36,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.115,
+     "spanish": 0.035,
+     "french": 0.019,
+     "german": 0.003,
+     "portuguese": 0.065,
+     "other": 0.763
+    }
+   },
+   "ms": 21,
+   "inputTokens": 36,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.017,
+     "spanish": 0.006,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.02,
+     "other": 0.955
+    }
+   },
+   "ms": 21,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.009,
+     "spanish": 0.022,
+     "french": 0,
+     "german": 0,
+     "portuguese": 0.102,
+     "other": 0.868
+    }
+   },
+   "ms": 23,
+   "inputTokens": 35,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.003,
+     "spanish": 0.014,
+     "french": 0.001,
+     "german": 0,
+     "portuguese": 0.021,
+     "other": 0.961
+    }
+   },
+   "ms": 21,
+   "inputTokens": 33,
+   "questions": 1,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.132,
+     "spanish": 0.049,
+     "french": 0.311,
+     "german": 0.004,
+     "portuguese": 0.063,
+     "other": 0.441
+    }
+   },
+   "ms": 22,
+   "inputTokens": 37,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "style": "full",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "out": {
+    "language": "other"
+   },
+   "detail": {
+    "language": {
+     "english": 0.016,
+     "spanish": 0.004,
+     "french": 0.002,
+     "german": 0.001,
+     "portuguese": 0.023,
+     "other": 0.956
+    }
+   },
+   "ms": 23,
+   "inputTokens": 39,
+   "questions": 1,
+   "fields": 0,
+   "total": 1
+  }
+ ]
+}

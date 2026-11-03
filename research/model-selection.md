@@ -27,6 +27,32 @@ These models are for [services/llm](../services/llm/README.md). The aim is to sh
 
 **Thinking mode:** none of the kept models has one. Qwen3 and Qwen3.5 do, but at Twilio's ~7 tokens/s a 100–500-token scratchpad doesn't fit a 10 s call.
 
+## Decision models (2026-11-03)
+
+Decision models ("System 1", a category since September 2026) answer typed questions about a message with a
+probability for every answer, in one pass per question, with no text generation. llama.cpp b11976 serves them at
+`/v1/systemone`. Kept: **Laya multilingual** and **Julia-1** ([services/llm](../services/llm/README.md#decision-models-system-1)).
+
+**How we tested:** the choice and yes/no fields of six system-prompt-bench tasks, 118 answers (`research/decision-bench`,
+Mac CPU, 1 thread). Granite with enforced JSON gets 63% of them. Then on Twilio (`research/twilio-bench`).
+
+| Model | File | Mac: answers right | Twilio: 1 question | Decision |
+|---|---|---|---|---|
+| Laya English (Convai, 421M) | 252 MB (our Q4_0 of the official BF16) | **71–72%** | 4.3–5.8 s | Later: too slow unless questions run on parallel copies |
+| Laya multilingual (Convai, 322M) | 357 MB (Q8_0) | 58–64%; support triage 75% | 2.0–2.6 s | **Kept** (default decision model, up to 2 questions) |
+| Julia-1 (Supersonic Labs, 144M) | 168 MB (Q8_0) | 41–47% | 0.5–1.0 s | **Kept** (fast, up to 4 questions) |
+| Decision-2.0 Kai 0.6B (vLLM Semantic Router) | 400 MB | — | — | Out: needs a llama.cpp fork |
+
+**Also out:**
+- **Fine-tuned versions:** laya-typed-decisions and OpenDecider-nano, which was trained on a benchmark's train split.
+  We don't use fine-tunes.
+- **Crivo:** CC-BY-NC.
+- **OpenJev:** CC-BY-NC, and 27B.
+- **Lev, Kev 4B, Clef, Intern-Decision:** 0.8B–27B, too big for 512 MB.
+
+**Combining models:** averaging the probabilities of several models scored worse than Laya English alone (59–67%). A
+vote of Laya English, Laya multilingual and Granite scored 72–74%, within noise, at 3 Services per message.
+
 ## Before that (2026-10-28 to 10-29, for the retired game demos)
 
 The full write-ups, raw results and fine-tuning notes were removed with the games.

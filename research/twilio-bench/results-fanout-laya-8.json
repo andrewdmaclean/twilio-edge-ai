@@ -1,0 +1,1625 @@
+{
+ "N": 8,
+ "model": "laya",
+ "sequential": [
+  {
+   "total": 50054,
+   "each": [
+    6282,
+    6316,
+    6279,
+    6297,
+    6264,
+    4183,
+    6315,
+    6265
+   ]
+  },
+  {
+   "total": 37706,
+   "each": [
+    5430,
+    5305,
+    6191,
+    5890,
+    2006,
+    2545,
+    4272,
+    4124
+   ]
+  },
+  {
+   "total": 51917,
+   "each": [
+    6262,
+    6259,
+    6262,
+    6239,
+    6246,
+    6231,
+    6229,
+    6235
+   ]
+  }
+ ],
+ "parallel": [
+  {
+   "total": 6712,
+   "each": [
+    4161,
+    6279,
+    4063,
+    6306,
+    5528,
+    4041,
+    5559,
+    5720
+   ],
+   "warming": 3
+  },
+  {
+   "total": 6615,
+   "each": [
+    4132,
+    4902,
+    5299,
+    1941,
+    6262,
+    6342,
+    4072,
+    4040
+   ],
+   "warming": 3
+  },
+  {
+   "total": 6491,
+   "each": [
+    5394,
+    6259,
+    4037,
+    6293,
+    2616,
+    4061,
+    4201,
+    5423
+   ],
+   "warming": 3
+  }
+ ],
+ "log": [
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 184,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 240
+   },
+   "proc": {
+    "minflt": 64794,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 395,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 240
+   },
+   "serverRssMB": 395,
+   "ms": 1
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 186,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 238
+   },
+   "proc": {
+    "minflt": 64786,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 162
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393,
+   "ms": 0
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 191,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 238
+   },
+   "proc": {
+    "minflt": 64757,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 394,
+   "ms": 1
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 193,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 242
+   },
+   "proc": {
+    "minflt": 64773,
+    "majflt": 172,
+    "readBytes": 27557888,
+    "rssMB": 397,
+    "anonMB": 231,
+    "fileMB": 166
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 242
+   },
+   "serverRssMB": 397,
+   "ms": 1
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 217,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 238
+   },
+   "proc": {
+    "minflt": 64757,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 394,
+   "ms": 0
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 209,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 239
+   },
+   "proc": {
+    "minflt": 64794,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 239
+   },
+   "serverRssMB": 394,
+   "ms": 1
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 363,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 239
+   },
+   "proc": {
+    "minflt": 64794,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 239
+   },
+   "serverRssMB": 394,
+   "ms": 1
+  },
+  {
+   "q": {
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 364,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 238
+   },
+   "proc": {
+    "minflt": 64757,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 394,
+   "ms": 0
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6491,
+   "ms": 6282,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64771,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 394
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6579,
+   "ms": 6316,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64773,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 394,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 394
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6569,
+   "ms": 6279,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64774,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 237
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6513,
+   "ms": 6297,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64774,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 237
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6538,
+   "ms": 6264,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64775,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4386,
+   "ms": 4183,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 13,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64807,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 237
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6525,
+   "ms": 6315,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64789,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 237
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6453,
+   "ms": 6265,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 13,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64802,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4331,
+   "ms": 4063,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64787,
+    "majflt": 172,
+    "readBytes": 27557888,
+    "rssMB": 397,
+    "anonMB": 231,
+    "fileMB": 166
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 241
+   },
+   "serverRssMB": 397
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4329,
+   "ms": 4041,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64809,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 237
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4386,
+   "ms": 4161,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3016,
+    "majflt": 48,
+    "readMB": 10
+   },
+   "proc": {
+    "minflt": 64750,
+    "majflt": 177,
+    "readBytes": 28770304,
+    "rssMB": 399,
+    "anonMB": 231,
+    "fileMB": 168
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 242
+   },
+   "serverRssMB": 398
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6481,
+   "ms": 6279,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64804,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6491,
+   "ms": 6306,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64800,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 162
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 239
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6499,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 491
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 491
+   },
+   "serverRssMB": null,
+   "ms": 5528
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6705,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 492
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 492
+   },
+   "serverRssMB": null,
+   "ms": 5559
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6705,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 491
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 492
+   },
+   "serverRssMB": null,
+   "ms": 5720
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5746,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 490
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 490
+   },
+   "serverRssMB": null,
+   "ms": 5430
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5632,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 489
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 489
+   },
+   "serverRssMB": null,
+   "ms": 5305
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6403,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 6191
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6193,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 5890
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 2340,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 488
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 488
+   },
+   "serverRssMB": null,
+   "ms": 2006
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 2700,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 255
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 255
+   },
+   "serverRssMB": 411,
+   "ms": 2545
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4419,
+   "ms": 4272,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3014,
+    "majflt": 48,
+    "readMB": 9.7
+   },
+   "proc": {
+    "minflt": 64754,
+    "majflt": 185,
+    "readBytes": 29577216,
+    "rssMB": 401,
+    "anonMB": 231,
+    "fileMB": 170
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 243
+   },
+   "serverRssMB": 401
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4273,
+   "ms": 4124,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64756,
+    "majflt": 185,
+    "readBytes": 29577216,
+    "rssMB": 401,
+    "anonMB": 231,
+    "fileMB": 170
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 243
+   },
+   "serverRssMB": 401
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 2173,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 1941
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4427,
+   "ms": 4132,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64757,
+    "majflt": 185,
+    "readBytes": 29577216,
+    "rssMB": 400,
+    "anonMB": 231,
+    "fileMB": 169
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 242
+   },
+   "serverRssMB": 400
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4425,
+   "ms": 4040,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64764,
+    "majflt": 177,
+    "readBytes": 28770304,
+    "rssMB": 397,
+    "anonMB": 231,
+    "fileMB": 167
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 242
+   },
+   "serverRssMB": 397
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4425,
+   "ms": 4072,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 13,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64800,
+    "majflt": 172,
+    "readBytes": 27557888,
+    "rssMB": 396,
+    "anonMB": 231,
+    "fileMB": 166
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 241
+   },
+   "serverRssMB": 396
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5144,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 488
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 488
+   },
+   "serverRssMB": null,
+   "ms": 4902
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6383,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 491
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 491
+   },
+   "serverRssMB": null,
+   "ms": 5299
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6591,
+   "ms": 6262,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64804,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6613,
+   "ms": 6342,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 13,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 251
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6400,
+   "ms": 6262,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 251
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6500,
+   "ms": 6259,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 251
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6522,
+   "ms": 6262,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 251
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6437,
+   "ms": 6239,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6654,
+   "ms": 6246,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6424,
+   "ms": 6231,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6424,
+   "ms": 6229,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6556,
+   "ms": 6235,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 2997,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 254
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 254
+   },
+   "serverRssMB": 408,
+   "ms": 2616
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4257,
+   "ms": 4061,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64802,
+    "majflt": 172,
+    "readBytes": 27557888,
+    "rssMB": 395,
+    "anonMB": 231,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 240
+   },
+   "serverRssMB": 395
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4357,
+   "ms": 4037,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64778,
+    "majflt": 177,
+    "readBytes": 28770304,
+    "rssMB": 397,
+    "anonMB": 231,
+    "fileMB": 166
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 241
+   },
+   "serverRssMB": 397
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4558,
+   "ms": 4201,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64811,
+    "majflt": 183,
+    "readBytes": 30121984,
+    "rssMB": 391,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 251
+   },
+   "serverRssMB": 391
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5587,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 488
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 488
+   },
+   "serverRssMB": null,
+   "ms": 5394
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5606,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 5423
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6401,
+   "ms": 6259,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64813,
+    "majflt": 173,
+    "readBytes": 27783168,
+    "rssMB": 392,
+    "anonMB": 231,
+    "fileMB": 161
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 250
+   },
+   "serverRssMB": 392
+  },
+  {
+   "q": {
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 6487,
+   "ms": 6293,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64806,
+    "majflt": 185,
+    "readBytes": 26939392,
+    "rssMB": 393,
+    "anonMB": 231,
+    "fileMB": 163
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 238
+   },
+   "serverRssMB": 393
+  }
+ ]
+}
