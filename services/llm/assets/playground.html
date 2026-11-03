@@ -31,17 +31,24 @@
       <p id="setup-problem" class="problem" role="alert" hidden></p>
       <div class="model-row">
         <label class="model"><span class="label">Model, running in a Twilio Function</span><select id="model"></select></label>
-        <label class="mini">Temperature<input id="temperature" type="number" min="0" max="1" step="0.1"></label>
+        <label class="mini" id="temp-label">Temperature<input id="temperature" type="number" min="0" max="1" step="0.1"></label>
         <label class="mini" id="max-label">Max reply length<input id="max-tokens" type="number" min="10" max="80" step="5"></label>
         <p id="model-note" class="hint model-note"></p>
       </div>
 
-      <section class="block">
+      <section class="block" id="questions-block" hidden>
+        <div class="block-head"><span class="label">Questions</span><span id="questions-count" class="count"></span></div>
+        <p class="hint">A decision model writes no text. It reads the message once per question and gives every option a probability. The answers fill the reply below.</p>
+        <div id="questions" class="questions"></div>
+        <button id="add-question" class="link" type="button">+ Add question</button>
+      </section>
+
+      <section class="block" id="system-block">
         <div class="block-head"><label class="label" for="system">System prompt</label><span id="system-count" class="count"></span></div>
         <textarea id="system" class="grow" rows="4" spellcheck="true"></textarea>
       </section>
 
-      <section class="block">
+      <section class="block" id="output-block">
         <div class="block-head"><span class="label" id="output-label">Output</span>
           <div class="seg" role="radiogroup" aria-labelledby="output-label">
             <button type="button" role="radio" data-mode="text">Text</button>
@@ -57,7 +64,7 @@
         <p id="text-note" class="hint">The model's text is the reply, as is. Keep it short: about 40 tokens (30 words) fit in one Twilio Function call, so ask for one or two sentences.</p>
       </section>
 
-      <section class="block">
+      <section class="block" id="examples-block">
         <div class="block-head"><span class="label">Examples</span><button id="add-example" class="link" type="button">+ Add example</button></div>
         <p class="hint">The model sees these before every message. One or two is plenty.</p>
         <div id="examples" class="examples"></div>
@@ -104,8 +111,8 @@
 
 <dialog id="code-dialog">
   <form method="dialog">
-    <div class="dialog-head"><h2>Use it like the OpenAI API</h2><button class="btn" aria-label="Close">Close</button></div>
-    <p class="hint">Point any OpenAI client at your Function. Leave out the system message to use the live setup.</p>
+    <div class="dialog-head"><h2 id="code-title">Use it like the OpenAI API</h2><button class="btn" aria-label="Close">Close</button></div>
+    <p class="hint" id="code-hint">Point any OpenAI client at your Function. Leave out the system message to use the live setup.</p>
     <p class="hint">The API key is not shown here. Set it in your shell first:</p>
     <pre id="key-setup" class="key-setup"></pre>
     <div class="seg tabs" role="tablist"><button type="button" role="tab" data-tab="curl">curl</button><button type="button" role="tab" data-tab="python">Python</button><button type="button" role="tab" data-tab="node">Node</button></div>

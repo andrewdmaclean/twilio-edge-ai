@@ -4,16 +4,12 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "bench:system-prompt": "node experiments/system-prompt-bench/bench.cjs",
     "llm:local": "node services/llm/local.cjs"
   },
   "engines": {
     "node": ">=22.18"
   },
   "dependencies": {
-    "@huggingface/tokenizers": "0.2.0",
-    "@twilio/runtime-handler": "2.1.2",
-    "koffi": "^3.3.5",
-    "onnxruntime-node": "^1.31.1"
+    "@twilio/runtime-handler": "2.1.2"
   }
 }

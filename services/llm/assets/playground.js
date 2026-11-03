@@ -36,10 +36,16 @@
   const grow = t => { if (autoSize && t.offsetParent) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } };
 
   // ---- The setup being edited (a draft until Save) -------------------------------------------------------------
-  const toDraft = s => ({ ...JSON.parse(JSON.stringify(s)), examples: (s.examples || []).map(([input, output]) => ({ input, output: s.mode === 'json' ? { ...output } : String(output ?? '') })) });
+  const toDraft = s => ({ ...JSON.parse(JSON.stringify(s)), examples: (s.examples || []).map(([input, output]) => ({ input, output: s.mode === 'json' ? { ...output } : String(output ?? '') })),
+    questions: (s.questions || []).map(q => ({ name: q.name, type: q.type, instructions: q.instructions || '', options: (q.options || []).map(o => ({ name: o.name, description: o.description || '' })), levels: [...(q.levels || [])] })) });
   function setDirty(on) { dirty = on; $('save').disabled = !on; $('dirty-note').hidden = !on; }
   const touch = () => { setDirty(true); countSystem(); };
   function collect() {
+    if (draft.mode === 'decide') return { preset: draft.preset, name: presets[draft.preset]?.name || draft.name || 'Custom', system: '', mode: 'decide', fields: [],
+      questions: draft.questions.map(q => ({ name: q.name.trim(), type: q.type, instructions: q.instructions.trim(),
+        ...(q.type === 'choice' ? { options: q.options.filter(o => o.name.trim()).map(o => ({ name: o.name.trim(), description: o.description.trim() })) } : {}),
+        ...(q.type === 'score' ? { levels: q.levels.map(l => l.trim()).filter(Boolean) } : {}) })),
+      grounded: false, template: draft.template, examples: [], greeting: draft.greeting, temperature: 0, maxTokens: 60, model: draft.model };
     const json = draft.mode === 'json';
     const fields = json ? draft.fields.map(f => ({ name: f.name.trim(), type: f.type, ...(f.type === 'choice' ? { choices: f.choices || [] } : {}) })) : [];
     const examples = draft.examples.filter(ex => ex.input.trim()).map(ex => [ex.input.trim(),
@@ -49,12 +55,21 @@
       temperature: Number(draft.temperature), maxTokens: Number(draft.maxTokens), model: draft.model };
   }
   const modelName = id => models.find(m => m.id === id)?.name || id || 'Model';
+  const isDecisionModel = id => models.find(m => m.id === id)?.kind === 'decision';
+  // A preset needs a model of its kind: a Decide preset a decision model, the others a text model (Granite first).
+  function modelFor(mode, current) {
+    const want = mode === 'decide', fits = m => (m.kind === 'decision') === want;
+    if (models.some(m => m.id === current && fits(m))) return current;
+    const ok = models.filter(fits);
+    return (ok.find(m => m.available && m.id === 'granite-4.0-350m') || ok.find(m => m.available) || ok[0])?.id || current;
+  }
   function renderModels() {
     const label = m => `${m.name} · ${m.params} · ${m.mb} MB${m.available ? '' : ' (not added)'}`;
-    $('model').replaceChildren(...[...models].sort((a, b) => b.available - a.available)
+    const group = (title, kind) => el('optgroup', { label: title }, ...models.filter(m => (m.kind || 'text') === kind).sort((a, b) => b.available - a.available)
       .map(m => el('option', { value: m.id, selected: m.id === draft.model, disabled: !m.available }, label(m))));
-    const missing = models.filter(m => !m.available);
-    $('model-note').replaceChildren(...(missing.length ? ['Add a model: ', el('code', {}, `bash services/llm/model.sh add ${missing[0].id}`)] : []));
+    $('model').replaceChildren(group('Text models: write JSON or text', 'text'), group('Decision models: answer questions', 'decision'));
+    const missing = models.filter(m => !m.available), show = missing.find(m => m.id === draft.model) || missing[0];
+    $('model-note').replaceChildren(...(show ? ['Add a model: ', el('code', {}, `bash services/llm/model.sh add ${show.id}`)] : []));
   }
   function renderAll() {
     $('system').value = draft.system; countSystem();
@@ -64,7 +79,7 @@
     const known = draft.preset in presets;
     $('preset').replaceChildren(...Object.entries(presets).map(([id, p]) => el('option', { value: id, selected: id === draft.preset }, p.name)),
       known ? null : el('option', { value: draft.preset || 'custom', selected: true }, draft.name || 'Custom'));
-    renderModels(); renderMode(); renderFields(); renderExamples(); renderTemplateFields();
+    renderModels(); renderMode(); renderFields(); renderExamples(); renderQuestions(); renderTemplateFields();
     for (const t of document.querySelectorAll('textarea.grow')) grow(t);
   }
   // Roughly what the server checks: the setup (system prompt, field list, examples) must fit ~800 tokens.
@@ -77,9 +92,12 @@
     $('system-count').title = 'The system prompt, field list and examples are read once and kept by each Function copy; they must fit about 800 tokens.';
   }
   function renderMode() {
-    const json = draft.mode === 'json';
+    const json = draft.mode === 'json', decide = draft.mode === 'decide';
+    // Decide: questions instead of a system prompt, output shape and examples; no temperature or reply length.
+    for (const id of ['system-block', 'output-block', 'examples-block', 'temp-label', 'max-label']) $(id).hidden = decide;
+    $('questions-block').hidden = !decide;
     for (const b of document.querySelectorAll('.seg [data-mode]')) b.setAttribute('aria-checked', String(b.dataset.mode === draft.mode));
-    $('json-settings').hidden = !json; $('text-note').hidden = json; $('reply-block').hidden = !json;
+    $('json-settings').hidden = !json; $('text-note').hidden = json; $('reply-block').hidden = !json && !decide;
     // Text replies are written word by word by the model: about 40 tokens fit in one Function call.
     const cap = json ? limits.jsonTokens || 80 : limits.textTokens || 40;
     $('max-tokens').max = cap;
@@ -158,8 +176,60 @@
     }
     return el('label', { class: 'ex-field' }, el('span', {}, f.name || 'unnamed'), input);
   }
+  // ---- Questions (Decide setups) ------------------------------------------------------------------------------
+  const QTYPES = [['choice', 'pick one'], ['yesno', 'yes / no'], ['score', 'score']];
+  const maxQuestions = () => Math.min(limits.questions || 4, models.find(m => m.id === draft.model)?.maxQuestions || 4);
+  function renderQuestions() {
+    if (draft.mode !== 'decide') return;
+    const max = maxQuestions();
+    $('questions').replaceChildren(...draft.questions.map(questionCard));
+    $('add-question').hidden = draft.questions.length >= max;
+    $('questions-count').textContent = `${draft.questions.length} of ${max} for ${modelName(draft.model)}`;
+    $('questions-count').classList.toggle('over', draft.questions.length > max);
+    $('questions-count').title = 'Each question re-reads the whole message, and a turn has 7 seconds on Twilio.';
+  }
+  function questionCard(q, i) {
+    const name = el('input', { class: 'q-name', value: q.name, placeholder: 'question_name', 'aria-label': `Question ${i + 1} name`, spellcheck: 'false', autocomplete: 'off' });
+    name.addEventListener('input', () => { q.name = name.value; touch(); });
+    name.addEventListener('change', renderTemplateFields);
+    const type = el('select', { 'aria-label': `Question ${i + 1} type`, onchange: () => {
+      q.type = type.value;
+      if (q.type === 'choice' && q.options.length < 2) q.options = [{ name: '', description: '' }, { name: '', description: '' }];
+      if (q.type === 'score' && q.levels.length < 2) q.levels = ['low', 'medium', 'high'];
+      renderQuestions(); touch();
+    } }, ...QTYPES.map(([v, label]) => el('option', { value: v, selected: v === q.type }, label)));
+    const remove = el('button', { type: 'button', class: 'icon', title: 'Remove question', 'aria-label': `Remove question ${q.name || i + 1}`,
+      onclick: () => { draft.questions.splice(i, 1); renderQuestions(); renderTemplateFields(); touch(); } }, '✕');
+    const text = el('input', { class: 'q-text', value: q.instructions, maxlength: limits.instructions || 200, placeholder: 'The question, e.g. Which team should handle this?', 'aria-label': `Question ${i + 1}` });
+    text.addEventListener('input', () => { q.instructions = text.value; touch(); });
+    const card = el('div', { class: 'question' }, el('div', { class: 'q-top' }, name, type, remove), text);
+    if (q.type === 'choice') {
+      const rows = q.options.map((o, j) => {
+        const on = el('input', { class: 'o-name', value: o.name, placeholder: 'option', maxlength: 30, 'aria-label': `Question ${i + 1}, option ${j + 1}`, autocomplete: 'off' });
+        on.addEventListener('input', () => { o.name = on.value; touch(); });
+        const od = el('input', { value: o.description, placeholder: 'what it means (optional, helps the model)', maxlength: limits.description || 80, 'aria-label': `Question ${i + 1}, option ${j + 1} description` });
+        od.addEventListener('input', () => { o.description = od.value; touch(); });
+        const x = el('button', { type: 'button', class: 'icon', title: 'Remove option', 'aria-label': `Remove option ${o.name || j + 1}`,
+          onclick: () => { q.options.splice(j, 1); renderQuestions(); touch(); } }, '✕');
+        return el('div', { class: 'option' }, on, od, x);
+      });
+      const add = el('button', { type: 'button', class: 'link', hidden: q.options.length >= (limits.choices || 8),
+        onclick: () => { q.options.push({ name: '', description: '' }); renderQuestions(); touch(); } }, '+ Add option');
+      card.append(el('div', { class: 'options' }, ...rows), add);
+    } else if (q.type === 'score') {
+      const levels = el('textarea', { class: 'grow q-levels', rows: 3, placeholder: 'One level per line, lowest first', 'aria-label': `Question ${i + 1} levels, one per line` });
+      levels.value = q.levels.join('\n');
+      levels.addEventListener('input', () => { q.levels = levels.value.split('\n'); grow(levels); touch(); });
+      card.append(levels, el('p', { class: 'hint' }, `2-${limits.levels || 5} levels, lowest first. The reply gets the most likely one.`));
+    } else card.append(el('p', { class: 'hint' }, 'The reply gets "yes" or "no".'));
+    return card;
+  }
+  $('add-question').addEventListener('click', () => {
+    draft.questions.push({ name: '', type: 'choice', instructions: '', options: [{ name: '', description: '' }, { name: '', description: '' }], levels: [] });
+    renderQuestions(); touch(); $('questions').lastElementChild?.querySelector('.q-name')?.focus();
+  });
   function renderTemplateFields() {
-    const names = draft.fields.map(f => f.name).filter(Boolean);
+    const names = (draft.mode === 'decide' ? draft.questions : draft.fields).map(f => f.name).filter(Boolean);
     $('template-fields').replaceChildren(...(names.length ? [el('span', { class: 'muted small' }, 'Insert')] : []),
       ...names.map(n => el('button', { type: 'button', class: 'chip', onclick: () => insert($('template'), `{${n}}`) }, `{${n}}`)));
   }
@@ -174,7 +244,16 @@
   bind('temperature', 'temperature', Number); bind('max-tokens', 'maxTokens', Number);
   $('system').addEventListener('input', countSystem);
   $('grounded').addEventListener('change', () => { draft.grounded = $('grounded').checked; touch(); });
-  $('model').addEventListener('change', () => { draft.model = $('model').value; touch(); toast('Save & go live switches the model (about a minute to load on Twilio).'); });
+  $('model').addEventListener('change', () => {
+    const id = $('model').value, decide = isDecisionModel(id);
+    // A decision model answers questions and a text model writes: switching kinds starts from a preset of that kind.
+    if (decide !== (draft.mode === 'decide')) {
+      const preset = decide ? 'support-router' : 'superhero';
+      if (dirty && !confirm(`${modelName(id)} ${decide ? 'answers questions instead of writing text' : 'writes text'}. Replace your unsaved edits with "${presets[preset].name}"?`)) { $('model').value = draft.model; return; }
+      draft = toDraft({ ...presets[preset], preset, model: id }); renderAll(); renderEmptyChat();
+    } else { draft.model = id; renderQuestions(); }
+    touch(); toast('Save & go live switches the model (about a minute to load on Twilio).');
+  });
   for (const b of document.querySelectorAll('.seg [data-mode]')) b.addEventListener('click', () => {
     if (draft.mode === b.dataset.mode) return;
     draft.mode = b.dataset.mode;
@@ -194,7 +273,7 @@
   $('preset').addEventListener('change', () => {
     const id = $('preset').value; if (!presets[id]) return;
     if (dirty && !confirm(`Replace your unsaved edits with "${presets[id].name}"?`)) { $('preset').value = draft.preset; return; }
-    draft = toDraft({ ...presets[id], preset: id, model: draft.model }); renderAll(); touch(); renderEmptyChat();
+    draft = toDraft({ ...presets[id], preset: id, model: modelFor(presets[id].mode, draft.model) }); renderAll(); touch(); renderEmptyChat();
   });
   $('save').addEventListener('click', async () => {
     $('save').disabled = true; $('save').textContent = 'Saving…';
@@ -232,10 +311,18 @@
       (m, str, colon, num, lit) => str ? `<span class="${colon ? 'k' : 's'}">${str}</span>${colon || ''}` : num ? `<span class="n">${num}</span>` : `<span class="z">${lit}</span>`);
     return el('pre', { class: 'json' }, code);
   }
-  const meta = r => [`${(r.ms / 1000).toFixed(1)} s`, r.promptTokens ? `${r.cachedTokens || 0} of ${r.promptTokens} prompt tokens reused` : null,
-    r.passes != null ? `${r.passes} model steps` : null].filter(Boolean).join(' · ');
+  const meta = r => (r.probabilities ? [`${(r.ms / 1000).toFixed(1)} s`, `${r.passes} question${r.passes === 1 ? '' : 's'}, one pass each`, r.promptTokens ? `${r.promptTokens} tokens read` : null]
+    : [`${(r.ms / 1000).toFixed(1)} s`, r.promptTokens ? `${r.cachedTokens || 0} of ${r.promptTokens} prompt tokens reused` : null, r.passes != null ? `${r.passes} model steps` : null])
+    .filter(Boolean).join(' · ');
+  const pct = p => (p >= 0.995 ? '>99%' : p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
+  // One decision: the answer, then every option with its probability (the chosen one highlighted).
+  const decisionView = (name, probs, chosen) => el('div', { class: 'decision' },
+    el('div', { class: 'd-head' }, el('span', { class: 'd-name' }, name), el('span', { class: 'd-choice' }, chosen ?? 'no answer')),
+    ...Object.entries(probs || {}).map(([opt, p]) => el('div', { class: 'd-row' + (opt === chosen ? ' on' : '') }, el('span', { class: 'd-opt' }, opt),
+      el('span', { class: 'd-bar' }, el('span', { class: 'd-fill', style: `width:${Math.max(1, Math.round(p * 100))}%` })), el('span', { class: 'd-pct' }, pct(p)))));
   const META_HELP = 'Tokens are word pieces (about ¾ of a word). Reused: the setup is read once and kept, so only your new message is read. '
     + 'Model steps: code writes the fixed parts (like the JSON brackets and field names); the model only runs where there is a real choice.';
+  const DECIDE_HELP = 'A decision model writes no text: for each question it reads the message once and gives every option a probability.';
   function renderEmptyChat() {
     if ($('chat').querySelector('.msg')) return;
     const p = presets[draft?.preset], tries = p?.tries || draft?.examples.map(e => e.input).filter(Boolean) || [];
@@ -247,14 +334,18 @@
   }
   function answer(card, r) {
     const parts = [el('div', { class: 'who' }, modelName(r.model))];
-    if (r.output && typeof r.output === 'object') {
+    if (r.probabilities) {
+      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Decisions, with the probability of every answer'),
+        ...Object.keys(r.output || {}).map(k => decisionView(k, r.probabilities[k], r.output[k]))));
+      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply, filled in by your template'), el('div', { class: 'reply' }, r.reply)));
+    } else if (r.output && typeof r.output === 'object') {
       parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Model output'), jsonView(r.output)));
       parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply, filled in by your template'), el('div', { class: 'reply' }, r.reply)));
     } else parts.push(el('div', { class: 'part' }, el('div', { class: 'reply' }, r.reply || '')));
     const notes = { cut: 'Cut short at its last full sentence: the model ran out of time or reached the max reply length.',
       timeout: 'The model ran out of time, so this is the fallback reply.', error: 'The model output could not be used, so this is the fallback reply.' };
     if (notes[r.status]) parts.push(el('p', { class: 'note' }, notes[r.status]));
-    parts.push(el('div', { class: 'meta', title: META_HELP }, meta(r)));
+    parts.push(el('div', { class: 'meta', title: r.probabilities ? DECIDE_HELP : META_HELP }, meta(r)));
     card.replaceChildren(...parts);
   }
   // Run tries what is on screen: unsaved edits go along with the message (texts and calls keep the saved setup).
@@ -290,9 +381,11 @@
     $('turns').querySelector('.empty')?.remove();
     const time = new Date(t.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
     const detail = [['Model', modelName(t.model)], ['Setup', `${t.setup}${t.version ? ' · saved ' + new Date(t.version).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : ''}`],
-      ['Call', t.convo], ['Model output', t.output && typeof t.output === 'object' ? JSON.stringify(t.output, null, 1) : t.output], ['Status', t.status], ['Timing', meta(t)]]
+      ['Call', t.convo], ['Model output', t.output && typeof t.output === 'object' ? JSON.stringify(t.output, null, 1) : t.output],
+      ['Probabilities', t.probabilities ? Object.entries(t.probabilities).map(([k, ps]) => `${k}: ${Object.entries(ps).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([o, p]) => `${o} ${pct(p)}`).join(' · ')}`).join('\n') : null],
+      ['Status', t.status], ['Timing', meta(t)]]
       .filter(([, v]) => v !== null && v !== undefined && v !== '')
-      .flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, k === 'Model output' ? el('pre', {}, v) : v)]);
+      .flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, ['Model output', 'Probabilities'].includes(k) ? el('pre', {}, v) : v)]);
     const row = el('details', { class: 'turn', 'data-source': t.source },
       el('summary', {},
         el('div', { class: 'turn-top' }, el('span', { class: `src src-${t.source}` }, SOURCES[t.source] || t.source), el('span', { class: 'time' }, time), el('span', { class: 'ms' }, `${(t.ms / 1000).toFixed(1)} s`)),
@@ -343,8 +436,21 @@
     python: () => `import os\nfrom openai import OpenAI\n\nclient = OpenAI(base_url="${api.base}", api_key=os.environ["TWILIO_LLM_API_KEY"])\nreply = client.chat.completions.create(\n    model="${api.model}",\n    # No system message: uses the live setup. Add one to bring your own.\n    messages=[{"role": "user", "content": ${JSON.stringify(sample())}}],\n)\nprint(reply.choices[0].message.content)`,
     node: () => `import OpenAI from "openai";\n\nconst client = new OpenAI({ baseURL: "${api.base}", apiKey: process.env.TWILIO_LLM_API_KEY });\nconst reply = await client.chat.completions.create({\n  model: "${api.model}",\n  // No system message: uses the live setup. Add one to bring your own.\n  messages: [{ role: "user", content: ${JSON.stringify(sample())} }],\n});\nconsole.log(reply.choices[0].message.content);`,
   };
+  // A decision model is live: the TypeSafe-compatible /v1/systemone (no questions = the live setup's).
+  const DECIDE_SNIPPETS = {
+    curl: () => `curl ${api.base}/systemone \\\n  -H "Authorization: Bearer $TWILIO_LLM_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"state": ${JSON.stringify(sample())}}'`,
+    python: () => `import os, requests\n\n# No questions: uses the live setup's. Add {"questions": {...}} to ask your own (TypeSafe format).\nr = requests.post("${api.base}/systemone",\n    headers={"Authorization": f"Bearer {os.environ['TWILIO_LLM_API_KEY']}"},\n    json={"state": ${JSON.stringify(sample())}})\nprint(r.json()["answers"])`,
+    node: () => `// No questions: uses the live setup's. Add questions: {...} to ask your own (TypeSafe format).\nconst r = await fetch("${api.base}/systemone", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.TWILIO_LLM_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify({ state: ${JSON.stringify(sample())} }),\n});\nconsole.log((await r.json()).answers);`,
+  };
   let tab = 'curl';
-  const showCode = () => { $('code').textContent = SNIPPETS[tab](); for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab)); };
+  const showCode = () => {
+    const decide = isDecisionModel(api.model);
+    $('code-title').textContent = decide ? 'Ask it questions like TypeSafe\'s System One API' : 'Use it like the OpenAI API';
+    $('code-hint').textContent = decide ? 'POST the message as state. Leave out questions to use the live setup\'s, or send your own (choice, noul or score).'
+      : 'Point any OpenAI client at your Function. Leave out the system message to use the live setup.';
+    $('code').textContent = (decide ? DECIDE_SNIPPETS : SNIPPETS)[tab]();
+    for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+  };
   // Where the key lives: the deploy folder's .env (setup.sh made it), or "local" on a Mac.
   const keySetup = () => (cfg.local ? 'export TWILIO_LLM_API_KEY=local'
     : 'export TWILIO_LLM_API_KEY=$(grep ^API_TOKEN= .deploy/llm/.env | cut -d= -f2-)   # run in the twilio-llm repo');

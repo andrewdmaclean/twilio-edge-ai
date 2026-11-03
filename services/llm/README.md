@@ -2,11 +2,12 @@
 
 A small language model running **inside a Twilio Function**, with no outside AI service. It answers:
 - **SMS** and **phone calls** to your number;
-- an **OpenAI-compatible API**.
+- an **OpenAI-compatible API**, or for decision models a **TypeSafe-compatible decisions API**.
 
 A **playground** lets you edit what it does and watch every reply arrive.
 
-The default model is IBM Granite 4.0 350M. Three more can be added one at a time (see [Models](#models)).
+The default model is IBM Granite 4.0 350M. Three more text models and two **decision models** can be added one at a
+time (see [Models](#models) and [Decision models](#decision-models-system-1)).
 
 ## What it does
 
@@ -18,6 +19,7 @@ One Twilio Serverless Service, `twilio-llm`:
 | `/sms` | The number's SMS webhook (Twilio-signed). |
 | `/voice` → `/voice-turn` → `/voice-answer` | The number's call webhook: greet, listen, say "One sec.", answer, listen again. `/voice-warm` loads the model while a caller waits. |
 | `/v1/chat/completions`, `/v1/models` | OpenAI-compatible, with `Authorization: Bearer <API key>`. |
+| `/v1/systemone` | Decisions (TypeSafe-compatible), same key. Only while a decision model is live. |
 | `/config`, `/playground-run`, `/warm`, `/sync-token` | Used by the playground. |
 
 How the API answers:
@@ -27,7 +29,7 @@ How the API answers:
 
 **The setup** is one Sync Document, `config`. It holds:
 - the system prompt;
-- Text or JSON fields;
+- Text or JSON fields, or the questions of a Decide setup;
 - examples;
 - the reply template;
 - the call greeting;
@@ -52,6 +54,9 @@ How the playground uses it:
      - text in `[ ]` is dropped when a field in it is empty.
    - **Text mode:** the model's text is the reply.
 4. **Prompt caching:** each Function copy reads the live setup's prompt once and keeps it (llama-server slot `main`). Playground edits and API callers' own prompts use slot `api`, so they never push the live setup out.
+
+A **Decide setup** skips steps 1–2 and 4. llama-server's `/v1/systemone` answers its questions about the message, each
+with a probability for every option. The answers fill the same reply template. See [Decision models](#decision-models-system-1).
 
 ## Run it on your Mac
 
@@ -105,6 +110,8 @@ The first run creates the pieces below. Later runs reuse them and redeploy.
 | `smollm2-135m` | Hugging Face SmolLM2 135M, Q4_K_M | 105 MB | Smallest and fastest. Weaker answers. |
 | `smollm2-360m` | Hugging Face SmolLM2 360M, Q4_K_M | 271 MB | The weakest; its answers vary between runs. |
 | `qwen2.5-0.5b` | Qwen2.5 0.5B Instruct, Q4_0 | 353 MB | The biggest a Function runs here. Best answers. |
+| `laya-multilingual` | Convai Laya multilingual, Q8_0 | 357 MB | Decision model. More accurate. Up to 2 questions. |
+| `julia-1` | Supersonic Labs Julia-1, Q8_0 | 168 MB | Decision model. About 3× faster, less accurate. Up to 4 questions. |
 
 Measured on Twilio (2026-11-02), Superhero setup, 4 messages each:
 
@@ -114,6 +121,13 @@ Measured on Twilio (2026-11-02), Superhero setup, 4 messages each:
 | SmolLM2 135M | 19 s | 1.9–2.2 s | 388 MB | 2 of 4, 2 partly |
 | SmolLM2 360M | 36 s | 3.2–4.8 s | 330 MB | 1–2 of 4 |
 | Qwen2.5 0.5B | 46 s | 3.9–4.5 s | ~200 MB | 4 of 4 |
+
+Decision models, measured on Twilio in a test Service (2026-11-03, `research/twilio-bench`), one message per call:
+
+| Model | Warm-up from cold | 1 question | 2 questions | Free memory once loaded | Support triage (team, urgency) |
+|---|---|---|---|---|---|
+| Laya multilingual | ~28 s | 2.0–2.6 s | 3.6–5.1 s | 344 MB | 10/12, 8/12 |
+| Julia-1 | ~19 s | 0.5–1.0 s | 1.3–2.0 s | 337 MB | 8/12, 7/12 |
 
 Adding a model took 45 s (SmolLM2 135M) to 1 min 49 s (Qwen2.5 0.5B).
 
@@ -136,20 +150,66 @@ bash services/llm/model.sh remove smollm2-360m
 
 **To add another model to the catalog,** give it an entry in `lib/models.cjs`:
 - `repo`, `file`, `revision`, `sha256`, `bytes`;
-- `chunk`: prompt tokens per warm-up request;
-- `args`: extra llama-server flags.
+- `chunk`: prompt tokens per warm-up request (text models);
+- `args`: extra llama-server flags;
+- for a decision model: `kind: 'decision'` and `maxQuestions`.
 
 Before adding one, check that:
 - its license allows Twilio's use;
-- it is a plain transformer. A hybrid or Mamba model cannot reuse the cached prompt.
+- a text model is a plain transformer. A hybrid or Mamba model cannot reuse the cached prompt.
 - it answers the presets well in `npm run llm:local`.
 
-**Ruled out (2026-11-02):**
-- **Granite 4.0 H 350M (hybrid):** re-reads the whole setup on every message, about 6 s on Twilio.
-- **Qwen3 0.6B (3-bit):** slower, much bigger memory, missed most fields.
-- **Qwen3.5 0.8B:** at 2-bit the 338 MB file produced junk, and the 372 MB one was weaker than Granite and 3.5× slower.
+The models tried and ruled out, with the measurements, are in [research/model-selection.md](../../research/model-selection.md).
 
-The measurements are in [docs/model-selection.md](../../docs/model-selection.md).
+## Decision models ("System 1")
+
+A decision model writes no text. It reads the message once per question and answers with a probability for every
+option. It can't answer outside the options you gave it, and it says how sure it is.
+
+```
+bash services/llm/model.sh add laya-multilingual   # or julia-1
+```
+
+**One-time step for a Service deployed before decision models existed:** re-run `bash services/llm/setup.sh` first.
+It deploys the new `/v1/systemone` Function and keeps the models already added.
+
+**In the playground:**
+- Pick a decision model in the Model menu: the setup becomes a Decide setup (the "Support router" preset).
+- **Questions** replace the system prompt, output fields and examples. Each question is one of:
+  - **pick one**, with 2–8 options. A short description per option helps the model.
+  - **yes / no**.
+  - **score**, with 2–5 levels, lowest first.
+- **The reply template** uses the answers: `{team}` is the chosen option, a yes/no question gives `yes` or `no`, and a
+  score gives its most likely level.
+- **Chat** shows every option with its probability. The log keeps the top three per question.
+- Picking a text model again switches back to a text preset. A setup only runs on a model of its kind.
+
+**SMS and calls** work as with any setup: the answers fill the reply template.
+
+**The API, `POST /v1/systemone`** (the format of llama.cpp and TypeSafe):
+- **Without `questions`:** uses the live setup's questions.
+- **With `questions`:** your own, as `{ id: { type: choice | noul | score, instructions, criteria } }`, within the
+  model's question limit.
+- `state` (the message) is at most 300 characters.
+
+```
+curl https://<domain>/v1/systemone \
+  -H "Authorization: Bearer $TWILIO_LLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"state": "I was charged twice, please refund me"}'
+```
+
+The response has `answers`: per question the `choice`, `probabilities` and `confidence` (`noul`: the probability of
+yes; `score`: the expected level). `/v1/chat/completions` answers 400 while a decision model is live, and
+`/v1/systemone` answers 400 while a text model is live.
+
+**Limits:**
+- **Each question re-reads the whole message,** so a setup asks at most 2 questions with Laya multilingual and 4 with
+  Julia-1, to fit a 7 s turn.
+- **Parallel Function copies** could answer many questions in the time of one. That isn't built; see
+  [research/twilio-runtime.md](../../research/twilio-runtime.md#parallel-function-copies-fan-out).
+- **Laya multilingual is a community GGUF conversion** of Convai's `laya-multilingual` (Apache-2.0), pinned by revision
+  and SHA-256 like the other models.
 
 ## Limits (measured)
 
@@ -213,6 +273,7 @@ The measurements are in [docs/model-selection.md](../../docs/model-selection.md)
 | `tests/llm-functions.test.cjs` | The SMS, voice, API and playground handlers with Twilio stand-ins, including that the API key never reaches the page |
 | `tests/llm-model-deploy.test.cjs` | `model.sh` add, remove and keep-on-redeploy against a fake Serverless API |
 | `tests/twilio-engine.test.cjs` | Engine steps and model switching |
+| `tests/llm-decide.test.cjs` | Decide setups: validation, model kinds and question limits, answers and the template, the log, `/v1/systemone` |
 
 **Checked on Twilio:**
 - the deploy, and redeploys keeping added models;

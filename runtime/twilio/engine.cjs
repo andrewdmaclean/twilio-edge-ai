@@ -2,7 +2,7 @@
 // protected assets into /tmp by loader.cjs, then kept running across warm invocations. Every step fits in one
 // Function call (under 10 s): load each part, join them, start, then cache each slot's prompt prefix in chunks
 // (Twilio processes ~30 prompt tokens/s). State lives in this container's /tmp and process; a new container
-// starts again from load 0. Measurements: docs/twilio-runtime.md.
+// starts again from load 0. Measurements: research/twilio-runtime.md.
 const fs = require('node:fs');
 const { spawn } = require('node:child_process');
 // slots: names of prompt-cache slots (one per kind of request); warm: [[slot, tokens], ...] chunks to pre-cache;

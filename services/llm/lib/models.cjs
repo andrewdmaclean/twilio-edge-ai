@@ -1,5 +1,5 @@
 // The models twilio-llm can run, one at a time per container, picked in the playground. Pinned Hugging Face files
-// (revision + sha256), all Apache-2.0. Granite ships with the first deploy (setup.sh); each other model is added on
+// (revision + sha256), all Apache-2.0. Text models answer JSON and Text setups; decision models answer Decide setups. Granite ships with the first deploy (setup.sh); each other model is added on
 // its own with `bash services/llm/model.sh add <id>`. In the Service a model is protected 20 MB pieces at
 // /models/<id>/NN.bin. chunk: prompt tokens one warm-up request reads (Granite reads ~30 tokens/s on Twilio).
 // args: extra llama-server flags for that model.
@@ -20,7 +20,20 @@ const MODELS = {
   'qwen2.5-0.5b': { name: 'Qwen2.5 0.5B', maker: 'Qwen', params: '0.5B', quant: 'Q4_0', chunk: 100, args: [],
     repo: 'bartowski/Qwen2.5-0.5B-Instruct-GGUF', file: 'Qwen2.5-0.5B-Instruct-Q4_0.gguf', revision: '41ba88dbac95fed2528c92514c131d73eb5a174b',
     sha256: 'c8cd5f37dd1235fb010c45316d4ff8af875e1a4e0ff368b4bf6cacb9053d4919', bytes: 352972352 },
+  // Decision models ("System 1"): no text generation. They answer typed questions about a message (pick one option,
+  // yes/no, a score) with a probability for every answer, in one pass per question (llama-server /v1/systemone). Each
+  // question re-reads the whole message, so a setup asks at most maxQuestions (measured on Twilio, 2026-11-03,
+  // research/twilio-bench). Laya reads each prompt in one batch, so these get a 512-token batch and one slot.
+  'laya-multilingual': { name: 'Laya multilingual', maker: 'Convai Innovations', params: '322M', quant: 'Q8_0', kind: 'decision', maxQuestions: 2,
+    args: ['-np', '1', '-c', '512', '-b', '512', '-ub', '512'], // 2.0-2.6 s per question; GGUF conversion of convaiinnovations/laya-multilingual
+    repo: 'andreilungeanu/laya-multilingual-GGUF', file: 'Laya-Multilingual-Q8_0.gguf', revision: 'd481f236dfe356b8f9049653c45f9cfd1bc6c96a',
+    sha256: 'bf1b31125292b8b159efd749271e8a797352d1ba629be1b77d58440942436f5a', bytes: 356866496 },
+  'julia-1': { name: 'Julia-1', maker: 'Supersonic Labs', params: '144M', quant: 'Q8_0', kind: 'decision', maxQuestions: 4,
+    args: ['-np', '1', '-c', '512', '-b', '512', '-ub', '512'], // 0.5-1.0 s per question; less accurate than Laya
+    repo: 'ggml-org/Julia-1-GGUF', file: 'Julia-1-Q8_0.gguf', revision: '1e6b48a6983d7467f8eedc2cb0d21267b5fc052d',
+    sha256: '1ea6a7e87156eeeda88cb7a36a61265b37ba7b993897b7289b99aea5b5e47069', bytes: 168166496 },
 };
+const isDecision = id => MODELS[id]?.kind === 'decision';
 // A model downloads in parts of at most 5 pieces (100 MB, ~6 s on Twilio) so each part fits in one Function call.
 const DEFAULT_MODEL = 'granite-4.0-350m', PIECE_BYTES = 20000000, PIECES_PER_LOAD = 5;
 // Published paths of a model's pieces in the Service.
@@ -28,7 +41,9 @@ const piecePaths = id => Array.from({ length: Math.ceil(MODELS[id].bytes / PIECE
 const loadParts = id => Math.ceil(piecePaths(id).length / PIECES_PER_LOAD);
 // Warm-up chunks for a model: [[slot, tokens], ...] covering the longest setup (~800 tokens) plus a short message.
 // A shorter setup is cached after its first chunks and the rest are skipped.
-const warmPlan = id => Array.from({ length: Math.ceil(900 / MODELS[id].chunk) }, (_, i) => ['main', (i + 1) * MODELS[id].chunk]);
+// A decision model keeps no prompt (it reads each question with the whole message), so it has nothing to warm.
+const warmPlan = id => (isDecision(id) ? [] : Array.from({ length: Math.ceil(900 / MODELS[id].chunk) }, (_, i) => ['main', (i + 1) * MODELS[id].chunk]));
 // What the playground shows for a model.
-const describe = id => { const m = MODELS[id]; return { id, name: m.name, maker: m.maker, params: m.params, quant: m.quant, mb: Math.round(m.bytes / 1e6) }; };
-module.exports = { MODELS, DEFAULT_MODEL, PIECE_BYTES, piecePaths, loadParts, warmPlan, describe };
+const describe = id => { const m = MODELS[id]; return { id, name: m.name, maker: m.maker, params: m.params, quant: m.quant, mb: Math.round(m.bytes / 1e6),
+  kind: m.kind || 'text', ...(m.maxQuestions ? { maxQuestions: m.maxQuestions } : {}) }; };
+module.exports = { MODELS, DEFAULT_MODEL, PIECE_BYTES, piecePaths, loadParts, warmPlan, describe, isDecision };

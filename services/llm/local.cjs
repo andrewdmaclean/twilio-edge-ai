@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '../..'), runtime = process.argv[2] || path
 const available = () => Object.keys(MODELS).filter(id => fs.existsSync(localPath(id)));
 if (!fs.existsSync(runtime)) { console.error(`Missing ${runtime} (scripts/fetch-llama-macos.sh)`); process.exit(1); }
 if (!available().length) { console.error('No models in hf/models/ (node services/llm/model.cjs fetch granite-4.0-350m)'); process.exit(1); }
-const PORT = Number(process.env.PORT || 3002), LLAMA = 8098, KEY = 'local';
+const PORT = Number(process.env.PORT || 3002), LLAMA = Number(process.env.LLAMA_PORT || 8098), KEY = 'local'; // PORT and LLAMA_PORT let a second copy run
 
 // In-memory Sync: documents, and a turns list that pushes new items to the playground.
 const docs = new Map(), turns = [], listeners = new Set();
@@ -69,6 +69,10 @@ const httpServer = http.createServer(async (req, res) => {
     if (route === '/v1/chat/completions') {
       if (!sameSecret(String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''), KEY)) return send(res, 401, { error: { message: 'Missing or wrong API key.', type: 'invalid_api_key' } });
       const r = await app.chatCompletion(body, {}); return send(res, r.status, r.body, r.headers);
+    }
+    if (route === '/v1/systemone') {
+      if (!sameSecret(String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''), KEY)) return send(res, 401, { error: { message: 'Missing or wrong API key.', type: 'invalid_api_key' } });
+      const r = await app.systemone(body, {}); return send(res, r.status, r.body, r.headers);
     }
     if (!sameSecret(body.key, KEY)) return send(res, 401, { error: 'Wrong or missing playground key.' });
     if (route === '/config') {

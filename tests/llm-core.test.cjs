@@ -58,8 +58,8 @@ test('text replies: capped at 40 tokens (what fits in a Function call); cut-shor
 test('a setup must fit what a Function caches (~800 tokens), and warm-up covers all of it',()=>{
   assert.throws(()=>llm.validateConfig({...llm.PRESETS.blank,system:'x'.repeat(1900),examples:[['a'.repeat(200),'b'.repeat(400)],['a'.repeat(200),'b'.repeat(400)],['a'.repeat(200),'b'.repeat(400)]]}),/too long for a Function/);
   for(const p of Object.values(llm.PRESETS))assert.ok(llm.validateConfig(p));
-  const {warmPlan,MODELS}=require('../services/llm/lib/models.cjs');
-  for(const id of Object.keys(MODELS))assert.ok(warmPlan(id).at(-1)[1]>=900,id);
+  const {warmPlan,MODELS,isDecision}=require('../services/llm/lib/models.cjs');
+  for(const id of Object.keys(MODELS))if(isDecision(id))assert.deepEqual(warmPlan(id),[],`${id}: a decision model keeps no prompt`);else assert.ok(warmPlan(id).at(-1)[1]>=900,id);
 });
 test('Sync: a missing document is null; any other failure throws (so a hiccup is never read as "nothing saved")',async()=>{
   const {createSync}=require('../runtime/twilio/sync.cjs');

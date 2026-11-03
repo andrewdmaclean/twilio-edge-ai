@@ -6,7 +6,7 @@
 //   details: no phone numbers, call or message SIDs, webhook fields or API keys.
 const { randomUUID, timingSafeEqual, createHash } = require('node:crypto');
 const llm = require('./llm.cjs');
-const { MODELS, DEFAULT_MODEL, warmPlan, loadParts, describe } = require('./models.cjs');
+const { MODELS, DEFAULT_MODEL, warmPlan, loadParts, describe, isDecision } = require('./models.cjs');
 
 const CONFIG = 'config', TURNS = 'turns', TURN_TTL = 86400, MAX_PROMPT_TOKENS = 900, BUDGET_MS = 7000;
 // Compare secrets without leaking their length or contents through timing.
@@ -18,16 +18,20 @@ function sameSecret(given, expected) {
 // available(): the model ids this Service has (its manifest). freshTokens: the most new prompt tokens one API request
 // reads before answering; by default two thirds of the model's warm-up chunk (Granite reads ~30 tokens/s on Twilio).
 function createApp({ server, sync, now = Date.now, freshTokens = null, available = () => [DEFAULT_MODEL] }) {
-  const post = async (route, body) => {
-    const r = await fetch(server.BASE + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(9000) });
+  const post = async (route, body, ms = 9000) => {
+    const r = await fetch(server.BASE + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
     if (!r.ok) throw new Error(`model server ${r.status}`);
     return r.json();
   };
   let warmFor = null; // the setup version whose prompt this container has cached
   let apiCached = []; // the prompt tokens cached in the `api` slot (API callers' own prompts)
 
-  // A saved model that is no longer in the Service falls back to Granite (or whatever the Service has).
-  const usable = id => { const have = available(); return have.includes(id) ? id : have.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : have[0]; };
+  // A saved model that is no longer in the Service falls back to another model of the same kind (a Decide setup needs a
+  // decision model), else Granite (or whatever the Service has); null when no model of that kind is left.
+  const usable = id => {
+    const have = available(), same = have.filter(m => isDecision(m) === isDecision(id));
+    return have.includes(id) ? id : isDecision(id) ? same[0] ?? null : have.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : same[0] ?? null;
+  };
   // The saved setup, read fresh for every request. Nothing saved yet: the built-in default. A Sync hiccup: one retry,
   // then the last setup this copy read (never the default by mistake). A saved setup that no longer passes the
   // checks (a later deploy tightened them): the default, with `problem` and `saved` so the playground can show it.
@@ -48,7 +52,11 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
       }
     }
     setup ??= { ...llm.validateConfig(llm.DEFAULT), version: 0 };
-    lastGood = { ...setup, model: usable(setup.model) };
+    const model = usable(setup.model);
+    // A Decide setup whose decision models were all removed: the default, saying why (like an invalid setup).
+    if (!model) return { ...llm.validateConfig(llm.DEFAULT), model: usable(DEFAULT_MODEL), version: -1, saved: doc?.data,
+      problem: `${MODELS[setup.model].name} is no longer in this Service. Add it back (bash services/llm/model.sh add ${setup.model}) or pick another model.` };
+    lastGood = { ...setup, model };
     return lastGood;
   }
   async function saveSetup(raw) {
@@ -94,9 +102,15 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
   async function runTurn({ source, input, convo = null, draft = null }) {
     const t0 = now(), live = await getSetup();
     let setup = live, ids = null;
-    if (draft) { try { setup = { ...llm.validateConfig(draft), model: live.model, version: null }; } catch (e) { return { status: 'invalid', error: e.message }; } }
-    if (draft ? !loaded(live) : !ready(live)) return { status: 'warming', ...server.status() };
     if (draft) {
+      try { setup = llm.validateConfig(draft); } catch (e) { return { status: 'invalid', error: e.message }; }
+      // Unsaved edits run on the live model; a setup for the other kind of model needs that model loaded first.
+      if ((setup.mode === 'decide') !== isDecision(live.model))
+        return { status: 'invalid', error: `This setup needs ${MODELS[setup.model].name}, and ${MODELS[live.model].name} is live. Save & go live to switch models (about half a minute), then Run.` };
+      setup = { ...setup, model: live.model, version: null };
+    }
+    if (draft ? !loaded(live) : !ready(live)) return { status: 'warming', ...server.status() };
+    if (draft && setup.mode !== 'decide') { // a decision model keeps no prompt, so there is nothing to read ahead
       const read = await readPrompt(llm.setupMessages(setup, String(input || '').trim().slice(0, llm.LIMITS.input)), live.model);
       if (read.upto) return { status: 'reading', upto: read.upto, of: read.ids.length };
       ids = read.ids;
@@ -104,7 +118,7 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
     const r = await llm.turn(post, setup, input, { deadline: t0 + BUDGET_MS, extra: server.extraFor(draft ? 'api' : 'main') });
     if (ids) apiCached = ids;
     const entry = { source, convo, model: setup.model, setup: draft ? `${setup.name} (unsaved edits)` : setup.name, version: setup.version, input: String(input).slice(0, llm.LIMITS.input), output: r.output, reply: r.reply,
-      status: r.status, ms: now() - t0, passes: r.passes, promptTokens: r.promptTokens, cachedTokens: r.cachedTokens };
+      status: r.status, ms: now() - t0, passes: r.passes, promptTokens: r.promptTokens, cachedTokens: r.cachedTokens, ...(r.probabilities ? { probabilities: r.probabilities } : {}) };
     await log(entry);
     return entry;
   }
@@ -126,6 +140,7 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
     // No system message: answer with the live playground setup (its system prompt, examples and output shape).
     const live = !messages.some(m => m.role === 'system') && !rf;
     const setup = await getSetup();
+    if (isDecision(setup.model)) return error(400, `The live model, ${MODELS[setup.model].name}, is a decision model: it does not write text. Send { state, questions } to POST /v1/systemone, or pick a text model in the playground.`);
     if (live ? !ready(setup) : !loaded(setup)) {
       const step = env ? await warmStep(env).catch(e => ({ error: e.message })) : server.status();
       return error(503, `The model is warming up (step ${(step.done ?? 0) + 1} of ${step.steps ?? '?'}). Retry in about 10 seconds.`, 'warming_up', { 'Retry-After': '10' });
@@ -157,10 +172,40 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
       choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: r.done ? 'stop' : 'length' }],
       usage: { prompt_tokens: promptTokens, completion_tokens: completionTokens, total_tokens: promptTokens + completionTokens } } };
   }
+  // ---- TypeSafe-compatible /v1/systemone (decision models) --------------------------------------------------
+  // { state, questions? }: questions in the TypeSafe format (choice, noul, score); without them, the live setup's.
+  // Checked like a Decide setup (the model's question limit, short options), then answered by llama-server.
+  const fromTypeSafe = questions => Object.entries(questions).map(([name, q]) => ({ name, type: q?.type === 'noul' ? 'yesno' : q?.type, instructions: q?.instructions,
+    ...(q?.type === 'choice' && q.criteria && typeof q.criteria === 'object' ? { options: Object.entries(q.criteria).map(([o, d]) => ({ name: o, description: d ?? '' })) } : {}),
+    ...(q?.type === 'score' ? { levels: q.criteria } : {}) }));
+  async function systemone(body, env) {
+    const t0 = now(), setup = await getSetup();
+    if (!isDecision(setup.model)) return error(400, `The live model, ${MODELS[setup.model].name}, writes text: use POST /v1/chat/completions, or pick a decision model (Laya multilingual or Julia-1) in the playground.`);
+    const state = typeof body?.state === 'string' ? body.state.trim() : body?.state && typeof body.state === 'object' ? JSON.stringify(body.state) : '';
+    if (!state) return error(400, 'state is required: the message (or a JSON object) to decide about.');
+    if (state.length > llm.LIMITS.input) return error(400, `state must be at most ${llm.LIMITS.input} characters: the model reads it once per question within one Function call.`);
+    let ask = setup;
+    if (body.questions !== undefined) {
+      if (!body.questions || typeof body.questions !== 'object' || Array.isArray(body.questions)) return error(400, 'questions must be an object of { id: { type, instructions, criteria } }.');
+      try { ask = llm.validateConfig({ mode: 'decide', model: setup.model, questions: fromTypeSafe(body.questions), template: '' }); } catch (e) { return error(400, e.message); }
+    }
+    if (!ready(setup)) {
+      const step = env ? await warmStep(env).catch(e => ({ error: e.message })) : server.status();
+      return error(503, `The model is warming up (step ${(step.done ?? 0) + 1} of ${step.steps ?? '?'}). Retry in about 10 seconds.`, 'warming_up', { 'Retry-After': '10' });
+    }
+    let r;
+    try { r = await post('/v1/systemone', { state, questions: llm.systemoneQuestions(ask.questions) }, Math.max(1000, t0 + BUDGET_MS - now())); }
+    catch (e) { return error(504, 'The model ran out of time: shorten the state or ask fewer questions.', 'timeout'); }
+    const { output, probabilities } = llm.readAnswers(ask.questions, r.answers);
+    await log({ source: 'api', convo: null, model: setup.model, setup: body.questions === undefined ? setup.name : 'custom (API)', version: body.questions === undefined ? setup.version : null,
+      input: state.slice(0, llm.LIMITS.input), output, reply: ask.questions.map(q => `${q.name}: ${output[q.name]}`).join(', '), status: 'ok', ms: now() - t0,
+      passes: ask.questions.length, promptTokens: r.usage?.input_tokens ?? null, cachedTokens: 0, probabilities });
+    return { status: 200, headers: {}, body: { model: setup.model, answers: r.answers, usage: r.usage } };
+  }
   // OpenAI-style model list: what this Service has. Requests always run the live setup's model (picked in the playground).
   const models = () => ({ object: 'list', data: available().map(id => ({ id, object: 'model', created: 1730000000, owned_by: `${MODELS[id].maker} (running in a Twilio Function)` })) });
   // For the playground: every known model, and whether this Service has it.
   const catalog = () => Object.keys(MODELS).map(id => ({ ...describe(id), available: available().includes(id) }));
-  return { getSetup, saveSetup, warmStep, runTurn, chatCompletion, models, catalog, ready: async () => ready(await getSetup()), status: () => server.status() };
+  return { getSetup, saveSetup, warmStep, runTurn, chatCompletion, systemone, models, catalog, ready: async () => ready(await getSetup()), status: () => server.status() };
 }
 module.exports = { createApp, sameSecret };
