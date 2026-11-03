@@ -277,9 +277,12 @@ yes; `score`: the expected level). `/v1/chat/completions` answers 400 while a de
 
 **Checked on Twilio:**
 - the deploy, and redeploys keeping added models;
-- `model.sh add` for all three extra models;
-- warm-up from cold and turns for all four models (table above);
+- `model.sh add` for the three extra text models;
+- warm-up from cold and turns for all four text models (table above);
 - the playground;
 - JSON and text turns, including the text timeouts that led to the 40-token cap.
 
-**Not yet checked on Twilio:** SMS and calls end to end, including the cold-start loops.
+**Not yet checked on Twilio:**
+- SMS and calls end to end, including the cold-start loops.
+- The Decide add-on in this Service: `model.sh add` for the decision models, Decide setups, and `/v1/systemone`. The
+  decision models themselves were measured in a separate test Service (the table above, from `research/twilio-bench`).

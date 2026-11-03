@@ -9,8 +9,5 @@
   },
   "engines": {
     "node": ">=22.18"
-  },
-  "dependencies": {
-    "@twilio/runtime-handler": "2.1.2"
   }
 }
