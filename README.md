@@ -62,3 +62,13 @@ loads anything from `research/`. It only points there for the why.
 - A Function gets 0.29 of one CPU core.
 
 **Tests:** `npm test`. Credentials go in `.env` (see `.env.example`).
+
+## License
+
+MIT, see [LICENSE](LICENSE). That covers this repo's code. What it downloads keeps its own license:
+- **llama.cpp:** MIT.
+- **The models:** Apache-2.0 (`services/llm/lib/models.cjs`).
+- **The Twilio Sync SDK:** BSD-3-Clause.
+- **`libgomp`:** GPLv3 with the GCC Runtime Library Exception.
+
+None of these are checked in. The deployed Service carries their notices in `third-party-licenses.txt`.

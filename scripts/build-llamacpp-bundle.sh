@@ -3,7 +3,7 @@
 # llama-server + its libraries + Intel server CPU variants, each gzipped so a Function can unpack them
 # with Node's zlib (the Function environment has no gzip/tar). Also adds libgomp.so.1, which the
 # environment lacks, taken from a manylinux2014 wheel (built against glibc 2.17).
-# Output: hf/llamacpp-bundle/*.gz (~13.3 MB)
+# Output: hf/llamacpp-bundle/*.gz (~13.3 MB), plus LICENSE-llama.cpp.txt and NOTICE-libgomp.txt
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,6 +31,15 @@ name = next(n for n in z.namelist() if "libgomp" in n)
 with gzip.open(f"{out}/libgomp.so.1.gz", "wb", compresslevel=9) as f:
     f.write(z.read(name))
 PY
+
+# Their licenses travel with the deploy (services/llm/build.sh puts them in third-party-licenses.txt).
+cp "$WORK/llama-$BUILD/LICENSE" "$OUT/LICENSE-llama.cpp.txt"
+cat > "$OUT/NOTICE-libgomp.txt" <<'TXT'
+libgomp.so.1 (GNU Offloading and Multi Processing Runtime Library, part of GCC), taken unmodified from the
+scikit-learn 1.7.2 manylinux2014_x86_64 wheel. License: GNU General Public License v3 with the GCC Runtime Library
+Exception 3.1. Source: https://gcc.gnu.org/
+License texts: https://www.gnu.org/licenses/gpl-3.0.html and https://www.gnu.org/licenses/gcc-exception-3.1.html
+TXT
 
 rm -rf "$WORK"
 ls -la "$OUT"
