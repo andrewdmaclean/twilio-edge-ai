@@ -26,8 +26,9 @@ const DEFAULT_MODEL = 'granite-4.0-350m', PIECE_BYTES = 20000000, PIECES_PER_LOA
 // Published paths of a model's pieces in the Service.
 const piecePaths = id => Array.from({ length: Math.ceil(MODELS[id].bytes / PIECE_BYTES) }, (_, i) => `/models/${id}/${String(i).padStart(2, '0')}.bin`);
 const loadParts = id => Math.ceil(piecePaths(id).length / PIECES_PER_LOAD);
-// Warm-up chunks for a model: [[slot, tokens], ...] up to 600 prompt tokens.
-const warmPlan = id => Array.from({ length: Math.ceil(600 / MODELS[id].chunk) }, (_, i) => ['main', (i + 1) * MODELS[id].chunk]);
+// Warm-up chunks for a model: [[slot, tokens], ...] covering the longest setup (~800 tokens) plus a short message.
+// A shorter setup is cached after its first chunks and the rest are skipped.
+const warmPlan = id => Array.from({ length: Math.ceil(900 / MODELS[id].chunk) }, (_, i) => ['main', (i + 1) * MODELS[id].chunk]);
 // What the playground shows for a model.
 const describe = id => { const m = MODELS[id]; return { id, name: m.name, maker: m.maker, params: m.params, quant: m.quant, mb: Math.round(m.bytes / 1e6) }; };
 module.exports = { MODELS, DEFAULT_MODEL, PIECE_BYTES, piecePaths, loadParts, warmPlan, describe };

@@ -49,7 +49,9 @@ const DEFAULT = { preset: 'superhero', model: DEFAULT_MODEL, ...PRESETS.superher
 // ---- Validation -------------------------------------------------------------------------------------------------
 // Reply length in tokens. On Twilio the model writes ~6-7 tokens/s and a turn has 7 s, so a text reply (every token
 // written by the model) fits ~40; JSON costs far fewer model steps per token (code writes the brackets and names).
-const LIMITS = { system: 2000, template: 300, greeting: 200, fields: 6, choices: 8, examples: 4, input: 300, textTokens: 40, jsonTokens: 80 };
+// setupChars: a setup (system prompt, field list, examples) must fit what one Function copy caches, ~800 tokens or
+// about 3,200 characters of English (the 1,024-token slot also holds the message and the reply).
+const LIMITS = { system: 2000, template: 300, greeting: 200, fields: 6, choices: 8, examples: 4, input: 300, textTokens: 40, jsonTokens: 80, setupChars: 3200 };
 const NAME = /^[a-z][a-z0-9_]{0,24}$/, SAFE = /^[^"\\\n]{1,30}$/;
 function validateConfig(c) {
   const fail = m => { throw new Error(m); };
@@ -78,6 +80,8 @@ function validateConfig(c) {
     if (c.mode === 'json' && !matchesFields(ex[1], fields)) fail(`Example "${ex[0].slice(0, 40)}": the output does not match the fields.`);
   }
   const cap = c.mode === 'text' ? LIMITS.textTokens : LIMITS.jsonTokens;
+  const size = c.system.length + (c.mode === 'json' ? describeFields(fields).length : 0) + JSON.stringify(examples).length;
+  if (size > LIMITS.setupChars) fail(`The setup is too long for a Function: about ${Math.round(size / 4)} of ${LIMITS.setupChars / 4} tokens. Shorten the system prompt or the examples.`);
   const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
   return { preset: typeof c.preset === 'string' ? c.preset.slice(0, 40) : 'custom', name: String(c.name || 'Custom').slice(0, 60), system: c.system.trim(), mode: c.mode,
     fields: fields.map(f => ({ name: f.name, type: f.type, ...(f.type === 'choice' ? { choices: [...f.choices] } : {}) })), grounded: Boolean(c.grounded) && c.mode === 'json',

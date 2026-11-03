@@ -28,12 +28,28 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
 
   // A saved model that is no longer in the Service falls back to Granite (or whatever the Service has).
   const usable = id => { const have = available(); return have.includes(id) ? id : have.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : have[0]; };
+  // The saved setup, read fresh for every request. Nothing saved yet: the built-in default. A Sync hiccup: one retry,
+  // then the last setup this copy read (never the default by mistake). A saved setup that no longer passes the
+  // checks (a later deploy tightened them): the default, with `problem` and `saved` so the playground can show it.
+  let lastGood = null;
   async function getSetup() {
-    const doc = await sync.getDoc(CONFIG).catch(() => null);
+    let doc;
+    try { doc = await sync.getDoc(CONFIG).catch(() => sync.getDoc(CONFIG)); }
+    catch (error) {
+      if (lastGood) return lastGood;
+      throw new Error(`Could not read the setup from Sync: ${error.message}`);
+    }
     let setup;
-    try { if (doc?.data) setup = { ...llm.validateConfig(doc.data), version: Number(doc.data.version) || 0 }; } catch {}
+    if (doc?.data) {
+      try { setup = { ...llm.validateConfig(doc.data), version: Number(doc.data.version) || 0 }; }
+      catch (error) {
+        console.error('saved setup is invalid:', error.message);
+        return { ...llm.validateConfig(llm.DEFAULT), model: usable(DEFAULT_MODEL), version: -1, problem: error.message, saved: doc.data };
+      }
+    }
     setup ??= { ...llm.validateConfig(llm.DEFAULT), version: 0 };
-    return { ...setup, model: usable(setup.model) };
+    lastGood = { ...setup, model: usable(setup.model) };
+    return lastGood;
   }
   async function saveSetup(raw) {
     const setup = { ...llm.validateConfig(raw), version: now() };

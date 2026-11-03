@@ -113,3 +113,21 @@ test('warm-up: a failed step is reported, not thrown, so texts and calls just tr
   assert.equal(res.ready,false);assert.match(res.stepError,/timeout/);assert.equal(res.error,undefined,'not "error": the playground treats that as a failure');
   assert.equal(require('../services/llm/lib/models.cjs').loadParts('qwen2.5-0.5b'),4);
 });
+test('setup reading: a Sync hiccup keeps the last setup (never the default by mistake); an invalid saved setup is flagged',async()=>{
+  const r=rig();
+  await r.app.saveSetup({...llm.PRESETS['lead-capture'],preset:'lead-capture'});
+  assert.equal((await r.app.getSetup()).name,'Lead capture');
+  // Sync fails twice in a row (the read and its retry): the last setup this copy read is used.
+  const real=r.docs.get.bind(r.docs);let failures=2;
+  const sync={getDoc:async n=>{if(failures-->0)throw new Error('Sync document config: 503');return r.docs.get(n)??null;},setDoc:async()=>'1',addItem:async()=>1};
+  const {createApp:make}=require('../services/llm/lib/app.cjs');
+  const fresh=make({server:{status:()=>({}),use(){},resetWarm(){},extraFor:()=>({})},sync});
+  await assert.rejects(fresh.getSetup(),/Could not read the setup/,'a new copy with nothing read yet says so instead of guessing');
+  failures=0;assert.equal((await fresh.getSetup()).name,'Lead capture');
+  failures=2;assert.equal((await fresh.getSetup()).name,'Lead capture','hiccup: last good setup');
+  failures=1;assert.equal((await fresh.getSetup()).name,'Lead capture','one failure: the retry reads it');
+  // A saved setup a later update no longer accepts: the default runs, and the playground gets the problem and the original.
+  r.docs.set('config',{data:{...llm.PRESETS.blank,examples:[['hello','']],version:5}});
+  const s=await r.app.getSetup();
+  assert.equal(s.preset,'superhero');assert.match(s.problem,/add the reply/);assert.deepEqual(s.saved.examples,[['hello','']]);
+});

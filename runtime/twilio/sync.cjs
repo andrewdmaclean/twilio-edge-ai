@@ -9,7 +9,13 @@ function createSync({ accountSid, authToken, serviceSid, fetchImpl = fetch }) {
     return { status: r.status, body };
   }
   return {
-    async getDoc(name) { const r = await call('GET', `/Documents/${name}`); return r.status === 200 ? { data: r.body.data, revision: r.body.revision } : null; },
+    // null only when the document does not exist; any other failure throws, so a hiccup is never mistaken for "empty".
+    async getDoc(name) {
+      const r = await call('GET', `/Documents/${name}`);
+      if (r.status === 404) return null;
+      if (r.status !== 200) throw new Error(`Sync document ${name}: ${r.status}`);
+      return { data: r.body.data, revision: r.body.revision };
+    },
     // Create or replace. With ifMatch, fails (returns false) if someone else changed the document first.
     async setDoc(name, data, ifMatch) {
       const r = await call('POST', `/Documents/${name}`, { Data: JSON.stringify(data) }, ifMatch ? { 'If-Match': ifMatch } : {});

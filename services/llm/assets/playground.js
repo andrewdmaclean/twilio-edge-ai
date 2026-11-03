@@ -38,7 +38,7 @@
   // ---- The setup being edited (a draft until Save) -------------------------------------------------------------
   const toDraft = s => ({ ...JSON.parse(JSON.stringify(s)), examples: (s.examples || []).map(([input, output]) => ({ input, output: s.mode === 'json' ? { ...output } : String(output ?? '') })) });
   function setDirty(on) { dirty = on; $('save').disabled = !on; $('dirty-note').hidden = !on; }
-  const touch = () => setDirty(true);
+  const touch = () => { setDirty(true); countSystem(); };
   function collect() {
     const json = draft.mode === 'json';
     const fields = json ? draft.fields.map(f => ({ name: f.name.trim(), type: f.type, ...(f.type === 'choice' ? { choices: f.choices || [] } : {}) })) : [];
@@ -67,7 +67,15 @@
     renderModels(); renderMode(); renderFields(); renderExamples(); renderTemplateFields();
     for (const t of document.querySelectorAll('textarea.grow')) grow(t);
   }
-  function countSystem() { const t = $('system').value; $('system-count').textContent = `${(t.match(/\S+/g) || []).length} words · ${t.length}/${limits.system}`; }
+  // Roughly what the server checks: the setup (system prompt, field list, examples) must fit ~800 tokens.
+  function countSystem() {
+    if (!draft) return;
+    const c = collect(), fieldText = c.fields.map(f => `${f.name} (${f.type}, or null); `).join('').length + (c.mode === 'json' ? 55 : 0);
+    const max = (limits.setupChars || 3200) / 4, tokens = Math.round((c.system.length + fieldText + JSON.stringify(c.examples).length) / 4);
+    $('system-count').textContent = `${(c.system.match(/\S+/g) || []).length} words · setup ≈${tokens} of ${max} tokens${tokens > max ? ': too long' : ''}`;
+    $('system-count').classList.toggle('over', tokens > max);
+    $('system-count').title = 'The system prompt, field list and examples are read once and kept by each Function copy; they must fit about 800 tokens.';
+  }
   function renderMode() {
     const json = draft.mode === 'json';
     for (const b of document.querySelectorAll('.seg [data-mode]')) b.setAttribute('aria-checked', String(b.dataset.mode === draft.mode));
@@ -192,7 +200,7 @@
     $('save').disabled = true; $('save').textContent = 'Saving…';
     try {
       const r = await call('/config', { action: 'save', setup: collect() });
-      draft = toDraft(r.setup); api.model = r.setup.model; renderAll(); setDirty(false); renderEmptyChat();
+      draft = toDraft(r.setup); api.model = r.setup.model; renderAll(); setDirty(false); renderEmptyChat(); $('setup-problem').hidden = true;
       toast('Saved. SMS, calls and the API use this setup now.'); warm();
     } catch (e) { setDirty(true); toast(e.message, true); }
     finally { $('save').textContent = 'Save & go live'; }
@@ -355,7 +363,12 @@
       presets = r.presets; models = r.models || []; limits = { ...limits, ...r.limits }; api = { base: r.apiBase, model: r.setup.model };
       phone = r.phone || null;
       if (phone) { $('phone').textContent = `Text or call ${phone}`; $('phone').hidden = false; }
-      draft = toDraft(r.setup); renderAll(); setDirty(false); renderEmptyChat();
+      // A saved setup a later update no longer accepts: texts and calls use the default; load it here to fix and save.
+      const problem = r.setup.problem;
+      draft = toDraft(problem ? { ...r.setup.saved, examples: Array.isArray(r.setup.saved?.examples) ? r.setup.saved.examples : [] } : r.setup);
+      renderAll(); setDirty(Boolean(problem)); renderEmptyChat();
+      $('setup-problem').hidden = !problem;
+      if (problem) $('setup-problem').textContent = `Your saved setup no longer passes the checks: ${problem} Texts, calls and the API use the default setup until you fix it and Save & go live.`;
       if (started) return; started = true;
       startLog(); setInterval(pollStatus, 15000);
       const s = await (await fetch('/warm', { cache: 'no-store' })).json(); setStatus(s); if (!s.ready) warm();
