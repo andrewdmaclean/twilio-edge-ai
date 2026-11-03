@@ -1,6 +1,7 @@
 // Runs as a short-lived child process so download buffers never stay in the Function's own memory.
 // Writes go to a temporary name and are renamed, which is safe even while llama-server is running.
-// argv: part (0|1|join). Env: DOMAIN_NAME, AUTH_TOKEN, MANIFEST (path), MODEL (which of the manifest's models).
+// argv: part (0..PARTS-1 | join). Env: DOMAIN_NAME, AUTH_TOKEN, MANIFEST (path), MODEL (which of the manifest's
+// models), PARTS (how many calls the model download is split into; the last part also fetches llama.cpp).
 const fs = require('fs'), crypto = require('crypto'), zlib = require('zlib');
 const { pipeline } = require('stream/promises');
 const { Readable } = require('stream');
@@ -21,9 +22,10 @@ async function save(path, dest, gunzip) {
   await (gunzip ? pipeline(await asset(path), zlib.createGunzip(), fs.createWriteStream(tmp)) : pipeline(await asset(path), fs.createWriteStream(tmp)));
   fs.renameSync(tmp, dest);
 }
-// Model chunks of one half are fetched in parallel, then appended in order into /tmp/model.partN.
-async function half(n) {
-  const h = Math.ceil(PIECES.length / 2), names = n === 0 ? PIECES.slice(0, h) : PIECES.slice(h);
+const PARTS = Math.max(1, Number(process.env.PARTS) || 2);
+// One part's model pieces are fetched in parallel, then appended in order into /tmp/model.partN.
+async function piecesOf(n) {
+  const per = Math.ceil(PIECES.length / PARTS), names = PIECES.slice(n * per, (n + 1) * per);
   const local = p => '/tmp/chunks/' + p.replace(/\//g, '_');
   fs.mkdirSync('/tmp/chunks', { recursive: true });
   await Promise.all(names.map((p) => save(p, local(p))));
@@ -35,18 +37,20 @@ async function half(n) {
 async function main() {
   const part = process.argv[2];
   fs.mkdirSync('/tmp/llama', { recursive: true });
-  if (part === '0') await half(0);
-  else if (part === '1') {
-    await Promise.all([half(1),
+  if (/^\d+$/.test(part) && Number(part) < PARTS - 1) await piecesOf(Number(part));
+  else if (/^\d+$/.test(part)) {
+    await Promise.all([piecesOf(PARTS - 1),
       ...m.bundle.map((b) => save('/' + b, '/tmp/llama/' + b.replace(/^llama-/, '').replace(/\.gz\.bin$/, ''), true)),
       ...ADAPTERS.map((a) => save(`/${a}.bin`, `/tmp/${a}.gguf`))]);
     fs.chmodSync('/tmp/llama/llama-server', 0o755);
   } else if (part === 'join') {
     if (!fs.existsSync('/tmp/model.gguf')) {
-      // Rename the first half and append the second, so the model is never on disk twice (/tmp is ~538 MB).
+      // Rename the first part and append the others, so the model is never on disk twice (/tmp is ~538 MB).
       fs.renameSync('/tmp/model.part0', '/tmp/model.gguf.tmp');
-      await pipeline(fs.createReadStream('/tmp/model.part1'), fs.createWriteStream('/tmp/model.gguf.tmp', { flags: 'a' }));
-      fs.rmSync('/tmp/model.part1');
+      for (let n = 1; n < PARTS; n++) {
+        await pipeline(fs.createReadStream(`/tmp/model.part${n}`), fs.createWriteStream('/tmp/model.gguf.tmp', { flags: 'a' }));
+        fs.rmSync(`/tmp/model.part${n}`);
+      }
       fs.renameSync('/tmp/model.gguf.tmp', '/tmp/model.gguf');
     }
   }

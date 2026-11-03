@@ -61,7 +61,14 @@ How llama.cpp gets into the Function:
 | Same prompt, cached | 1.6–1.8 s instead of 4.5–5.2 s |
 
 **What follows from these numbers:**
-- **Every step must fit in one call (under 10 s).** The engine loads in resumable steps: piece download 1, piece download 2, start the server, then read the prompt in 150-token chunks.
+- **Every step must fit in one call (under 10 s).** The engine loads in resumable steps:
+  - download the model in parts of at most 100 MB (about 6 s each);
+  - join the parts;
+  - start the server;
+  - read the prompt in chunks of 100–300 tokens (per model).
+
+  "Start" is done only once the server answers. A bigger model (Qwen2.5 0.5B) takes about 9 s to load, so its start spans two calls. Any failed step is retried on the next call.
+- **Memory once loaded** (MemAvailable, out of ~658 MB): Granite 245 MB, SmolLM2 135M 388 MB, SmolLM2 360M 330 MB, Qwen2.5 0.5B ~200 MB.
 - **Prompt caching is essential.** Only the new message is read on each turn.
 - **Free generation is the slow part.** Guided decoding (`scripts/guided-decode.cjs`) has code write the forced text, so a JSON reply costs one model pass per real choice. Text replies are capped at about 40 tokens.
 - **Timed-out requests keep the server busy.** That's why every turn has a time budget below 10 s.

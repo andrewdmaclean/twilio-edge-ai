@@ -50,6 +50,7 @@ measured limits, and what has and hasn't been checked on Twilio.
 - Granite Q4_K_M in llama-server uses about 305 MB, plus about 80 MB for Node.
 - It reads about 30 prompt tokens/s and writes about 6–7 tokens/s.
 - Structured replies take 1–5 s with guided decoding.
-- A cold Function copy needs about 30–35 s of resumable warm-up calls.
+- A cold Function copy needs 19–46 s of resumable warm-up calls, depending on the model.
+- The biggest model that fits is Qwen2.5 0.5B (353 MB file), with about 200 MB to spare.
 
 **Tests:** `npm test`. Credentials go in `.env` (see `.env.example`).

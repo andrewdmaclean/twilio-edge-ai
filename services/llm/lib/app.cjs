@@ -6,7 +6,7 @@
 //   details: no phone numbers, call or message SIDs, webhook fields or API keys.
 const { randomUUID, timingSafeEqual, createHash } = require('node:crypto');
 const llm = require('./llm.cjs');
-const { MODELS, DEFAULT_MODEL, warmPlan, describe } = require('./models.cjs');
+const { MODELS, DEFAULT_MODEL, warmPlan, loadParts, describe } = require('./models.cjs');
 
 const CONFIG = 'config', TURNS = 'turns', TURN_TTL = 86400, MAX_PROMPT_TOKENS = 900, BUDGET_MS = 7000;
 // Compare secrets without leaking their length or contents through timing.
@@ -45,11 +45,14 @@ function createApp({ server, sync, now = Date.now, freshTokens = null, available
   const loaded = setup => server.status().model === setup.model && !['load0', 'load1', 'start'].includes(server.status().next);
   const ready = setup => warmFor === setup.version && server.status().model === setup.model && server.status().ready;
   // One warm-up step for the live setup: switch to its model if needed, load, start, then cache its prompt in chunks.
+  // A step that fails (say, a slow first read on a fresh server) is reported, not thrown: the caller just tries again.
   async function warmStep(env) {
     const setup = await getSetup();
-    server.use({ id: setup.model, args: MODELS[setup.model].args, warm: warmPlan(setup.model) });
+    server.use({ id: setup.model, args: MODELS[setup.model].args, warm: warmPlan(setup.model), parts: loadParts(setup.model) });
     if (warmFor !== setup.version) { server.resetWarm(); warmFor = setup.version; }
-    const r = await server.step(env, { main: () => ({ messages: llm.setupMessages(setup, 'Hello') }) });
+    let r;
+    try { r = await server.step(env, { main: () => ({ messages: llm.setupMessages(setup, 'Hello') }) }); }
+    catch (error) { console.error('warm-up step failed:', error.message); return { ...server.status(), ready: false, stepError: error.message, setup: setup.name }; }
     if (r.step === 'start') apiCached = []; // a new server has an empty cache
     return { ...r, ready: ready(setup), setup: setup.name };
   }

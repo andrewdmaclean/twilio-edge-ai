@@ -15,11 +15,13 @@ These models are for [services/llm](../services/llm/README.md). The aim is to sh
 | SmolLM2 135M Q4_K_M | 105 MB | 307 MB | fastest | Superhero 4 only: 3 right, missed the yoga job | **Kept** (smallest) |
 | Granite 4.0 350M Q4_K_M | 237 MB | 626 MB | 336 / 118 | 6/8 (superhero 5 + lead 3): geese as the food, "ASAP" as this quarter | **Kept** (default) |
 | SmolLM2 360M Q4_K_M | 271 MB | 567 MB | ≈ Granite | Superhero 4 only: 3 right, yoga as the food | **Kept** |
-| Qwen2.5 0.5B Q4_0 | 353 MB | 839 MB | 369 / 125 | 8/8 (superhero 5 + lead 3) | **Kept** (biggest; Twilio fit unconfirmed) |
+| Qwen2.5 0.5B Q4_0 | 353 MB | 839 MB | 369 / 125 | 8/8 (superhero 5 + lead 3) | **Kept** (biggest; fits on Twilio with ~200 MB free) |
 | Granite 4.0 H 350M Q4_K_M (hybrid) | 223 MB | 640 MB | ≈ Granite | Superhero 4 only: 3 right, missed the yoga job | Out: llama.cpp reused 0 of 180 prompt tokens (Granite: 148), so ~6 s per message on Twilio |
 | Qwen3 0.6B Q3_K_M | 347 MB | 928 MB | 189 / 52 | 2/8 (superhero 5 + lead 3), mostly null fields | Out: slow, biggest memory (its prompt cache takes ~4× Granite's per token), poor answers |
 | Qwen3.5 0.8B UD-IQ2_XXS | 338 MB | — | — | Junk text even unconstrained | Out |
 | Qwen3.5 0.8B UD-IQ2_M | 372 MB | 841 MB | ~3.5× slower than Granite | Weaker than Granite (missed whole messages) | Out |
+
+**On Twilio** (2026-11-02), all four kept models load and run. The warm-up, turn time and free memory for each are in [services/llm/README.md](../services/llm/README.md#models). Qwen2.5 0.5B fits with ~200 MB free and was again the only one with all 4 superhero answers right. Twilio's CPU changes the ranking: SmolLM2 360M was as fast as Granite on the Mac, but about 1.3–1.5× slower on Twilio.
 
 **Licenses:** all Apache-2.0. Qwen ships a LICENSE file; the IBM and SmolLM2 repos tag it in their model card.
 

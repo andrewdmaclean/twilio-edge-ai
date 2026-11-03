@@ -103,8 +103,19 @@ The first run creates the pieces below. Later runs reuse them and redeploy.
 |---|---|---|---|
 | `granite-4.0-350m` | IBM Granite 4.0 350M, Q4_K_M | 237 MB | Default. Ships with every deploy. |
 | `smollm2-135m` | Hugging Face SmolLM2 135M, Q4_K_M | 105 MB | Smallest and fastest. Weaker answers. |
-| `smollm2-360m` | Hugging Face SmolLM2 360M, Q4_K_M | 271 MB | |
-| `qwen2.5-0.5b` | Qwen2.5 0.5B Instruct, Q4_0 | 353 MB | The biggest. Best answers in our tests. Needs ~110 MB more memory than Granite; fit on Twilio not yet confirmed. |
+| `smollm2-360m` | Hugging Face SmolLM2 360M, Q4_K_M | 271 MB | The weakest; its answers vary between runs. |
+| `qwen2.5-0.5b` | Qwen2.5 0.5B Instruct, Q4_0 | 353 MB | The biggest a Function runs here. Best answers. |
+
+Measured on Twilio (2026-11-02), Superhero setup, 4 messages each:
+
+| Model | Warm-up from cold | Turn | Free memory once loaded | Answers right |
+|---|---|---|---|---|
+| Granite 4.0 350M | 29 s | 2.9–3.2 s | 245 MB | 3 of 4 |
+| SmolLM2 135M | 19 s | 1.9–2.2 s | 388 MB | 2 of 4, 2 partly |
+| SmolLM2 360M | 36 s | 3.2–4.8 s | 330 MB | 1–2 of 4 |
+| Qwen2.5 0.5B | 46 s | 3.9–4.5 s | ~200 MB | 4 of 4 |
+
+Adding a model took 45 s (SmolLM2 135M) to 1 min 49 s (Qwen2.5 0.5B).
 
 All four are Apache-2.0, pinned to a Hugging Face revision and SHA-256 in `lib/models.cjs`.
 
@@ -149,7 +160,12 @@ The measurements are in [docs/model-selection.md](../../docs/model-selection.md)
 - **Text replies are capped at 40 tokens (about 30 words).** A text reply that runs out of time or hits the cap ends at its last full sentence, and the playground and log mark it "cut short".
 
 **Cold start:**
-- Each Function copy needs about 30–35 s of warm-up steps: download the model pieces, start llama-server, read the setup.
+- Each Function copy needs 19–46 s of warm-up steps, depending on the model (table above):
+  - download the model in parts of at most 100 MB (about 6 s each);
+  - join the parts;
+  - start llama-server (Qwen takes about 9 s to load, over two calls);
+  - read the setup.
+- A step that fails, such as a slow first read, is simply retried on the next call.
 - Copies are recycled after about 10 idle minutes.
 - While a copy loads:
   - SMS uses a redirect loop.
@@ -199,11 +215,10 @@ The measurements are in [docs/model-selection.md](../../docs/model-selection.md)
 | `tests/twilio-engine.test.cjs` | Engine steps and model switching |
 
 **Checked on Twilio:**
-- the deploy;
+- the deploy, and redeploys keeping added models;
+- `model.sh add` for all three extra models;
+- warm-up from cold and turns for all four models (table above);
 - the playground;
 - JSON and text turns, including the text timeouts that led to the 40-token cap.
 
-**Not yet checked on Twilio:**
-- SMS and calls end to end, including the cold-start loops;
-- `model.sh add` against the real API;
-- whether Qwen2.5 0.5B fits in memory.
+**Not yet checked on Twilio:** SMS and calls end to end, including the cold-start loops.

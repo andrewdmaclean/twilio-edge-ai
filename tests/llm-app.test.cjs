@@ -103,3 +103,13 @@ test('playground edits: run on the live model in the api slot, read in chunks fi
   assert.equal(bad.status,'invalid');assert.match(bad.error,/add the reply/);
   assert.equal((await r.app.getSetup()).preset,'superhero','the live setup is untouched');
 });
+test('warm-up: a failed step is reported, not thrown, so texts and calls just try again; parts follow the model',async()=>{
+  const r=rig();
+  await r.app.warmStep({});assert.equal(r.used.at(-1).parts,3,'Granite: 12 pieces in 3 parts');
+  const server={BASE:'http://model',extraFor:()=>({id_slot:0}),resetWarm(){},use(){},status:()=>({ready:false,next:'warm:main:150',done:4,steps:8,model:'granite-4.0-350m'}),
+    step:async()=>{throw new Error('The operation was aborted due to timeout');}};
+  const failing=createApp({server,sync:{getDoc:async()=>null,setDoc:async()=>'1',addItem:async()=>1}});
+  const res=await failing.warmStep({});
+  assert.equal(res.ready,false);assert.match(res.stepError,/timeout/);assert.equal(res.error,undefined,'not "error": the playground treats that as a failure');
+  assert.equal(require('../services/llm/lib/models.cjs').loadParts('qwen2.5-0.5b'),4);
+});
