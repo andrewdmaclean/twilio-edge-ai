@@ -22,6 +22,7 @@ Model files live in `hf/` (git-ignored). Each script says how to run it at the t
 | [`decision-bench/`](decision-bench) | Do decision models (Julia-1, Laya multilingual, Laya English) beat Granite on the choice and yes/no answers of those tasks? `ensemble.cjs` tries combining models. | Mac, 1 CPU thread |
 | [`tool-bench/`](tool-bench) | Native tool calling (each model's own tool format) for Granite, Qwen2.5 0.5B and Qwen3 0.6B on the tool-routing messages. | Mac, 1 CPU thread |
 | [`twilio-bench/`](twilio-bench/README.md) | The same models inside a real Function, through a temporary Service that is deleted after each run. Run 1: Laya English and Qwen3. Run 2: Julia-1 and Laya multilingual. Run 3: does repacking slow Laya English (no). Run 4: parallel Function copies. | Twilio |
+| [`swarm-render/`](swarm-render/README.md) | **Plan, not started:** text a scene and ~28 Function copies path-trace it at once, one tile each. Its first step, a parallelism probe, is partly answered by twilio-bench run 4. | Twilio |
 
 **Not here any more:** the earlier game demos (Tiny Tanks, The Incredible Machine) and their LoRA fine-tuning were
 retired on 2026-11-02. Git history keeps them.
