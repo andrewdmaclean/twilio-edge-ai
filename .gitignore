@@ -5,6 +5,6 @@ assets/model/
 .env
 .twiliodeployinfo
 .venv/
-.venv-mlx/
 *.server.log
 __pycache__/
+.deploy/

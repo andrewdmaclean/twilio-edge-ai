@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>twilio-llm Playground</title>
+  <link rel="stylesheet" href="/playground.css">
+  <script src="/playground-config.js" defer></script>
+  <script src="/twilio-sync.min.js" defer></script>
+  <script src="/playground.js" defer></script>
+</head>
+<body data-view="chat">
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><b>twilio-llm</b><span class="crumb">Playground</span></div>
+  <label class="start-from">Start from <select id="preset" class="preset"></select></label>
+  <nav class="switch" aria-label="View">
+    <button type="button" data-view="prompt">Prompt</button>
+    <button type="button" data-view="chat">Chat</button>
+    <button type="button" data-view="log">Log<span id="log-dot" class="dot" hidden></span></button>
+  </nav>
+  <div class="bar-right">
+    <span id="status" class="status" role="status">Checking…</span>
+    <span id="phone" class="phone" hidden></span>
+    <button id="code-button" class="btn" type="button">Get code</button>
+    <button id="save" class="btn primary" type="button" disabled title="Texts, calls and the API use the saved setup">Save &amp; go live</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="pane pane-prompt" aria-label="Prompt">
+    <div class="scroll">
+      <div class="model-row">
+        <label class="model"><span class="label">Model, running in a Twilio Function</span><select id="model"></select></label>
+        <label class="mini">Temperature<input id="temperature" type="number" min="0" max="1" step="0.1"></label>
+        <label class="mini" id="max-label">Max reply length<input id="max-tokens" type="number" min="10" max="80" step="5"></label>
+        <p id="model-note" class="hint model-note"></p>
+      </div>
+
+      <section class="block">
+        <div class="block-head"><label class="label" for="system">System prompt</label><span id="system-count" class="count"></span></div>
+        <textarea id="system" class="grow" rows="4" spellcheck="true"></textarea>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><span class="label" id="output-label">Output</span>
+          <div class="seg" role="radiogroup" aria-labelledby="output-label">
+            <button type="button" role="radio" data-mode="text">Text</button>
+            <button type="button" role="radio" data-mode="json">JSON fields</button>
+          </div>
+        </div>
+        <div id="json-settings">
+          <div id="fields" class="fields"></div>
+          <button id="add-field" class="link" type="button">+ Add field</button>
+          <label class="check"><input id="grounded" type="checkbox"><span>Only keep words they actually said</span></label>
+          <p class="hint">A text field the person didn't say becomes null, so the model can't make it up.</p>
+        </div>
+        <p id="text-note" class="hint">The model's text is the reply, as is. Keep it short: about 40 tokens (30 words) fit in one Twilio Function call, so ask for one or two sentences.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><span class="label">Examples</span><button id="add-example" class="link" type="button">+ Add example</button></div>
+        <p class="hint">The model sees these before every message. One or two is plenty.</p>
+        <div id="examples" class="examples"></div>
+      </section>
+
+      <section class="block" id="reply-block">
+        <div class="block-head"><label class="label" for="template">Reply for SMS and calls</label></div>
+        <textarea id="template" class="grow" rows="2"></textarea>
+        <div id="template-fields" class="chips"></div>
+        <p class="hint"><code>{field:upper}</code> <code>{field:title}</code> <code>{field?Fallback}</code> · text in <code>[ ]</code> is dropped when a field in it is empty.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><label class="label" for="greeting">Call greeting</label></div>
+        <textarea id="greeting" class="grow" rows="2"></textarea>
+      </section>
+    </div>
+  </section>
+
+  <section class="pane pane-chat" aria-label="Chat">
+    <div class="pane-head"><span class="label">Chat</span><span id="chat-setup" class="muted small"></span><button id="clear" class="link" type="button">Clear</button></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="run-form" class="composer">
+      <p id="dirty-note" class="dirty" hidden>Unsaved edits: Run tries them here. Texts, calls and the API use the saved version until you Save &amp; go live.</p>
+      <div class="composer-box">
+        <textarea id="input" rows="1" maxlength="300" placeholder="Message the model…" aria-label="Message"></textarea>
+        <button id="run" class="btn primary" type="submit">Run</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="pane pane-log" aria-label="Live log">
+    <div class="pane-head"><span class="label">Live log</span><span id="live" class="live">connecting</span>
+      <select id="filter" class="filter" aria-label="Show">
+        <option value="">All</option><option value="sms">SMS</option><option value="voice">Calls</option><option value="api">API</option><option value="playground">Playground</option>
+      </select>
+    </div>
+    <p class="hint pad">Every model turn from SMS, calls, the API and this page. Kept 24 hours in Sync, without phone numbers or call IDs.</p>
+    <div id="turns" class="turns scroll"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<dialog id="code-dialog">
+  <form method="dialog">
+    <div class="dialog-head"><h2>Use it like the OpenAI API</h2><button class="btn" aria-label="Close">Close</button></div>
+    <p class="hint">Point any OpenAI client at your Function. Leave out the system message to use the live setup.</p>
+    <p class="hint">The API key is not shown here. Set it in your shell first:</p>
+    <pre id="key-setup" class="key-setup"></pre>
+    <div class="seg tabs" role="tablist"><button type="button" role="tab" data-tab="curl">curl</button><button type="button" role="tab" data-tab="python">Python</button><button type="button" role="tab" data-tab="node">Node</button></div>
+    <pre id="code"></pre>
+    <button id="copy" class="btn primary" type="button">Copy</button>
+  </form>
+</dialog>
+
+<dialog id="login">
+  <form id="login-form" method="dialog">
+    <h2>Playground key</h2>
+    <p class="hint">setup.sh prints it (it's "local" on your Mac). It unlocks editing the setup and the live log.</p>
+    <input id="key" type="password" autocomplete="current-password" required aria-label="Playground key">
+    <p id="login-error" class="error" role="alert"></p>
+    <button class="btn primary" type="submit">Open</button>
+  </form>
+</dialog>
+</body>
+</html>

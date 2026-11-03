@@ -126,7 +126,7 @@ async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperatu
   }
   const timings = { promptMs: 0, promptN: 0 };
   for (;;) {
-    if (now() > deadline) return { done: false, text, passes, forcedChars, ...timings, resume: { text, ids: ids.slice(promptLength), passes, forcedChars, hold, draws } };
+    if (now() > deadline) return { done: false, text, passes, forcedChars, promptTokens: promptLength, ...timings, resume: { text, ids: ids.slice(promptLength), passes, forcedChars, hold, draws } };
     // Type the forced text, except its last token when a choice follows: the model writes that one itself, so it
     // can merge it with what comes next (" null", " 42") exactly as in normal generation.
     const f = hold ? '' : forced(rules, stacks);
@@ -157,6 +157,6 @@ async function guidedComplete(post, { prompt, grammar, nPredict = 160, temperatu
     if (isEnd(pick)) break; // end of output
     ids.push(pick.id); text += pick.token; stacks = advance(rules, stacks, pick.token);
   }
-  return { done: true, text, passes, forcedChars, ...timings };
+  return { done: true, text, passes, forcedChars, promptTokens: promptLength, ...timings };
 }
 module.exports = { parseGbnf, advance, complete, forced, guidedComplete, choose };

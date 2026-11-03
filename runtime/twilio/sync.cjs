@@ -16,9 +16,9 @@ function createSync({ accountSid, authToken, serviceSid, fetchImpl = fetch }) {
       if (r.status === 404 && !ifMatch) { const c = await call('POST', '/Documents', { UniqueName: name, Data: JSON.stringify(data) }); return c.status < 300 ? c.body.revision : false; }
       return r.status < 300 ? r.body.revision : false;
     },
-    async addItem(list, data) {
-      let r = await call('POST', `/Lists/${list}/Items`, { Data: JSON.stringify(data), Ttl: '3600' });
-      if (r.status === 404) { await call('POST', '/Lists', { UniqueName: list }); r = await call('POST', `/Lists/${list}/Items`, { Data: JSON.stringify(data), Ttl: '3600' }); }
+    async addItem(list, data, ttl = 3600) {
+      let r = await call('POST', `/Lists/${list}/Items`, { Data: JSON.stringify(data), Ttl: String(ttl) });
+      if (r.status === 404) { await call('POST', '/Lists', { UniqueName: list }); r = await call('POST', `/Lists/${list}/Items`, { Data: JSON.stringify(data), Ttl: String(ttl) }); }
       if (r.status >= 300) throw new Error(`Sync list ${list}: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`);
       return r.body.index;
     },
