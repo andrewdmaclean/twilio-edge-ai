@@ -1,0 +1,10 @@
+node_modules/
+hf/
+assets/needle/
+assets/model/
+.env
+.twiliodeployinfo
+.venv/
+*.server.log
+__pycache__/
+.deploy/
