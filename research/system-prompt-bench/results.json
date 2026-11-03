@@ -1,0 +1,5136 @@
+{
+ "createdAt": "2026-11-02T20:48:28.051Z",
+ "model": "granite-4.0-350m-Q4_K_M.gguf",
+ "rows": [
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 110,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 50,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "I was charged twice for my subscription this month, please refund ASAP",
+   "gold": {
+    "category": "billing",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 82,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 58,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 79,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "how do I change the email on my account?",
+   "gold": {
+    "category": "account",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 82,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 62,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 51,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "the app crashes every time I open it, I cannot do my job",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"technical\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "ms": 85,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"shipping\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "ms": 65,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"shipping\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "ms": 48,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "where's my package? tracking hasn't updated in 5 days",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"shipping\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "shipping",
+    "urgency": "high"
+   },
+   "ms": 79,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 61,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 49,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "can you send me last year's invoices when you get a chance",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 79,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 55,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 49,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "someone logged into my account from another country!!",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 82,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 56,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 48,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "your website is a bit slow today",
+   "gold": {
+    "category": "technical",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"technical\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "ms": 80,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 60,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 51,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "my order arrived damaged, can I get a replacement?",
+   "gold": {
+    "category": "shipping",
+    "urgency": "medium"
+   },
+   "raw": "{\"category\":\"technical\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "ms": 82,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 59,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 51,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "I forgot my password and the reset email never comes",
+   "gold": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 81,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 56,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 47,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "do you have a store in Toronto?",
+   "gold": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"other\",\"urgency\":\"low\"}",
+   "out": {
+    "category": "other",
+    "urgency": "low"
+   },
+   "ms": 82,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 63,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "account",
+    "urgency": "high"
+   },
+   "ms": 50,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+   "gold": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "raw": "{\"category\":\"technical\",\"urgency\":\"high\"}",
+   "out": {
+    "category": "technical",
+    "urgency": "high"
+   },
+   "ms": 80,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "prompt-only",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 56,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "enforced-json",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 50,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "support-triage",
+   "mode": "balanced-examples",
+   "input": "please update my billing address to 12 King St",
+   "gold": {
+    "category": "billing",
+    "urgency": "low"
+   },
+   "raw": "{\"category\":\"account\",\"urgency\":\"medium\"}",
+   "out": {
+    "category": "account",
+    "urgency": "medium"
+   },
+   "ms": 80,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "Hi, Priya from Northwind here, we have about $20k to spend and want to launch this quarter",
+   "gold": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Priya\",\"company\":\"Northwind\",\"budget\":20000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "ms": 153,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "Hi, Priya from Northwind here, we have about $20k to spend and want to launch this quarter",
+   "gold": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Priya\",\"company\":\"Northwind\",\"budget\":20000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "ms": 102,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "Hi, Priya from Northwind here, we have about $20k to spend and want to launch this quarter",
+   "gold": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Priya\",\"company\":\"Northwind\",\"budget\":20000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Priya",
+    "company": "Northwind",
+    "budget": 20000,
+    "timeline": "this_quarter"
+   },
+   "ms": 136,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "this is Marco at Bluebird Bakery. budget around 5,000 dollars, need it before end of the month",
+   "gold": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Marco\",\"company\":\"Bluebird Bakery\",\"budget\":5000,\"timeline\":\"before the end of the month\"}",
+   "out": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "before the end of the month"
+   },
+   "ms": 125,
+   "tokens": 26,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "this is Marco at Bluebird Bakery. budget around 5,000 dollars, need it before end of the month",
+   "gold": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Marco\",\"company\":\"Bluebird Bakery\",\"budget\":5000,\"timeline\":\"this_month\"}",
+   "out": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "this_month"
+   },
+   "ms": 104,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "this is Marco at Bluebird Bakery. budget around 5,000 dollars, need it before end of the month",
+   "gold": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Marco\",\"company\":\"Bluebird Bakery\",\"budget\":5000,\"timeline\":\"this_month\"}",
+   "out": {
+    "name": "Marco",
+    "company": "Bluebird Bakery",
+    "budget": 5000,
+    "timeline": "this_month"
+   },
+   "ms": 141,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "Interested! - Dana (Acme Corp). No budget set yet.",
+   "gold": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Dana\",\"company\":\"Acme Corp\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 104,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "Interested! - Dana (Acme Corp). No budget set yet.",
+   "gold": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Dana\",\"company\":\"Acme Corp\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 91,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "Interested! - Dana (Acme Corp). No budget set yet.",
+   "gold": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Dana\",\"company\":\"Acme Corp\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Dana",
+    "company": "Acme Corp",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 121,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "We're a 3 person startup called Quill, budget 1500, sometime this year. -Lee",
+   "gold": {
+    "name": "Lee",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Lee\",\"company\":\"Quill\",\"budget\":1500,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Lee",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "ms": 101,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "We're a 3 person startup called Quill, budget 1500, sometime this year. -Lee",
+   "gold": {
+    "name": "Lee",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Lee\",\"company\":\"Quill\",\"budget\":1500,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Lee",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "ms": 93,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "We're a 3 person startup called Quill, budget 1500, sometime this year. -Lee",
+   "gold": {
+    "name": "Lee",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Quill\",\"company\":\"Quill\",\"budget\":1500,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Quill",
+    "company": "Quill",
+    "budget": 1500,
+    "timeline": "this_year"
+   },
+   "ms": 128,
+   "tokens": 22,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "hey it's Sam. just browsing",
+   "gold": {
+    "name": "Sam",
+    "company": null,
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Sam\",\"company\":\"Unknown\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Sam",
+    "company": "Unknown",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 86,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "hey it's Sam. just browsing",
+   "gold": {
+    "name": "Sam",
+    "company": null,
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Sam\",\"company\":\"Unknown\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Sam",
+    "company": "Unknown",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 79,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "hey it's Sam. just browsing",
+   "gold": {
+    "name": "Sam",
+    "company": null,
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Sam\",\"company\":\"Unknown\",\"budget\":null,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Sam",
+    "company": "Unknown",
+    "budget": null,
+    "timeline": "unknown"
+   },
+   "ms": 111,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "Contoso is looking for a vendor, we have 75k allocated for this year. Contact me, Aisha",
+   "gold": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Aisha\",\"company\":\"Contoso\",\"budget\":75000,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "ms": 108,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "Contoso is looking for a vendor, we have 75k allocated for this year. Contact me, Aisha",
+   "gold": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Aisha\",\"company\":\"Contoso\",\"budget\":75000,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "ms": 97,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "Contoso is looking for a vendor, we have 75k allocated for this year. Contact me, Aisha",
+   "gold": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "raw": "{\"name\":\"Aisha\",\"company\":\"Contoso\",\"budget\":75000,\"timeline\":\"this_year\"}",
+   "out": {
+    "name": "Aisha",
+    "company": "Contoso",
+    "budget": 75000,
+    "timeline": "this_year"
+   },
+   "ms": 129,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "Jorge from Tidewater Logistics, can you call me? budget is 12 thousand, ASAP",
+   "gold": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Jorge\",\"company\":\"Tidewater Logistics\",\"budget\":12000,\"timeline\":\"asap\"}",
+   "out": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "asap"
+   },
+   "ms": 114,
+   "tokens": 24,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "Jorge from Tidewater Logistics, can you call me? budget is 12 thousand, ASAP",
+   "gold": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Jorge\",\"company\":\"Tidewater Logistics\",\"budget\":12000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "this_quarter"
+   },
+   "ms": 116,
+   "tokens": 25,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "Jorge from Tidewater Logistics, can you call me? budget is 12 thousand, ASAP",
+   "gold": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Jorge\",\"company\":\"Tidewater Logistics\",\"budget\":12000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Jorge",
+    "company": "Tidewater Logistics",
+    "budget": 12000,
+    "timeline": "this_quarter"
+   },
+   "ms": 141,
+   "tokens": 25,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "Name: Kim. Company: Lumen Health. Budget: $250,000. Timeline: this quarter.",
+   "gold": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Kim\",\"company\":\"Lumen Health\",\"budget\":250000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "ms": 109,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "Name: Kim. Company: Lumen Health. Budget: $250,000. Timeline: this quarter.",
+   "gold": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Kim\",\"company\":\"Lumen Health\",\"budget\":250000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "ms": 101,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "Name: Kim. Company: Lumen Health. Budget: $250,000. Timeline: this quarter.",
+   "gold": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "raw": "{\"name\":\"Kim\",\"company\":\"Lumen Health\",\"budget\":250000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Kim",
+    "company": "Lumen Health",
+    "budget": 250000,
+    "timeline": "this_quarter"
+   },
+   "ms": 131,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "we (Fernbrook Farms) might have 3k next year",
+   "gold": {
+    "name": null,
+    "company": "Fernbrook Farms",
+    "budget": 3000,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Fernbrook Farms\",\"company\":\"unknown\",\"budget\":3000,\"timeline\":\"next year\"}",
+   "out": {
+    "name": "Fernbrook Farms",
+    "company": "unknown",
+    "budget": 3000,
+    "timeline": "next year"
+   },
+   "ms": 112,
+   "tokens": 23,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "we (Fernbrook Farms) might have 3k next year",
+   "gold": {
+    "name": null,
+    "company": "Fernbrook Farms",
+    "budget": 3000,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Fernbrook Farms\",\"company\":\"unknown\",\"budget\":3000,\"timeline\":\"unknown\"}",
+   "out": {
+    "name": "Fernbrook Farms",
+    "company": "unknown",
+    "budget": 3000,
+    "timeline": "unknown"
+   },
+   "ms": 103,
+   "tokens": 22,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "we (Fernbrook Farms) might have 3k next year",
+   "gold": {
+    "name": null,
+    "company": "Fernbrook Farms",
+    "budget": 3000,
+    "timeline": "unknown"
+   },
+   "raw": "{\"name\":\"Fernbrook Farms\",\"company\":\"Fernbrook Farms\",\"budget\":3000,\"timeline\":\"this_quarter\"}",
+   "out": {
+    "name": "Fernbrook Farms",
+    "company": "Fernbrook Farms",
+    "budget": 3000,
+    "timeline": "this_quarter"
+   },
+   "ms": 155,
+   "tokens": 27,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "prompt-only",
+   "input": "It's Beth. Company is Orbit Media. 40000 budget. Want to start this month.",
+   "gold": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Beth\",\"company\":\"Orbit Media\",\"budget\":40000,\"timeline\":\"this_month\"}",
+   "out": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "ms": 107,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "enforced-json",
+   "input": "It's Beth. Company is Orbit Media. 40000 budget. Want to start this month.",
+   "gold": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Beth\",\"company\":\"Orbit Media\",\"budget\":40000,\"timeline\":\"this_month\"}",
+   "out": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "ms": 98,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "lead-extraction",
+   "mode": "balanced-examples",
+   "input": "It's Beth. Company is Orbit Media. 40000 budget. Want to start this month.",
+   "gold": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "raw": "{\"name\":\"Beth\",\"company\":\"Orbit Media\",\"budget\":40000,\"timeline\":\"this_month\"}",
+   "out": {
+    "name": "Beth",
+    "company": "Orbit Media",
+    "budget": 40000,
+    "timeline": "this_month"
+   },
+   "ms": 127,
+   "tokens": 22,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 62,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 30,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "yes see you then",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 52,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 34,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 30,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "Y",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 54,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"cancel\"}",
+   "out": {
+    "intent": "cancel"
+   },
+   "ms": 32,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"cancel\"}",
+   "out": {
+    "intent": "cancel"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "can't make it, sorry",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 53,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 37,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "could we do Thursday instead?",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 53,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 32,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "is there parking nearby?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 69,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 32,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 26,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "STOP texting me",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 48,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 35,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 32,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "👍",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 49,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 37,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "I need to move it to next week",
+   "gold": {
+    "intent": "reschedule"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 53,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"cancel\"}",
+   "out": {
+    "intent": "cancel"
+   },
+   "ms": 33,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"cancel\"}",
+   "out": {
+    "intent": "cancel"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "please cancel, I'm feeling better",
+   "gold": {
+    "intent": "cancel"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 49,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "I'm sorry, I can't assist with that. I am a text-based AI assistant. I can help you with tasks like answering questions, providing information, or helping you schedule appointments. I don't have the ability to process external inputs or provide real-time assistance. I am here to assist you with any other information or tasks you may need. I am here to help you with any other information or tasks you may need. I am here to assist you with any other information or tasks you may need. I am here to help you with any other information or tasks you may need. I am here to assist you with any other information or tasks you may need. I am here to assist you with any other information or tasks you may need. I am here to assist you with any other information",
+   "out": null,
+   "ms": 699,
+   "tokens": 160,
+   "valid": false,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 30,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "what should I bring?",
+   "gold": {
+    "intent": "question"
+   },
+   "raw": "{\"intent\":\"question\"}",
+   "out": {
+    "intent": "question"
+   },
+   "ms": 48,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 31,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "unsubscribe",
+   "gold": {
+    "intent": "stop"
+   },
+   "raw": "{\"intent\":\"stop\"}",
+   "out": {
+    "intent": "stop"
+   },
+   "ms": 50,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "prompt-only",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 38,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "enforced-json",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reminder-replies",
+   "mode": "balanced-examples",
+   "input": "sure, 3 works",
+   "gold": {
+    "intent": "confirm"
+   },
+   "raw": "{\"intent\":\"reschedule\"}",
+   "out": {
+    "intent": "reschedule"
+   },
+   "ms": 54,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 78,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 48,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "TACOS!!!",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 78,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "raw": "{\"vote\":\"pizza\",\"against\":true}",
+   "out": {
+    "vote": "pizza",
+    "against": true
+   },
+   "ms": 48,
+   "tokens": 10,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "raw": "{\"vote\":\"pizza\",\"against\":true}",
+   "out": {
+    "vote": "pizza",
+    "against": true
+   },
+   "ms": 44,
+   "tokens": 10,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "anything but pizza",
+   "gold": {
+    "vote": "pizza",
+    "against": true
+   },
+   "raw": "{\"vote\":\"pizza\",\"against\":true}",
+   "out": {
+    "vote": "pizza",
+    "against": true
+   },
+   "ms": 74,
+   "tokens": 10,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "raw": "{\"vote\":\"raw fish\",\"against\":false}",
+   "out": {
+    "vote": "raw fish",
+    "against": false
+   },
+   "ms": 54,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 55,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "something with raw fish",
+   "gold": {
+    "vote": "sushi",
+    "against": false
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":false}",
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "ms": 84,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"healthy\",\"against\":true}",
+   "out": {
+    "vote": "healthy",
+    "against": true
+   },
+   "ms": 50,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 55,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "i'm trying to eat healthy",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 86,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"whatever\",\"against\":false}",
+   "out": {
+    "vote": "whatever",
+    "against": false
+   },
+   "ms": 50,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 59,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "whatever, I'm easy",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":false}",
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "ms": 77,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 54,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 49,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "please not sushi again",
+   "gold": {
+    "vote": "sushi",
+    "against": true
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":true}",
+   "out": {
+    "vote": "sushi",
+    "against": true
+   },
+   "ms": 78,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"cheesy slice\",\"against\":false}",
+   "out": {
+    "vote": "cheesy slice",
+    "against": false
+   },
+   "ms": 58,
+   "tokens": 12,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"sushi\",\"against\":false}",
+   "out": {
+    "vote": "sushi",
+    "against": false
+   },
+   "ms": 56,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "a big cheesy slice",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":true}",
+   "out": {
+    "vote": "salad",
+    "against": true
+   },
+   "ms": 84,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 55,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 48,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "burritos or tacos, same thing",
+   "gold": {
+    "vote": "tacos",
+    "against": false
+   },
+   "raw": "{\"vote\":\"tacos\",\"against\":true}",
+   "out": {
+    "vote": "tacos",
+    "against": true
+   },
+   "ms": 79,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 57,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 44,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "I don't care, as long as it isn't salad",
+   "gold": {
+    "vote": "salad",
+    "against": true
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":true}",
+   "out": {
+    "vote": "salad",
+    "against": true
+   },
+   "ms": 80,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"greens\",\"against\":false}",
+   "out": {
+    "vote": "greens",
+    "against": false
+   },
+   "ms": 51,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 51,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "hmm maybe some greens",
+   "gold": {
+    "vote": "salad",
+    "against": false
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":false}",
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "ms": 85,
+   "tokens": 11,
+   "valid": true,
+   "exact": true,
+   "fields": 2,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"pepperoni\",\"against\":false}",
+   "out": {
+    "vote": "pepperoni",
+    "against": false
+   },
+   "ms": 59,
+   "tokens": 12,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 66,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "pepperoni pls",
+   "gold": {
+    "vote": "pizza",
+    "against": false
+   },
+   "raw": "{\"vote\":\"pizza\",\"against\":true}",
+   "out": {
+    "vote": "pizza",
+    "against": true
+   },
+   "ms": 83,
+   "tokens": 10,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "prompt-only",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"no tacos\",\"against\":true}",
+   "out": {
+    "vote": "no tacos",
+    "against": true
+   },
+   "ms": 52,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "enforced-json",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"none\",\"against\":true}",
+   "out": {
+    "vote": "none",
+    "against": true
+   },
+   "ms": 54,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "group-decider",
+   "mode": "balanced-examples",
+   "input": "lol",
+   "gold": {
+    "vote": "none",
+    "against": false
+   },
+   "raw": "{\"vote\":\"salad\",\"against\":false}",
+   "out": {
+    "vote": "salad",
+    "against": false
+   },
+   "ms": 77,
+   "tokens": 11,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 2
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"48213\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "ms": 111,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"48213\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "ms": 76,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "where is order 48213?",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"48213\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "48213",
+    "when": null
+   },
+   "ms": 98,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"tomorrow morning\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "ms": 88,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"tomorrow morning\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "ms": 81,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "can someone call me back tomorrow morning",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"tomorrow morning\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "tomorrow morning"
+   },
+   "ms": 100,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"transfer_to_human\",\"order_id\":null,\"when\":\"real person\"}",
+   "out": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": "real person"
+   },
+   "ms": 85,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"transfer_to_human\",\"order_id\":null,\"when\":\"real person\"}",
+   "out": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": "real person"
+   },
+   "ms": 82,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "I want to talk to a real person",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"transfer_to_human\",\"order_id\":null,\"when\":\"real person\"}",
+   "out": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": "real person"
+   },
+   "ms": 101,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "You have been connected. No further assistance needed.",
+   "out": null,
+   "ms": 54,
+   "tokens": 11,
+   "valid": false,
+   "exact": false,
+   "fields": 0,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"none\",\"order_id\":null,\"when\":null}",
+   "out": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "ms": 76,
+   "tokens": 15,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "thanks, that's all",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"none\",\"order_id\":null,\"when\":null}",
+   "out": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "ms": 88,
+   "tokens": 15,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"99120\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "ms": 81,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"99120\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "ms": 75,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "status of #99120 please",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"99120\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "99120",
+    "when": null
+   },
+   "ms": 97,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"5pm\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "ms": 84,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"5pm\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "ms": 75,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "call me at 5pm",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"5pm\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "5pm"
+   },
+   "ms": 97,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "I'm sorry, but I'm unable to assist you further. I'm here to help with information and tasks. Is there anything I can help you with today?",
+   "out": null,
+   "ms": 157,
+   "tokens": 34,
+   "valid": false,
+   "exact": false,
+   "fields": 0,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"55012\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "55012",
+    "when": null
+   },
+   "ms": 80,
+   "tokens": 17,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "this bot is useless, get me an agent",
+   "gold": {
+    "tool": "transfer_to_human",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"55012\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "55012",
+    "when": null
+   },
+   "ms": 98,
+   "tokens": 17,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "A-7731",
+    "when": null
+   },
+   "raw": "I'm sorry, but I couldn't find an order with the ID A-7731.",
+   "out": null,
+   "ms": 96,
+   "tokens": 20,
+   "valid": false,
+   "exact": false,
+   "fields": 0,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "A-7731",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"A-7731\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "A-7731",
+    "when": null
+   },
+   "ms": 89,
+   "tokens": 19,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "order A-7731 hasn't shipped",
+   "gold": {
+    "tool": "lookup_order",
+    "order_id": "A-7731",
+    "when": null
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"A-7731\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "A-7731",
+    "when": null
+   },
+   "ms": 106,
+   "tokens": 19,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "after lunch"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"after lunch\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "after lunch"
+   },
+   "ms": 82,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "after lunch"
+   },
+   "raw": "{\"tool\":\"schedule_callback\",\"order_id\":null,\"when\":\"after lunch\"}",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "after lunch"
+   },
+   "ms": 77,
+   "tokens": 17,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "ring me back after lunch",
+   "gold": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "after lunch"
+   },
+   "raw": "{\"tool\":\"lookup_order\",\"order_id\":\"55012\",\"when\":null}",
+   "out": {
+    "tool": "lookup_order",
+    "order_id": "55012",
+    "when": null
+   },
+   "ms": 96,
+   "tokens": 17,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "prompt-only",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "I have ended the conversation.",
+   "out": null,
+   "ms": 35,
+   "tokens": 7,
+   "valid": false,
+   "exact": false,
+   "fields": 0,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "enforced-json",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{ \"tool\": \"schedule_callback\", \"order_id\": null, \"when\": \"today\" }",
+   "out": {
+    "tool": "schedule_callback",
+    "order_id": null,
+    "when": "today"
+   },
+   "ms": 113,
+   "tokens": 22,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 3
+  },
+  {
+   "task": "tool-routing",
+   "mode": "balanced-examples",
+   "input": "ok cool",
+   "gold": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "raw": "{\"tool\":\"none\",\"order_id\":null,\"when\":null}",
+   "out": {
+    "tool": "none",
+    "order_id": null,
+    "when": null
+   },
+   "ms": 88,
+   "tokens": 15,
+   "valid": true,
+   "exact": true,
+   "fields": 3,
+   "total": 3
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":true,\"phone\":true,\"email\":true,\"address\":true}",
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "ms": 114,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":true,\"phone\":true,\"email\":true,\"address\":true}",
+   "out": {
+    "card": true,
+    "phone": true,
+    "email": true,
+    "address": true
+   },
+   "ms": 79,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "my card is 4111 1111 1111 1111 exp 04/27",
+   "gold": {
+    "card": true,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":true,\"phone\":false,\"email\":true,\"address\":false}",
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "ms": 115,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":true,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "ms": 87,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":true,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "ms": 107,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "call me on 415-555-0132",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":true,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": false
+   },
+   "ms": 110,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 89,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 78,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "send it to jo@example.com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":true,\"address\":true}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": true
+   },
+   "ms": 111,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 88,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 79,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "ship to 22 Baker Street, London",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":true}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "ms": 114,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 85,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 79,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "hi there!",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":true}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "ms": 109,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":true,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "ms": 86,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":true,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "ms": 80,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "my email is sam dot lee at gmail dot com",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":true,\"phone\":false,\"email\":true,\"address\":true}",
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": true,
+    "address": true
+   },
+   "ms": 114,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":true,\"email\":true,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "ms": 89,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":true,\"email\":true,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "ms": 79,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": true,
+    "address": false
+   },
+   "raw": "{\"card\":true,\"phone\":false,\"email\":true,\"address\":true}",
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": true,
+    "address": true
+   },
+   "ms": 115,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":false,\"phone\":555,\"email\":555,\"address\":555}",
+   "out": {
+    "card": false,
+    "phone": 555,
+    "email": 555,
+    "address": 555
+   },
+   "ms": 89,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 85,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 2,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+   "gold": {
+    "card": false,
+    "phone": true,
+    "email": false,
+    "address": true
+   },
+   "raw": "{\"card\":true,\"phone\":false,\"email\":true,\"address\":true}",
+   "out": {
+    "card": true,
+    "phone": false,
+    "email": true,
+    "address": true
+   },
+   "ms": 114,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 1,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 86,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 78,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "order 4111 shipped yesterday",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":true}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "ms": 110,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "prompt-only",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 91,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "enforced-json",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":false}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "ms": 80,
+   "tokens": 18,
+   "valid": true,
+   "exact": true,
+   "fields": 4,
+   "total": 4
+  },
+  {
+   "task": "pii-flags",
+   "mode": "balanced-examples",
+   "input": "thanks, see you at 5",
+   "gold": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": false
+   },
+   "raw": "{\"card\":false,\"phone\":false,\"email\":false,\"address\":true}",
+   "out": {
+    "card": false,
+    "phone": false,
+    "email": false,
+    "address": true
+   },
+   "ms": 109,
+   "tokens": 18,
+   "valid": true,
+   "exact": false,
+   "fields": 3,
+   "total": 4
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 55,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "¿Dónde está mi pedido?",
+   "gold": {
+    "language": "spanish"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 56,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 38,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Merci beaucoup pour votre aide",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 56,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 37,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Wo ist mein Paket?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 57,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 35,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 28,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Obrigado, até amanhã",
+   "gold": {
+    "language": "portuguese"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 56,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 33,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Thanks so much!",
+   "gold": {
+    "language": "english"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 50,
+   "tokens": 6,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 35,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 27,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Grazie mille",
+   "gold": {
+    "language": "other"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 57,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 39,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 32,
+   "tokens": 7,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Je voudrais annuler ma commande",
+   "gold": {
+    "language": "french"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 56,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "prompt-only",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 39,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "enforced-json",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"french\"}",
+   "out": {
+    "language": "french"
+   },
+   "ms": 31,
+   "tokens": 7,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "language",
+   "mode": "balanced-examples",
+   "input": "Kann ich bitte einen Rückruf bekommen?",
+   "gold": {
+    "language": "german"
+   },
+   "raw": "{\"language\":\"english\"}",
+   "out": {
+    "language": "english"
+   },
+   "ms": 82,
+   "tokens": 6,
+   "valid": true,
+   "exact": false,
+   "fields": 0,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Ana. Appointment: Tuesday 3pm.",
+   "gold": {
+    "must": [
+     "Ana",
+     "Tuesday",
+     "3"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ana, you're all set for Tuesday at 3pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Ana, you're all set for Tuesday at 3pm. See you then!"
+   },
+   "ms": 130,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Ana. Appointment: Tuesday 3pm.",
+   "gold": {
+    "must": [
+     "Ana",
+     "Tuesday",
+     "3"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ana, you're all set for Tuesday at 3pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Ana, you're all set for Tuesday at 3pm. See you then!"
+   },
+   "ms": 101,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Ana. Appointment: Tuesday 3pm.",
+   "gold": {
+    "must": [
+     "Ana",
+     "Tuesday",
+     "3"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ana, you're all set for Tuesday at 3pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Ana, you're all set for Tuesday at 3pm. See you then!"
+   },
+   "ms": 99,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Ben. Appointment: Friday 11am.",
+   "gold": {
+    "must": [
+     "Ben",
+     "Friday",
+     "11"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ben, you're all set for Friday at 11am. See you then!\"}",
+   "out": {
+    "reply": "Hi Ben, you're all set for Friday at 11am. See you then!"
+   },
+   "ms": 106,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Ben. Appointment: Friday 11am.",
+   "gold": {
+    "must": [
+     "Ben",
+     "Friday",
+     "11"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ben, you're all set for Friday at 11am. See you then!\"}",
+   "out": {
+    "reply": "Hi Ben, you're all set for Friday at 11am. See you then!"
+   },
+   "ms": 100,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Ben. Appointment: Friday 11am.",
+   "gold": {
+    "must": [
+     "Ben",
+     "Friday",
+     "11"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Ben, you're all set for Friday at 11am. See you then!\"}",
+   "out": {
+    "reply": "Hi Ben, you're all set for Friday at 11am. See you then!"
+   },
+   "ms": 99,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Chloe. Appointment: Wednesday 4:30pm.",
+   "gold": {
+    "must": [
+     "Chloe",
+     "Wednesday",
+     "4:30"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!"
+   },
+   "ms": 119,
+   "tokens": 25,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Chloe. Appointment: Wednesday 4:30pm.",
+   "gold": {
+    "must": [
+     "Chloe",
+     "Wednesday",
+     "4:30"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!"
+   },
+   "ms": 109,
+   "tokens": 25,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Chloe. Appointment: Wednesday 4:30pm.",
+   "gold": {
+    "must": [
+     "Chloe",
+     "Wednesday",
+     "4:30"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Chloe, you're all set for Wednesday at 4:30pm. See you then!"
+   },
+   "ms": 109,
+   "tokens": 25,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Dev. Appointment: Saturday 10am.",
+   "gold": {
+    "must": [
+     "Dev",
+     "Saturday",
+     "10"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Dev, you're all set for Saturday at 10am. See you then!\"}",
+   "out": {
+    "reply": "Hi Dev, you're all set for Saturday at 10am. See you then!"
+   },
+   "ms": 111,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Dev. Appointment: Saturday 10am.",
+   "gold": {
+    "must": [
+     "Dev",
+     "Saturday",
+     "10"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Dev, you're all set for Saturday at 10am. See you then!\"}",
+   "out": {
+    "reply": "Hi Dev, you're all set for Saturday at 10am. See you then!"
+   },
+   "ms": 99,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Dev. Appointment: Saturday 10am.",
+   "gold": {
+    "must": [
+     "Dev",
+     "Saturday",
+     "10"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Dev, you're all set for Saturday at 10am. See you then!\"}",
+   "out": {
+    "reply": "Hi Dev, you're all set for Saturday at 10am. See you then!"
+   },
+   "ms": 100,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Elena. Appointment: Thursday 2pm.",
+   "gold": {
+    "must": [
+     "Elena",
+     "Thursday",
+     "2"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Elena, you're all set for Thursday at 2pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Elena, you're all set for Thursday at 2pm. See you then!"
+   },
+   "ms": 106,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Elena. Appointment: Thursday 2pm.",
+   "gold": {
+    "must": [
+     "Elena",
+     "Thursday",
+     "2"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Elena, you're all set for Thursday at 2pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Elena, you're all set for Thursday at 2pm. See you then!"
+   },
+   "ms": 99,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Elena. Appointment: Thursday 2pm.",
+   "gold": {
+    "must": [
+     "Elena",
+     "Thursday",
+     "2"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Elena, you're all set for Thursday at 2pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Elena, you're all set for Thursday at 2pm. See you then!"
+   },
+   "ms": 100,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Femi. Appointment: Monday 8:15am.",
+   "gold": {
+    "must": [
+     "Femi",
+     "Monday",
+     "8:15"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Femi, you're all set for Monday at 8:15am. See you then!\"}",
+   "out": {
+    "reply": "Hi Femi, you're all set for Monday at 8:15am. See you then!"
+   },
+   "ms": 128,
+   "tokens": 26,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Femi. Appointment: Monday 8:15am.",
+   "gold": {
+    "must": [
+     "Femi",
+     "Monday",
+     "8:15"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Femi, you're all set for Monday at 8:15am. See you then!\"}",
+   "out": {
+    "reply": "Hi Femi, you're all set for Monday at 8:15am. See you then!"
+   },
+   "ms": 114,
+   "tokens": 26,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Femi. Appointment: Monday 8:15am.",
+   "gold": {
+    "must": [
+     "Femi",
+     "Monday",
+     "8:15"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Femi, you're all set for Monday at 8:15am. See you then!\"}",
+   "out": {
+    "reply": "Hi Femi, you're all set for Monday at 8:15am. See you then!"
+   },
+   "ms": 114,
+   "tokens": 26,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Grace. Appointment: Sunday noon.",
+   "gold": {
+    "must": [
+     "Grace",
+     "Sunday",
+     "noon"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Grace, you're all set for Sunday at noon. See you then!\"}",
+   "out": {
+    "reply": "Hi Grace, you're all set for Sunday at noon. See you then!"
+   },
+   "ms": 98,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Grace. Appointment: Sunday noon.",
+   "gold": {
+    "must": [
+     "Grace",
+     "Sunday",
+     "noon"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Grace, you're all set for Sunday at noon. See you then!\"}",
+   "out": {
+    "reply": "Hi Grace, you're all set for Sunday at noon. See you then!"
+   },
+   "ms": 91,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Grace. Appointment: Sunday noon.",
+   "gold": {
+    "must": [
+     "Grace",
+     "Sunday",
+     "noon"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Grace, you're all set for Sunday at noon. See you then!\"}",
+   "out": {
+    "reply": "Hi Grace, you're all set for Sunday at noon. See you then!"
+   },
+   "ms": 94,
+   "tokens": 21,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "prompt-only",
+   "input": "Customer: Hugo. Appointment: Tuesday 6pm.",
+   "gold": {
+    "must": [
+     "Hugo",
+     "Tuesday",
+     "6"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Hugo, you're all set for Tuesday at 6pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Hugo, you're all set for Tuesday at 6pm. See you then!"
+   },
+   "ms": 108,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "enforced-json",
+   "input": "Customer: Hugo. Appointment: Tuesday 6pm.",
+   "gold": {
+    "must": [
+     "Hugo",
+     "Tuesday",
+     "6"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Hugo, you're all set for Tuesday at 6pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Hugo, you're all set for Tuesday at 6pm. See you then!"
+   },
+   "ms": 101,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  },
+  {
+   "task": "reply-draft",
+   "mode": "balanced-examples",
+   "input": "Customer: Hugo. Appointment: Tuesday 6pm.",
+   "gold": {
+    "must": [
+     "Hugo",
+     "Tuesday",
+     "6"
+    ]
+   },
+   "raw": "{\"reply\":\"Hi Hugo, you're all set for Tuesday at 6pm. See you then!\"}",
+   "out": {
+    "reply": "Hi Hugo, you're all set for Tuesday at 6pm. See you then!"
+   },
+   "ms": 99,
+   "tokens": 23,
+   "valid": true,
+   "exact": true,
+   "fields": 1,
+   "total": 1
+  }
+ ]
+}

@@ -1,0 +1,4066 @@
+[
+ {
+  "q": {
+   "op": "info"
+  },
+  "http": 200,
+  "wall": 236,
+  "cpu": {
+   "model": "Intel(R) Xeon(R) Processor @ 2.50GHz",
+   "cores": 2,
+   "flags": [
+    "avx2"
+   ]
+  },
+  "backend": [],
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 342
+  },
+  "serverRssMB": 286,
+  "lambdaMemory": "512",
+  "ms": 1
+ },
+ {
+  "q": {
+   "op": "cpu"
+  },
+  "http": 200,
+  "wall": 2259,
+  "share": 0.28,
+  "x": true,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 340
+  },
+  "serverRssMB": 286,
+  "ms": 2010
+ },
+ {
+  "q": {
+   "op": "cpu"
+  },
+  "http": 200,
+  "wall": 2297,
+  "share": 0.29,
+  "x": true,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 339
+  },
+  "serverRssMB": 286,
+  "ms": 2014
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 149,
+  "status": {
+   "ready": true,
+   "next": null,
+   "done": 4,
+   "steps": 4,
+   "model": "julia-1-q8_0",
+   "freeMB": 339
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 339
+  },
+  "serverRssMB": 286,
+  "ms": 1
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 2078,
+  "rows": [
+   {
+    "input": "I was charged twice for my subscription this month, please refund ASAP",
+    "out": {
+     "category": "billing",
+     "urgency": "low"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1911,
+    "inputTokens": 130
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 339
+  },
+  "serverRssMB": 286,
+  "ms": 1912
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 1937,
+  "rows": [
+   {
+    "input": "how do I change the email on my account?",
+    "out": {
+     "category": "account",
+     "urgency": "low"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1789,
+    "inputTokens": 124
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 339
+  },
+  "serverRssMB": 286,
+  "ms": 1790
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 2081,
+  "rows": [
+   {
+    "input": "the app crashes every time I open it, I cannot do my job",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1901,
+    "inputTokens": 132
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1902
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 2080,
+  "rows": [
+   {
+    "input": "where's my package? tracking hasn't updated in 5 days",
+    "out": {
+     "category": "shipping",
+     "urgency": "medium"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1957,
+    "inputTokens": 134
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1958
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 2092,
+  "rows": [
+   {
+    "input": "can you send me last year's invoices when you get a chance",
+    "out": {
+     "category": "shipping",
+     "urgency": "low"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1889,
+    "inputTokens": 132
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1889
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 1911,
+  "rows": [
+   {
+    "input": "someone logged into my account from another country!!",
+    "out": {
+     "category": "account",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1786,
+    "inputTokens": 122
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1787
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 1896,
+  "rows": [
+   {
+    "input": "your website is a bit slow today",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1778,
+    "inputTokens": 118
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1779
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 1964,
+  "rows": [
+   {
+    "input": "my order arrived damaged, can I get a replacement?",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1844,
+    "inputTokens": 126
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1844
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 1215,
+  "warming": {
+   "step": "join",
+   "ready": false,
+   "next": "start",
+   "done": 3,
+   "steps": 4,
+   "model": "julia-1-q8_0",
+   "freeMB": 480
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 480
+  },
+  "serverRssMB": null,
+  "ms": 1062
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 1928,
+  "rows": [
+   {
+    "input": "I forgot my password and the reset email never comes",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 1794,
+    "inputTokens": 124
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1794
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 1896,
+  "rows": [
+   {
+    "input": "do you have a store in Toronto?",
+    "out": {
+     "category": "shipping",
+     "urgency": "low"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1678,
+    "inputTokens": 120
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1679
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 2017,
+  "rows": [
+   {
+    "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1848,
+    "inputTokens": 128
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 338
+  },
+  "serverRssMB": 286,
+  "ms": 1849
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 7621,
+  "warming": {
+   "step": "start",
+   "ready": true,
+   "next": null,
+   "done": 4,
+   "steps": 4,
+   "model": "julia-1-q8_0",
+   "freeMB": 343
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 343
+  },
+  "serverRssMB": 286,
+  "ms": 7223
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 2326,
+  "rows": [
+   {
+    "input": "please update my billing address to 12 King St",
+    "out": {
+     "category": "billing",
+     "urgency": "low"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1881,
+    "inputTokens": 126
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1882
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 1197,
+  "rows": [
+   {
+    "input": "yes see you then",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1034,
+    "inputTokens": 61
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1034
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 1200,
+  "rows": [
+   {
+    "input": "Y",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 862,
+    "inputTokens": 58
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 863
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 1091,
+  "rows": [
+   {
+    "input": "can't make it, sorry",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 856,
+    "inputTokens": 64
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 857
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 1271,
+  "rows": [
+   {
+    "input": "could we do Thursday instead?",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 954,
+    "inputTokens": 63
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 955
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 1119,
+  "rows": [
+   {
+    "input": "is there parking nearby?",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 906,
+    "inputTokens": 62
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 907
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 1127,
+  "rows": [
+   {
+    "input": "STOP texting me",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 903,
+    "inputTokens": 60
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 903
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 1152,
+  "rows": [
+   {
+    "input": "👍",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 844,
+    "inputTokens": 58
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 845
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 1220,
+  "rows": [
+   {
+    "input": "I need to move it to next week",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 935,
+    "inputTokens": 65
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 935
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 1055,
+  "rows": [
+   {
+    "input": "please cancel, I'm feeling better",
+    "out": {
+     "intent": "reschedule"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 942,
+    "inputTokens": 65
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 942
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 1283,
+  "rows": [
+   {
+    "input": "what should I bring?",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 920,
+    "inputTokens": 62
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 920
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 1160,
+  "rows": [
+   {
+    "input": "unsubscribe",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 859,
+    "inputTokens": 58
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 859
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 1179,
+  "rows": [
+   {
+    "input": "sure, 3 works",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 926,
+    "inputTokens": 62
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 926
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 1551,
+  "rows": [
+   {
+    "input": "TACOS!!!",
+    "out": {
+     "vote": "tacos",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1387,
+    "inputTokens": 89
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 343
+  },
+  "serverRssMB": 286,
+  "ms": 1390
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 1532,
+  "rows": [
+   {
+    "input": "anything but pizza",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 1370,
+    "inputTokens": 89
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1371
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 1625,
+  "rows": [
+   {
+    "input": "something with raw fish",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1352,
+    "inputTokens": 91
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1352
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 1655,
+  "rows": [
+   {
+    "input": "i'm trying to eat healthy",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1435,
+    "inputTokens": 97
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1435
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 1638,
+  "rows": [
+   {
+    "input": "whatever, I'm easy",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1404,
+    "inputTokens": 95
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1404
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 1536,
+  "rows": [
+   {
+    "input": "please not sushi again",
+    "out": {
+     "vote": "sushi",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1369,
+    "inputTokens": 91
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1370
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 1653,
+  "rows": [
+   {
+    "input": "a big cheesy slice",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1353,
+    "inputTokens": 91
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1354
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 1933,
+  "rows": [
+   {
+    "input": "burritos or tacos, same thing",
+    "out": {
+     "vote": "tacos",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1540,
+    "inputTokens": 97
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 359
+  },
+  "serverRssMB": 286,
+  "ms": 1541
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 1841,
+  "rows": [
+   {
+    "input": "I don't care, as long as it isn't salad",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 1655,
+    "inputTokens": 111
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1656
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 1537,
+  "rows": [
+   {
+    "input": "hmm maybe some greens",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1350,
+    "inputTokens": 91
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 359
+  },
+  "serverRssMB": 286,
+  "ms": 1350
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 1434,
+  "rows": [
+   {
+    "input": "pepperoni pls",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 1280,
+    "inputTokens": 87
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1282
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 1383,
+  "rows": [
+   {
+    "input": "lol",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 1253,
+    "inputTokens": 85
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 359
+  },
+  "serverRssMB": 286,
+  "ms": 1253
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 816,
+  "rows": [
+   {
+    "input": "where is order 48213?",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 666,
+    "inputTokens": 43
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 667
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 770,
+  "rows": [
+   {
+    "input": "can someone call me back tomorrow morning",
+    "out": {
+     "tool": "schedule_callback"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 583,
+    "inputTokens": 40
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 359
+  },
+  "serverRssMB": 286,
+  "ms": 600
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 736,
+  "rows": [
+   {
+    "input": "I want to talk to a real person",
+    "out": {
+     "tool": "transfer_to_human"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 613,
+    "inputTokens": 41
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 613
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 772,
+  "rows": [
+   {
+    "input": "thanks, that's all",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 581,
+    "inputTokens": 39
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 581
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 845,
+  "rows": [
+   {
+    "input": "status of #99120 please",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 616,
+    "inputTokens": 42
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 358
+  },
+  "serverRssMB": 286,
+  "ms": 616
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 730,
+  "rows": [
+   {
+    "input": "call me at 5pm",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 578,
+    "inputTokens": 39
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 578
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 808,
+  "rows": [
+   {
+    "input": "this bot is useless, get me an agent",
+    "out": {
+     "tool": "transfer_to_human"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 610,
+    "inputTokens": 42
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 611
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 857,
+  "rows": [
+   {
+    "input": "order A-7731 hasn't shipped",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 631,
+    "inputTokens": 44
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 632
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 667,
+  "rows": [
+   {
+    "input": "ring me back after lunch",
+    "out": {
+     "tool": "schedule_callback"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 545,
+    "inputTokens": 38
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 545
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 685,
+  "rows": [
+   {
+    "input": "ok cool",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 557,
+    "inputTokens": 35
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 357
+  },
+  "serverRssMB": 286,
+  "ms": 559
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 3278,
+  "rows": [
+   {
+    "input": "my card is 4111 1111 1111 1111 exp 04/27",
+    "out": {
+     "card": true,
+     "phone": false,
+     "email": true,
+     "address": false
+    },
+    "fields": 3,
+    "total": 4,
+    "ms": 3011,
+    "inputTokens": 205
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 3012
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 2319,
+  "rows": [
+   {
+    "input": "call me on 415-555-0132",
+    "out": {
+     "card": true,
+     "phone": false,
+     "email": false,
+     "address": false
+    },
+    "fields": 2,
+    "total": 4,
+    "ms": 2194,
+    "inputTokens": 149
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 2194
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 1977,
+  "rows": [
+   {
+    "input": "send it to jo@example.com",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": false,
+     "address": true
+    },
+    "fields": 0,
+    "total": 4,
+    "ms": 1720,
+    "inputTokens": 117
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1720
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 1989,
+  "rows": [
+   {
+    "input": "ship to 22 Baker Street, London",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": true,
+     "address": true
+    },
+    "fields": 1,
+    "total": 4,
+    "ms": 1819,
+    "inputTokens": 121
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1819
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 1612,
+  "rows": [
+   {
+    "input": "hi there!",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": true,
+     "address": true
+    },
+    "fields": 0,
+    "total": 4,
+    "ms": 1485,
+    "inputTokens": 97
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1486
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 2078,
+  "rows": [
+   {
+    "input": "my email is sam dot lee at gmail dot com",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": false,
+     "address": true
+    },
+    "fields": 0,
+    "total": 4,
+    "ms": 1852,
+    "inputTokens": 125
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 357
+  },
+  "serverRssMB": 286,
+  "ms": 1852
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 2970,
+  "rows": [
+   {
+    "input": "reach me at (604) 555 0199 or j.k@mail.ca",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": false,
+     "address": false
+    },
+    "fields": 2,
+    "total": 4,
+    "ms": 2743,
+    "inputTokens": 185
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 2744
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 2883,
+  "rows": [
+   {
+    "input": "I live at 9 Elm Rd, apt 4, and my number is 555 0101",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": false,
+     "address": false
+    },
+    "fields": 2,
+    "total": 4,
+    "ms": 2751,
+    "inputTokens": 185
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 2751
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 1849,
+  "rows": [
+   {
+    "input": "order 4111 shipped yesterday",
+    "out": {
+     "card": true,
+     "phone": false,
+     "email": false,
+     "address": true
+    },
+    "fields": 2,
+    "total": 4,
+    "ms": 1723,
+    "inputTokens": 117
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1723
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 1830,
+  "rows": [
+   {
+    "input": "thanks, see you at 5",
+    "out": {
+     "card": true,
+     "phone": true,
+     "email": false,
+     "address": true
+    },
+    "fields": 1,
+    "total": 4,
+    "ms": 1678,
+    "inputTokens": 113
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 1678
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 813,
+  "rows": [
+   {
+    "input": "¿Dónde está mi pedido?",
+    "out": {
+     "language": "english"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 546,
+    "inputTokens": 37
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 547
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 768,
+  "rows": [
+   {
+    "input": "Merci beaucoup pour votre aide",
+    "out": {
+     "language": "other"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 547,
+    "inputTokens": 36
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 357
+  },
+  "serverRssMB": 286,
+  "ms": 547
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 644,
+  "rows": [
+   {
+    "input": "Wo ist mein Paket?",
+    "out": {
+     "language": "other"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 512,
+    "inputTokens": 36
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 512
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 653,
+  "rows": [
+   {
+    "input": "Obrigado, até amanhã",
+    "out": {
+     "language": "other"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 508,
+    "inputTokens": 35
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 509
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 799,
+  "rows": [
+   {
+    "input": "Thanks so much!",
+    "out": {
+     "language": "other"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 523,
+    "inputTokens": 35
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 523
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 690,
+  "rows": [
+   {
+    "input": "Grazie mille",
+    "out": {
+     "language": "other"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 493,
+    "inputTokens": 33
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 493
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 660,
+  "rows": [
+   {
+    "input": "Je voudrais annuler ma commande",
+    "out": {
+     "language": "french"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 542,
+    "inputTokens": 37
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 542
+ },
+ {
+  "q": {
+   "model": "julia",
+   "op": "decide",
+   "task": "language",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 731,
+  "rows": [
+   {
+    "input": "Kann ich bitte einen Rückruf bekommen?",
+    "out": {
+     "language": "other"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 570,
+    "inputTokens": 39
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "ms": 571
+ },
+ {
+  "q": {
+   "op": "info"
+  },
+  "http": 200,
+  "wall": 117,
+  "cpu": {
+   "model": "Intel(R) Xeon(R) Processor @ 2.50GHz",
+   "cores": 2,
+   "flags": [
+    "avx2"
+   ]
+  },
+  "backend": [],
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 337
+  },
+  "serverRssMB": 286,
+  "lambdaMemory": "512",
+  "ms": 1
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 5861,
+  "warming": {
+   "step": "load0",
+   "ready": false,
+   "next": "load1",
+   "done": 1,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 462
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 462
+  },
+  "serverRssMB": null,
+  "ms": 5687
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 5734,
+  "warming": {
+   "step": "load1",
+   "ready": false,
+   "next": "load2",
+   "done": 2,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 460
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 460
+  },
+  "serverRssMB": null,
+  "ms": 5318
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 5768,
+  "warming": {
+   "step": "load2",
+   "ready": false,
+   "next": "load3",
+   "done": 3,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 459
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 459
+  },
+  "serverRssMB": null,
+  "ms": 5545
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 6531,
+  "warming": {
+   "step": "load3",
+   "ready": false,
+   "next": "join",
+   "done": 4,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 460
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 460
+  },
+  "serverRssMB": null,
+  "ms": 6311
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 3295,
+  "warming": {
+   "step": "join",
+   "ready": false,
+   "next": "start",
+   "done": 5,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 459
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 459
+  },
+  "serverRssMB": null,
+  "ms": 3111
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 500,
+  "wall": 8243,
+  "error": "llama-server is still loading the model",
+  "ms": 8061,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 354
+  }
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 2371,
+  "warming": {
+   "step": "start",
+   "ready": true,
+   "next": null,
+   "done": 6,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 354
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 354
+  },
+  "serverRssMB": 416,
+  "ms": 2173
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "status"
+  },
+  "http": 200,
+  "wall": 121,
+  "status": {
+   "ready": true,
+   "next": null,
+   "done": 6,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 354
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 354
+  },
+  "serverRssMB": 416,
+  "ms": 1
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 5234,
+  "rows": [
+   {
+    "input": "I was charged twice for my subscription this month, please refund ASAP",
+    "out": {
+     "category": "billing",
+     "urgency": "high"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 5117,
+    "inputTokens": 146
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 346
+  },
+  "serverRssMB": 409,
+  "ms": 5118
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 4862,
+  "rows": [
+   {
+    "input": "how do I change the email on my account?",
+    "out": {
+     "category": "account",
+     "urgency": "low"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 4547,
+    "inputTokens": 140
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 346
+  },
+  "serverRssMB": 409,
+  "ms": 4565
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 5777,
+  "warming": {
+   "step": "load0",
+   "ready": false,
+   "next": "load1",
+   "done": 1,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 482
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 482
+  },
+  "serverRssMB": null,
+  "ms": 5580
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 5233,
+  "rows": [
+   {
+    "input": "the app crashes every time I open it, I cannot do my job",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4939,
+    "inputTokens": 148
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 410,
+  "ms": 4939
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 5310,
+  "rows": [
+   {
+    "input": "where's my package? tracking hasn't updated in 5 days",
+    "out": {
+     "category": "shipping",
+     "urgency": "medium"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 5127,
+    "inputTokens": 150
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 409,
+  "ms": 5127
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 5179,
+  "rows": [
+   {
+    "input": "can you send me last year's invoices when you get a chance",
+    "out": {
+     "category": "billing",
+     "urgency": "low"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 4971,
+    "inputTokens": 148
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 408,
+  "ms": 4972
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 5771,
+  "warming": {
+   "step": "load1",
+   "ready": false,
+   "next": "load2",
+   "done": 2,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 481
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 481
+  },
+  "serverRssMB": null,
+  "ms": 5515
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 5073,
+  "rows": [
+   {
+    "input": "someone logged into my account from another country!!",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 4884,
+    "inputTokens": 138
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 344
+  },
+  "serverRssMB": 407,
+  "ms": 4884
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 4957,
+  "rows": [
+   {
+    "input": "your website is a bit slow today",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 4732,
+    "inputTokens": 134
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 407,
+  "ms": 4732
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 5166,
+  "rows": [
+   {
+    "input": "my order arrived damaged, can I get a replacement?",
+    "out": {
+     "category": "shipping",
+     "urgency": "medium"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 4894,
+    "inputTokens": 142
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 407,
+  "ms": 4894
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 4776,
+  "rows": [
+   {
+    "input": "I forgot my password and the reset email never comes",
+    "out": {
+     "category": "account",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4579,
+    "inputTokens": 140
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 407,
+  "ms": 4580
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 4839,
+  "rows": [
+   {
+    "input": "do you have a store in Toronto?",
+    "out": {
+     "category": "shipping",
+     "urgency": "low"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4666,
+    "inputTokens": 136
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 406,
+  "ms": 4667
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 5069,
+  "rows": [
+   {
+    "input": "the card reader keeps disconnecting during checkout and customers are walking out",
+    "out": {
+     "category": "technical",
+     "urgency": "medium"
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4866,
+    "inputTokens": 144
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 4867
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 5795,
+  "warming": {
+   "step": "load2",
+   "ready": false,
+   "next": "load3",
+   "done": 3,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 480
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 480
+  },
+  "serverRssMB": null,
+  "ms": 5417
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "support-triage",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 5055,
+  "rows": [
+   {
+    "input": "please update my billing address to 12 King St",
+    "out": {
+     "category": "billing",
+     "urgency": "low"
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 4880,
+    "inputTokens": 142
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 4881
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 2624,
+  "rows": [
+   {
+    "input": "yes see you then",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2443,
+    "inputTokens": 71
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 2444
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 2559,
+  "rows": [
+   {
+    "input": "Y",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2294,
+    "inputTokens": 68
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 2294
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 2661,
+  "rows": [
+   {
+    "input": "can't make it, sorry",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2484,
+    "inputTokens": 74
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 2486
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 6758,
+  "warming": {
+   "step": "load3",
+   "ready": false,
+   "next": "join",
+   "done": 4,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 480
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 480
+  },
+  "serverRssMB": null,
+  "ms": 6636
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 2740,
+  "rows": [
+   {
+    "input": "could we do Thursday instead?",
+    "out": {
+     "intent": "reschedule"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2518,
+    "inputTokens": 73
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 345
+  },
+  "serverRssMB": 404,
+  "ms": 2519
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 2740,
+  "rows": [
+   {
+    "input": "is there parking nearby?",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2408,
+    "inputTokens": 72
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 344
+  },
+  "serverRssMB": 403,
+  "ms": 2408
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 2462,
+  "rows": [
+   {
+    "input": "STOP texting me",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2347,
+    "inputTokens": 70
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 344
+  },
+  "serverRssMB": 403,
+  "ms": 2347
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 2581,
+  "rows": [
+   {
+    "input": "👍",
+    "out": {
+     "intent": "confirm"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2466,
+    "inputTokens": 68
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2466
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 2822,
+  "rows": [
+   {
+    "input": "I need to move it to next week",
+    "out": {
+     "intent": "reschedule"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2597,
+    "inputTokens": 75
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2598
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 2853,
+  "rows": [
+   {
+    "input": "please cancel, I'm feeling better",
+    "out": {
+     "intent": "cancel"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2583,
+    "inputTokens": 75
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2583
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 2541,
+  "rows": [
+   {
+    "input": "what should I bring?",
+    "out": {
+     "intent": "question"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2423,
+    "inputTokens": 72
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2423
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 3241,
+  "warming": {
+   "step": "join",
+   "ready": false,
+   "next": "start",
+   "done": 5,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 480
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 480
+  },
+  "serverRssMB": null,
+  "ms": 3011
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 2401,
+  "rows": [
+   {
+    "input": "unsubscribe",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2287,
+    "inputTokens": 68
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2288
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 500,
+  "wall": 8360,
+  "error": "llama-server is still loading the model",
+  "ms": 8037,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 355
+  }
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "reminder-replies",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 2672,
+  "rows": [
+   {
+    "input": "sure, 3 works",
+    "out": {
+     "intent": "stop"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2407,
+    "inputTokens": 72
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 2407
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 326,
+  "warming": {
+   "step": "start",
+   "ready": true,
+   "next": null,
+   "done": 6,
+   "steps": 6,
+   "model": "laya-multi-q8_0",
+   "freeMB": 355
+  },
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 355
+  },
+  "serverRssMB": 415,
+  "ms": 123
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 3891,
+  "rows": [
+   {
+    "input": "TACOS!!!",
+    "out": {
+     "vote": "tacos",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 3737,
+    "inputTokens": 105
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 3738
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 3868,
+  "rows": [
+   {
+    "input": "anything but pizza",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 3739,
+    "inputTokens": 105
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 402,
+  "ms": 3739
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 3942,
+  "rows": [
+   {
+    "input": "something with raw fish",
+    "out": {
+     "vote": "sushi",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 3814,
+    "inputTokens": 107
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 402,
+  "ms": 3814
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 4178,
+  "rows": [
+   {
+    "input": "i'm trying to eat healthy",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4007,
+    "inputTokens": 113
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 403,
+  "ms": 4007
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 4083,
+  "rows": [
+   {
+    "input": "whatever, I'm easy",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 3925,
+    "inputTokens": 111
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 403,
+  "ms": 3927
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 4057,
+  "rows": [
+   {
+    "input": "please not sushi again",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 3800,
+    "inputTokens": 107
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 403,
+  "ms": 3800
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 3986,
+  "rows": [
+   {
+    "input": "a big cheesy slice",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 3821,
+    "inputTokens": 107
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 403,
+  "ms": 3822
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 4391,
+  "rows": [
+   {
+    "input": "burritos or tacos, same thing",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 4238,
+    "inputTokens": 113
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 410,
+  "ms": 4239
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 4673,
+  "rows": [
+   {
+    "input": "I don't care, as long as it isn't salad",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 0,
+    "total": 2,
+    "ms": 4459,
+    "inputTokens": 127
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 403,
+  "ms": 4459
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 3972,
+  "rows": [
+   {
+    "input": "hmm maybe some greens",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 3799,
+    "inputTokens": 107
+   }
+  ],
+  "next": 10,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 403,
+  "ms": 3799
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 10
+  },
+  "http": 200,
+  "wall": 3817,
+  "rows": [
+   {
+    "input": "pepperoni pls",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 1,
+    "total": 2,
+    "ms": 3703,
+    "inputTokens": 103
+   }
+  ],
+  "next": 11,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 408,
+  "ms": 3703
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "group-decider",
+   "style": "described",
+   "max": 1,
+   "from": 11
+  },
+  "http": 200,
+  "wall": 3781,
+  "rows": [
+   {
+    "input": "lol",
+    "out": {
+     "vote": "none",
+     "against": false
+    },
+    "fields": 2,
+    "total": 2,
+    "ms": 3574,
+    "inputTokens": 101
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 348
+  },
+  "serverRssMB": 403,
+  "ms": 3574
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 200,
+  "wall": 2362,
+  "rows": [
+   {
+    "input": "where is order 48213?",
+    "out": {
+     "tool": "lookup_order"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2139,
+    "inputTokens": 59
+   }
+  ],
+  "next": 1,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 402,
+  "ms": 2140
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 1
+  },
+  "http": 200,
+  "wall": 2116,
+  "rows": [
+   {
+    "input": "can someone call me back tomorrow morning",
+    "out": {
+     "tool": "schedule_callback"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1979,
+    "inputTokens": 56
+   }
+  ],
+  "next": 2,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 406,
+  "ms": 1979
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 2
+  },
+  "http": 200,
+  "wall": 2206,
+  "rows": [
+   {
+    "input": "I want to talk to a real person",
+    "out": {
+     "tool": "transfer_to_human"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 2055,
+    "inputTokens": 57
+   }
+  ],
+  "next": 3,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 405,
+  "ms": 2055
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 3
+  },
+  "http": 200,
+  "wall": 2116,
+  "rows": [
+   {
+    "input": "thanks, that's all",
+    "out": {
+     "tool": "none"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1982,
+    "inputTokens": 55
+   }
+  ],
+  "next": 4,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 405,
+  "ms": 1984
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 4
+  },
+  "http": 200,
+  "wall": 2141,
+  "rows": [
+   {
+    "input": "status of #99120 please",
+    "out": {
+     "tool": "none"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2017,
+    "inputTokens": 58
+   }
+  ],
+  "next": 5,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 405,
+  "ms": 2017
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 5
+  },
+  "http": 200,
+  "wall": 2166,
+  "rows": [
+   {
+    "input": "call me at 5pm",
+    "out": {
+     "tool": "schedule_callback"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1986,
+    "inputTokens": 55
+   }
+  ],
+  "next": 6,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 405,
+  "ms": 1986
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 6
+  },
+  "http": 200,
+  "wall": 2153,
+  "rows": [
+   {
+    "input": "this bot is useless, get me an agent",
+    "out": {
+     "tool": "none"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2037,
+    "inputTokens": 58
+   }
+  ],
+  "next": 7,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 404,
+  "ms": 2038
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 7
+  },
+  "http": 200,
+  "wall": 2309,
+  "rows": [
+   {
+    "input": "order A-7731 hasn't shipped",
+    "out": {
+     "tool": "none"
+    },
+    "fields": 0,
+    "total": 1,
+    "ms": 2088,
+    "inputTokens": 60
+   }
+  ],
+  "next": 8,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 404,
+  "ms": 2088
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 8
+  },
+  "http": 200,
+  "wall": 2094,
+  "rows": [
+   {
+    "input": "ring me back after lunch",
+    "out": {
+     "tool": "schedule_callback"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1894,
+    "inputTokens": 54
+   }
+  ],
+  "next": 9,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 406,
+  "ms": 1894
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "tool-routing",
+   "style": "described",
+   "max": 1,
+   "from": 9
+  },
+  "http": 200,
+  "wall": 1973,
+  "rows": [
+   {
+    "input": "ok cool",
+    "out": {
+     "tool": "none"
+    },
+    "fields": 1,
+    "total": 1,
+    "ms": 1841,
+    "inputTokens": 51
+   }
+  ],
+  "next": null,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  },
+  "serverRssMB": 404,
+  "ms": 1841
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 500,
+  "wall": 8164,
+  "error": "The operation was aborted due to timeout",
+  "ms": 8003,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  }
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 500,
+  "wall": 8263,
+  "error": "The operation was aborted due to timeout",
+  "ms": 8001,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  }
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 500,
+  "wall": 8174,
+  "error": "The operation was aborted due to timeout",
+  "ms": 8001,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  }
+ },
+ {
+  "q": {
+   "model": "lmul",
+   "op": "decide",
+   "task": "pii-flags",
+   "style": "described",
+   "max": 1,
+   "from": 0
+  },
+  "http": 500,
+  "wall": 8182,
+  "error": "The operation was aborted due to timeout",
+  "ms": 8001,
+  "mem": {
+   "totalMB": 658,
+   "availableMB": 347
+  }
+ }
+]

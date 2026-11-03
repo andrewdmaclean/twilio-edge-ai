@@ -1,0 +1,7 @@
+node_modules/
+hf/
+.env
+.twiliodeployinfo
+.venv/
+__pycache__/
+.deploy/

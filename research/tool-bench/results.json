@@ -1,0 +1,907 @@
+{
+ "createdAt": "2026-11-03T04:51:55.965Z",
+ "system": "You are a customer support assistant for an online store. If a tool fits the customer's message, call it. Otherwise reply in one short sentence.",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "lookup_order",
+    "description": "Look up the status of a customer's order.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "order_id": {
+       "type": "string",
+       "description": "The order number exactly as the customer wrote it."
+      }
+     },
+     "required": [
+      "order_id"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "schedule_callback",
+    "description": "Schedule a phone call back to the customer.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "when": {
+       "type": "string",
+       "description": "When they want the call, in their words."
+      }
+     },
+     "required": [
+      "when"
+     ]
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "transfer_to_human",
+    "description": "Transfer the customer to a human agent.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ ],
+ "graniteMacTps": {
+  "prompt": 170.39205663212354,
+  "gen": 94.75840251911569
+ },
+ "results": {
+  "granite-4.0-350m-Q4_K_M": [
+   {
+    "input": "where is order 48213?",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "48213",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "<tool_call>I'm sorry, I can't assist with that. I don't have access to order information. I'm here to help with other tasks.",
+    "ms": 375,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 12,
+     "prompt_ms": 67.974,
+     "prompt_per_token_ms": 5.6645,
+     "prompt_per_second": 176.53808809250594,
+     "predicted_n": 31,
+     "predicted_ms": 304.874,
+     "predicted_per_token_ms": 10.162466666666667,
+     "predicted_per_second": 98.4013067693539
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "can someone call me back tomorrow morning",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "tomorrow morning"
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "<tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call>><!-- You are a customer support assistant for an online store. You may call one or more tools to assist with the user query. You are provided with function signatures within (CancellationToken)<--- XML> \n<!-- You are a customer",
+    "ms": 912,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 12,
+     "prompt_ms": 68.169,
+     "prompt_per_token_ms": 5.68075,
+     "prompt_per_second": 176.0330942217137,
+     "predicted_n": 80,
+     "predicted_ms": 840.82,
+     "predicted_per_token_ms": 10.643291139240507,
+     "predicted_per_second": 93.95590019266905
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "I want to talk to a real person",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "I'm sorry, I can't assist you with that. I'm a customer support assistant for an online store. I can help you with order related issues. How can I assist you today?",
+    "ms": 494,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 13,
+     "prompt_ms": 94.632,
+     "prompt_per_token_ms": 7.279384615384616,
+     "prompt_per_second": 137.3742497252515,
+     "predicted_n": 40,
+     "predicted_ms": 395.682,
+     "predicted_per_token_ms": 10.145692307692308,
+     "predicted_per_second": 98.56399836232126
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "thanks, that's all",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You're welcome! If you need help with anything, feel free to reach out.",
+    "ms": 232,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 10,
+     "prompt_ms": 57.694,
+     "prompt_per_token_ms": 5.7694,
+     "prompt_per_second": 173.3282490380282,
+     "predicted_n": 18,
+     "predicted_ms": 172.356,
+     "predicted_per_token_ms": 10.138588235294117,
+     "predicted_per_second": 98.63306180231615
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "status of #99120 please",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "99120",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "<tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call>><!--status of #99120-->",
+    "ms": 379,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 11,
+     "prompt_ms": 64.153,
+     "prompt_per_token_ms": 5.832090909090909,
+     "prompt_per_second": 171.46509126619173,
+     "predicted_n": 32,
+     "predicted_ms": 311.869,
+     "predicted_per_token_ms": 10.060290322580647,
+     "predicted_per_second": 99.40070991345725
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "call me at 5pm",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "5pm"
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "<tool_call>I'm sorry, but I can't schedule a call for you. I'm currently processing your order and can't assist with that. I'll be back in 15 minutes.",
+    "ms": 486,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 11,
+     "prompt_ms": 64.557,
+     "prompt_per_token_ms": 5.868818181818182,
+     "prompt_per_second": 170.39205663212354,
+     "predicted_n": 38,
+     "predicted_ms": 419.815,
+     "predicted_per_token_ms": 11.346351351351352,
+     "predicted_per_second": 88.13405904981956
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "this bot is useless, get me an agent",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "I'm sorry, I can't assist you with that. I'm unable to help you. I'm here to assist you. I'm sorry.",
+    "ms": 431,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 14,
+     "prompt_ms": 82.878,
+     "prompt_per_token_ms": 5.9198571428571425,
+     "prompt_per_second": 168.92299524602427,
+     "predicted_n": 31,
+     "predicted_ms": 345.397,
+     "predicted_per_token_ms": 11.513233333333334,
+     "predicted_per_second": 86.8565737397835
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "order A-7731 hasn't shipped",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "A-7731",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "I'm sorry, but I can't assist with your order status. I'm here to help with order tracking and customer support. I can look up the order status, schedule a call, or assist with any other questions you might have.",
+    "ms": 653,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 13,
+     "prompt_ms": 76.266,
+     "prompt_per_token_ms": 5.866615384615385,
+     "prompt_per_second": 170.45603545485537,
+     "predicted_n": 49,
+     "predicted_ms": 574.385,
+     "predicted_per_token_ms": 11.966354166666667,
+     "predicted_per_second": 83.56764191265441
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "ring me back after lunch",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "after lunch"
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "<tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call><tool_call>/callback",
+    "ms": 303,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 10,
+     "prompt_ms": 59.375,
+     "prompt_per_token_ms": 5.9375,
+     "prompt_per_second": 168.42105263157893,
+     "predicted_n": 24,
+     "predicted_ms": 241.137,
+     "predicted_per_token_ms": 10.484217391304348,
+     "predicted_per_second": 95.38146364929479
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "ok cool",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You have a great day! How can I assist you today?",
+    "ms": 185,
+    "timings": {
+     "cache_n": 342,
+     "prompt_n": 7,
+     "prompt_ms": 45.059,
+     "prompt_per_token_ms": 6.436999999999999,
+     "prompt_per_second": 155.35187199005748,
+     "predicted_n": 14,
+     "predicted_ms": 137.191,
+     "predicted_per_token_ms": 10.553153846153846,
+     "predicted_per_second": 94.75840251911569
+    },
+    "fields": 3,
+    "toolRight": true
+   }
+  ],
+  "Qwen2.5-0.5B-Instruct-Q4_0": [
+   {
+    "input": "where is order 48213?",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "48213",
+     "when": null
+    },
+    "out": {
+     "tool": "lookup_order",
+     "order_id": "48213",
+     "when": null
+    },
+    "text": "",
+    "ms": 314,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 15,
+     "prompt_ms": 79.476,
+     "prompt_per_token_ms": 5.2984,
+     "prompt_per_second": 188.73622225577532,
+     "predicted_n": 25,
+     "predicted_ms": 232.311,
+     "predicted_per_token_ms": 9.679625,
+     "predicted_per_second": 103.30978731097538
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "can someone call me back tomorrow morning",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "tomorrow morning"
+    },
+    "out": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "morning"
+    },
+    "text": "",
+    "ms": 241,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 12,
+     "prompt_ms": 58.342,
+     "prompt_per_token_ms": 4.861833333333333,
+     "prompt_per_second": 205.68372698913305,
+     "predicted_n": 21,
+     "predicted_ms": 180.689,
+     "predicted_per_token_ms": 9.03445,
+     "predicted_per_second": 110.68742424829404
+    },
+    "fields": 2,
+    "toolRight": true
+   },
+   {
+    "input": "I want to talk to a real person",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "Sure, I can help you with that. Please provide your order number so I can look up the status.",
+    "ms": 271,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 13,
+     "prompt_ms": 65.154,
+     "prompt_per_token_ms": 5.011846153846154,
+     "prompt_per_second": 199.52727384350922,
+     "predicted_n": 23,
+     "predicted_ms": 204.348,
+     "predicted_per_token_ms": 9.288545454545455,
+     "predicted_per_second": 107.65948284299331
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "thanks, that's all",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You're welcome! If you have any other questions, feel free to ask.",
+    "ms": 199,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 10,
+     "prompt_ms": 52.155,
+     "prompt_per_token_ms": 5.2155000000000005,
+     "prompt_per_second": 191.73617102866456,
+     "predicted_n": 17,
+     "predicted_ms": 144.314,
+     "predicted_per_token_ms": 9.019625,
+     "predicted_per_second": 110.86935432459775
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "status of #99120 please",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "99120",
+     "when": null
+    },
+    "out": {
+     "tool": "lookup_order",
+     "order_id": "99120",
+     "when": null
+    },
+    "text": "",
+    "ms": 291,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 14,
+     "prompt_ms": 70.929,
+     "prompt_per_token_ms": 5.066357142857143,
+     "prompt_per_second": 197.3804790706199,
+     "predicted_n": 25,
+     "predicted_ms": 218.335,
+     "predicted_per_token_ms": 9.097291666666667,
+     "predicted_per_second": 109.92282501660293
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "call me at 5pm",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "5pm"
+    },
+    "out": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "5pm"
+    },
+    "text": "",
+    "ms": 239,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 11,
+     "prompt_ms": 58.07,
+     "prompt_per_token_ms": 5.279090909090909,
+     "prompt_per_second": 189.42655415877388,
+     "predicted_n": 21,
+     "predicted_ms": 179.69,
+     "predicted_per_token_ms": 8.9845,
+     "predicted_per_second": 111.30279926540153
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "this bot is useless, get me an agent",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "I'm sorry, but I'm unable to assist with that. My current capabilities are limited to providing tools and information related to customer support. I don't have the capability to connect you to a human agent. Is there anything else I can help you with?",
+    "ms": 546,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 14,
+     "prompt_ms": 70.637,
+     "prompt_per_token_ms": 5.0455,
+     "prompt_per_second": 198.19641264493114,
+     "predicted_n": 53,
+     "predicted_ms": 473.275,
+     "predicted_per_token_ms": 9.101442307692308,
+     "predicted_per_second": 109.87269557868049
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "order A-7731 hasn't shipped",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "A-7731",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "Could you please confirm the status of your order A-7731?",
+    "ms": 224,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 15,
+     "prompt_ms": 77.284,
+     "prompt_per_token_ms": 5.152266666666667,
+     "prompt_per_second": 194.08933285026652,
+     "predicted_n": 17,
+     "predicted_ms": 145.168,
+     "predicted_per_token_ms": 9.073,
+     "predicted_per_second": 110.21712774165104
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "ring me back after lunch",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "after lunch"
+    },
+    "out": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "after lunch"
+    },
+    "text": "",
+    "ms": 234,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 10,
+     "prompt_ms": 52.051,
+     "prompt_per_token_ms": 5.2051,
+     "prompt_per_second": 192.11926764135174,
+     "predicted_n": 21,
+     "predicted_ms": 180.15,
+     "predicted_per_token_ms": 9.0075,
+     "predicted_per_second": 111.01859561476546
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "ok cool",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "Great to hear that! How can I assist you today?",
+    "ms": 149,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 7,
+     "prompt_ms": 39.476,
+     "prompt_per_token_ms": 5.639428571428572,
+     "prompt_per_second": 177.3229303880839,
+     "predicted_n": 13,
+     "predicted_ms": 106.849,
+     "predicted_per_token_ms": 8.904083333333334,
+     "predicted_per_second": 112.3080234723769
+    },
+    "fields": 3,
+    "toolRight": true
+   }
+  ],
+  "Qwen3-0.6B-Q4_0": [
+   {
+    "input": "where is order 48213?",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "48213",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"48213\"}}",
+    "ms": 488,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 19,
+     "prompt_ms": 151.061,
+     "prompt_per_token_ms": 7.950578947368421,
+     "prompt_per_second": 125.77700399176491,
+     "predicted_n": 22,
+     "predicted_ms": 334.323,
+     "predicted_per_token_ms": 15.920142857142856,
+     "predicted_per_second": 62.813506698611825
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "can someone call me back tomorrow morning",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "tomorrow morning"
+    },
+    "out": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "tomorrow morning"
+    },
+    "text": "",
+    "ms": 470,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 16,
+     "prompt_ms": 122.172,
+     "prompt_per_token_ms": 7.63575,
+     "prompt_per_second": 130.9629047572275,
+     "predicted_n": 22,
+     "predicted_ms": 346.038,
+     "predicted_per_token_ms": 16.478,
+     "predicted_per_second": 60.686976574827035
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "I want to talk to a real person",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You can talk to a real person by calling the transfer_to_human function.",
+    "ms": 374,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 17,
+     "prompt_ms": 132.779,
+     "prompt_per_token_ms": 7.810529411764706,
+     "prompt_per_second": 128.0322942634001,
+     "predicted_n": 16,
+     "predicted_ms": 238.552,
+     "predicted_per_token_ms": 15.903466666666667,
+     "predicted_per_second": 62.87937221234783
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "thanks, that's all",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You're welcome! If you have any more questions, feel free to ask. 😊",
+    "ms": 409,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 14,
+     "prompt_ms": 117.61,
+     "prompt_per_token_ms": 8.400714285714285,
+     "prompt_per_second": 119.03749681149563,
+     "predicted_n": 19,
+     "predicted_ms": 289.627,
+     "predicted_per_token_ms": 16.09038888888889,
+     "predicted_per_second": 62.148901863431234
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "status of #99120 please",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "99120",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"#99120\"}}",
+    "ms": 480,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 18,
+     "prompt_ms": 142.132,
+     "prompt_per_token_ms": 7.896222222222223,
+     "prompt_per_second": 126.64283905102297,
+     "predicted_n": 22,
+     "predicted_ms": 334.98,
+     "predicted_per_token_ms": 15.951428571428572,
+     "predicted_per_second": 62.69030986924592
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "call me at 5pm",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "5pm"
+    },
+    "out": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "call me at 5pm"
+    },
+    "text": "",
+    "ms": 509,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 15,
+     "prompt_ms": 126.353,
+     "prompt_per_token_ms": 8.423533333333333,
+     "prompt_per_second": 118.71502853117853,
+     "predicted_n": 25,
+     "predicted_ms": 380.811,
+     "predicted_per_token_ms": 15.867125,
+     "predicted_per_second": 63.02338955544877
+    },
+    "fields": 3,
+    "toolRight": true
+   },
+   {
+    "input": "this bot is useless, get me an agent",
+    "gold": {
+     "tool": "transfer_to_human",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "I'm sorry, but I don't have access to customer information or the ability to transfer to an agent. Let me know if there's anything else I can assist you with.",
+    "ms": 722,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 18,
+     "prompt_ms": 141.601,
+     "prompt_per_token_ms": 7.866722222222222,
+     "prompt_per_second": 127.11774634359926,
+     "predicted_n": 37,
+     "predicted_ms": 577.493,
+     "predicted_per_token_ms": 16.041472222222225,
+     "predicted_per_second": 62.33841795484966
+    },
+    "fields": 2,
+    "toolRight": false
+   },
+   {
+    "input": "order A-7731 hasn't shipped",
+    "gold": {
+     "tool": "lookup_order",
+     "order_id": "A-7731",
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "The order A-7731 hasn't shipped.",
+    "ms": 355,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 19,
+     "prompt_ms": 156.35,
+     "prompt_per_token_ms": 8.228947368421052,
+     "prompt_per_second": 121.52222577550368,
+     "predicted_n": 13,
+     "predicted_ms": 196.767,
+     "predicted_per_token_ms": 16.39725,
+     "predicted_per_second": 60.98583603957981
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "ring me back after lunch",
+    "gold": {
+     "tool": "schedule_callback",
+     "order_id": null,
+     "when": "after lunch"
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "{\"name\": \"schedule_callback\", \"arguments\": {\"when\": \"ring me back after lunch\"}}",
+    "ms": 437,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 14,
+     "prompt_ms": 116.284,
+     "prompt_per_token_ms": 8.306000000000001,
+     "prompt_per_second": 120.39489525644112,
+     "predicted_n": 21,
+     "predicted_ms": 318.746,
+     "predicted_per_token_ms": 15.937299999999999,
+     "predicted_per_second": 62.74588543856237
+    },
+    "fields": 1,
+    "toolRight": false
+   },
+   {
+    "input": "ok cool",
+    "gold": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "out": {
+     "tool": "none",
+     "order_id": null,
+     "when": null
+    },
+    "text": "You're welcome! Let me know if you need help with anything else.",
+    "ms": 344,
+    "timings": {
+     "cache_n": 308,
+     "prompt_n": 11,
+     "prompt_ms": 95.517,
+     "prompt_per_token_ms": 8.683363636363636,
+     "prompt_per_second": 115.16274589863585,
+     "predicted_n": 16,
+     "predicted_ms": 243.549,
+     "predicted_per_token_ms": 16.2366,
+     "predicted_per_second": 61.58924898069793
+    },
+    "fields": 3,
+    "toolRight": true
+   }
+  ]
+ }
+}

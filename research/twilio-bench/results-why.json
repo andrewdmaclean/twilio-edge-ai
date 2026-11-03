@@ -1,0 +1,3117 @@
+{
+ "laya": {
+  "atReady": {
+   "minflt": 61724,
+   "majflt": 125,
+   "readBytes": 17903616,
+   "rssMB": 406,
+   "anonMB": 219,
+   "fileMB": 186
+  },
+  "freeAtReady": 255,
+  "short": [
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4700,
+    "ms": 4405,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 3014,
+     "majflt": 48,
+     "readMB": 10
+    },
+    "proc": {
+     "minflt": 64738,
+     "majflt": 173,
+     "readBytes": 27930624,
+     "rssMB": 400,
+     "anonMB": 231,
+     "fileMB": 169
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 243
+    },
+    "serverRssMB": 400,
+    "freeMB": 243
+   },
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4442,
+    "ms": 4290,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 2,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 64740,
+     "majflt": 173,
+     "readBytes": 27930624,
+     "rssMB": 399,
+     "anonMB": 231,
+     "fileMB": 168
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 243
+    },
+    "serverRssMB": 399,
+    "freeMB": 243
+   },
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4483,
+    "ms": 4265,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 64741,
+     "majflt": 173,
+     "readBytes": 27930624,
+     "rssMB": 399,
+     "anonMB": 231,
+     "fileMB": 168
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 242
+    },
+    "serverRssMB": 399,
+    "freeMB": 242
+   }
+  ],
+  "medium": [
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 6094,
+    "ms": 5834,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 395,
+     "majflt": 11,
+     "readMB": 2
+    },
+    "proc": {
+     "minflt": 65136,
+     "majflt": 184,
+     "readBytes": 29949952,
+     "rssMB": 397,
+     "anonMB": 232,
+     "fileMB": 165
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 240
+    },
+    "serverRssMB": 397,
+    "freeMB": 240
+   },
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 6163,
+    "ms": 5865,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 65137,
+     "majflt": 184,
+     "readBytes": 29949952,
+     "rssMB": 397,
+     "anonMB": 232,
+     "fileMB": 165
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 240
+    },
+    "serverRssMB": 397,
+    "freeMB": 240
+   },
+   {
+    "q": {
+     "model": "laya",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 6059,
+    "ms": 5832,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 65137,
+     "majflt": 184,
+     "readBytes": 29949952,
+     "rssMB": 396,
+     "anonMB": 232,
+     "fileMB": 164
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 239
+    },
+    "serverRssMB": 396,
+    "freeMB": 239
+   }
+  ],
+  "long": [
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   }
+  ]
+ },
+ "laya_nr": {
+  "atReady": {
+   "minflt": 11030,
+   "majflt": 37,
+   "readBytes": 19271680,
+   "rssMB": 275,
+   "anonMB": 21,
+   "fileMB": 254
+  },
+  "freeAtReady": 447,
+  "short": [
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 5755,
+    "ms": 5558,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 3012,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14042,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 289,
+     "anonMB": 32,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 436
+    },
+    "serverRssMB": 289,
+    "freeMB": 436
+   },
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 5697,
+    "ms": 5516,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 3,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14045,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 289,
+     "anonMB": 32,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 435
+    },
+    "serverRssMB": 289,
+    "freeMB": 435
+   },
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 5704,
+    "ms": 5510,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14045,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 289,
+     "anonMB": 32,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 436
+    },
+    "serverRssMB": 289,
+    "freeMB": 436
+   }
+  ],
+  "medium": [
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 7698,
+    "ms": 7448,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 390,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14435,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 290,
+     "anonMB": 34,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 435
+    },
+    "serverRssMB": 290,
+    "freeMB": 435
+   },
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 7763,
+    "ms": 7469,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 14,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14449,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 290,
+     "anonMB": 34,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 435
+    },
+    "serverRssMB": 290,
+    "freeMB": 435
+   },
+   {
+    "q": {
+     "model": "laya_nr",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 7608,
+    "ms": 7428,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 14,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 14463,
+     "majflt": 37,
+     "readBytes": 19271680,
+     "rssMB": 290,
+     "anonMB": 34,
+     "fileMB": 256
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 435
+    },
+    "serverRssMB": 290,
+    "freeMB": 435
+   }
+  ],
+  "long": [
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   }
+  ]
+ },
+ "laya_lm": {
+  "atReady": {
+   "minflt": 69001,
+   "majflt": 33,
+   "readBytes": 60465152,
+   "rssMB": 278,
+   "anonMB": 263,
+   "fileMB": 16
+  },
+  "freeAtReady": 217,
+  "short": [
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4409,
+    "ms": 4277,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 3000,
+     "majflt": 9,
+     "readMB": 1
+    },
+    "proc": {
+     "minflt": 72001,
+     "majflt": 42,
+     "readBytes": 61427712,
+     "rssMB": 292,
+     "anonMB": 274,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 205
+    },
+    "serverRssMB": 292,
+    "freeMB": 205
+   },
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4460,
+    "ms": 4353,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 2,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 72003,
+     "majflt": 42,
+     "readBytes": 61427712,
+     "rssMB": 292,
+     "anonMB": 274,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 207
+    },
+    "serverRssMB": 292,
+    "freeMB": 207
+   },
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "short"
+    },
+    "http": 200,
+    "wall": 4382,
+    "ms": 4229,
+    "inputTokens": 55,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 72004,
+     "majflt": 42,
+     "readBytes": 61427712,
+     "rssMB": 292,
+     "anonMB": 274,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 207
+    },
+    "serverRssMB": 292,
+    "freeMB": 207
+   }
+  ],
+  "medium": [
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 5913,
+    "ms": 5792,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 389,
+     "majflt": 1,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 72393,
+     "majflt": 43,
+     "readBytes": 61448192,
+     "rssMB": 293,
+     "anonMB": 276,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 206
+    },
+    "serverRssMB": 293,
+    "freeMB": 206
+   },
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 5971,
+    "ms": 5789,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 72394,
+     "majflt": 43,
+     "readBytes": 61448192,
+     "rssMB": 293,
+     "anonMB": 276,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 206
+    },
+    "serverRssMB": 293,
+    "freeMB": 206
+   },
+   {
+    "q": {
+     "model": "laya_lm",
+     "op": "probe",
+     "len": "medium"
+    },
+    "http": 200,
+    "wall": 5939,
+    "ms": 5800,
+    "inputTokens": 78,
+    "choice": "lookup_order",
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 72395,
+     "majflt": 43,
+     "readBytes": 61448192,
+     "rssMB": 293,
+     "anonMB": 276,
+     "fileMB": 18
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 206
+    },
+    "serverRssMB": 293,
+    "freeMB": 206
+   }
+  ],
+  "long": [
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   },
+   {
+    "error": "The operation was aborted due to timeout"
+   }
+  ]
+ },
+ "granite": {
+  "atReady": {
+   "minflt": 60803,
+   "majflt": 344,
+   "readBytes": 46649344,
+   "rssMB": 440,
+   "anonMB": 209,
+   "fileMB": 231
+  },
+  "freeAtReady": 267,
+  "gen": [
+   {
+    "q": {
+     "model": "granite",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4273,
+    "ms": 4081,
+    "prompt": 54,
+    "promptTps": 26.5,
+    "gen": 16,
+    "genTps": 7.4,
+    "faults": {
+     "minflt": 882,
+     "majflt": 23,
+     "readMB": 1.8
+    },
+    "proc": {
+     "minflt": 61685,
+     "majflt": 367,
+     "readBytes": 48467968,
+     "rssMB": 442,
+     "anonMB": 212,
+     "fileMB": 230
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 263
+    },
+    "serverRssMB": 442,
+    "freeMB": 263
+   },
+   {
+    "q": {
+     "model": "granite",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4211,
+    "ms": 4011,
+    "prompt": 54,
+    "promptTps": 27.5,
+    "gen": 16,
+    "genTps": 7.4,
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 61685,
+     "majflt": 367,
+     "readBytes": 48467968,
+     "rssMB": 442,
+     "anonMB": 212,
+     "fileMB": 229
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 263
+    },
+    "serverRssMB": 442,
+    "freeMB": 263
+   },
+   {
+    "q": {
+     "model": "granite",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4139,
+    "ms": 4002,
+    "prompt": 54,
+    "promptTps": 27.2,
+    "gen": 16,
+    "genTps": 7.5,
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 61685,
+     "majflt": 367,
+     "readBytes": 48467968,
+     "rssMB": 442,
+     "anonMB": 212,
+     "fileMB": 229
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 263
+    },
+    "serverRssMB": 442,
+    "freeMB": 263
+   }
+  ]
+ },
+ "granite_nr": {
+  "atReady": {
+   "minflt": 30440,
+   "majflt": 29,
+   "readBytes": 2396160,
+   "rssMB": 331,
+   "anonMB": 93,
+   "fileMB": 239
+  },
+  "freeAtReady": 382,
+  "gen": [
+   {
+    "q": {
+     "model": "granite_nr",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4520,
+    "ms": 4388,
+    "prompt": 54,
+    "promptTps": 24,
+    "gen": 16,
+    "genTps": 7,
+    "faults": {
+     "minflt": 872,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 31312,
+     "majflt": 29,
+     "readBytes": 2396160,
+     "rssMB": 336,
+     "anonMB": 96,
+     "fileMB": 240
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 379
+    },
+    "serverRssMB": 336,
+    "freeMB": 379
+   },
+   {
+    "q": {
+     "model": "granite_nr",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4538,
+    "ms": 4407,
+    "prompt": 54,
+    "promptTps": 23.9,
+    "gen": 16,
+    "genTps": 7,
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 31313,
+     "majflt": 29,
+     "readBytes": 2396160,
+     "rssMB": 336,
+     "anonMB": 96,
+     "fileMB": 240
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 379
+    },
+    "serverRssMB": 336,
+    "freeMB": 379
+   },
+   {
+    "q": {
+     "model": "granite_nr",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4682,
+    "ms": 4493,
+    "prompt": 54,
+    "promptTps": 23.8,
+    "gen": 16,
+    "genTps": 6.8,
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 31313,
+     "majflt": 29,
+     "readBytes": 2396160,
+     "rssMB": 336,
+     "anonMB": 96,
+     "fileMB": 240
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 379
+    },
+    "serverRssMB": 336,
+    "freeMB": 379
+   }
+  ]
+ },
+ "granite_lm": {
+  "atReady": {
+   "minflt": 84019,
+   "majflt": 74,
+   "readBytes": 121470976,
+   "rssMB": 332,
+   "anonMB": 316,
+   "fileMB": 16
+  },
+  "freeAtReady": 158,
+  "gen": [
+   {
+    "q": {
+     "model": "granite_lm",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4189,
+    "ms": 4030,
+    "prompt": 54,
+    "promptTps": 27.4,
+    "gen": 16,
+    "genTps": 7.3,
+    "faults": {
+     "minflt": 761,
+     "majflt": 5,
+     "readMB": 0.3
+    },
+    "proc": {
+     "minflt": 84780,
+     "majflt": 79,
+     "readBytes": 121733120,
+     "rssMB": 335,
+     "anonMB": 319,
+     "fileMB": 16
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 155
+    },
+    "serverRssMB": 335,
+    "freeMB": 155
+   },
+   {
+    "q": {
+     "model": "granite_lm",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4157,
+    "ms": 4033,
+    "prompt": 54,
+    "promptTps": 27.7,
+    "gen": 16,
+    "genTps": 7.2,
+    "faults": {
+     "minflt": 0,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 84780,
+     "majflt": 79,
+     "readBytes": 121733120,
+     "rssMB": 335,
+     "anonMB": 319,
+     "fileMB": 16
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 155
+    },
+    "serverRssMB": 335,
+    "freeMB": 155
+   },
+   {
+    "q": {
+     "model": "granite_lm",
+     "op": "gen"
+    },
+    "http": 200,
+    "wall": 4199,
+    "ms": 4055,
+    "prompt": 54,
+    "promptTps": 27.1,
+    "gen": 16,
+    "genTps": 7.3,
+    "faults": {
+     "minflt": 1,
+     "majflt": 0,
+     "readMB": 0
+    },
+    "proc": {
+     "minflt": 84781,
+     "majflt": 79,
+     "readBytes": 121733120,
+     "rssMB": 335,
+     "anonMB": 319,
+     "fileMB": 16
+    },
+    "mem": {
+     "totalMB": 658,
+     "availableMB": 155
+    },
+    "serverRssMB": 335,
+    "freeMB": 155
+   }
+  ]
+ },
+ "log": [
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 7014,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 491
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 491
+   },
+   "serverRssMB": null,
+   "ms": 5661
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 7566,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 492
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 492
+   },
+   "serverRssMB": null,
+   "ms": 6396
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5957,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 489
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 489
+   },
+   "serverRssMB": null,
+   "ms": 5643
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 6637,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 6260
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5332,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 489
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 489
+   },
+   "serverRssMB": null,
+   "ms": 5147
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2218,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 1983
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2731,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 256
+   },
+   "serverRssMB": 410,
+   "ms": 2568
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 159,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 255
+   },
+   "proc": {
+    "minflt": 61724,
+    "majflt": 125,
+    "readBytes": 17903616,
+    "rssMB": 406,
+    "anonMB": 219,
+    "fileMB": 186
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 255
+   },
+   "serverRssMB": 406,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4700,
+   "ms": 4405,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3014,
+    "majflt": 48,
+    "readMB": 10
+   },
+   "proc": {
+    "minflt": 64738,
+    "majflt": 173,
+    "readBytes": 27930624,
+    "rssMB": 400,
+    "anonMB": 231,
+    "fileMB": 169
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 243
+   },
+   "serverRssMB": 400
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4442,
+   "ms": 4290,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64740,
+    "majflt": 173,
+    "readBytes": 27930624,
+    "rssMB": 399,
+    "anonMB": 231,
+    "fileMB": 168
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 243
+   },
+   "serverRssMB": 399
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4483,
+   "ms": 4265,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 64741,
+    "majflt": 173,
+    "readBytes": 27930624,
+    "rssMB": 399,
+    "anonMB": 231,
+    "fileMB": 168
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 242
+   },
+   "serverRssMB": 399
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 6094,
+   "ms": 5834,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 395,
+    "majflt": 11,
+    "readMB": 2
+   },
+   "proc": {
+    "minflt": 65136,
+    "majflt": 184,
+    "readBytes": 29949952,
+    "rssMB": 397,
+    "anonMB": 232,
+    "fileMB": 165
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 240
+   },
+   "serverRssMB": 397
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 6163,
+   "ms": 5865,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 65137,
+    "majflt": 184,
+    "readBytes": 29949952,
+    "rssMB": 397,
+    "anonMB": 232,
+    "fileMB": 165
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 240
+   },
+   "serverRssMB": 397
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 6059,
+   "ms": 5832,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 65137,
+    "majflt": 184,
+    "readBytes": 29949952,
+    "rssMB": 396,
+    "anonMB": 232,
+    "fileMB": 164
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 239
+   },
+   "serverRssMB": 396
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9234,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9015,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 236
+   }
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 200,
+   "wall": 6524,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 6112
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 200,
+   "wall": 2104,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 1920
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9152,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9020,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 234
+   }
+  },
+  {
+   "q": {
+    "model": "laya",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9213,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9002,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 232
+   }
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5919,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 471
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 471
+   },
+   "serverRssMB": null,
+   "ms": 5504
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5714,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 470
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 470
+   },
+   "serverRssMB": null,
+   "ms": 5425
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 6313,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 468
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 468
+   },
+   "serverRssMB": null,
+   "ms": 6000
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2173,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 468
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 468
+   },
+   "serverRssMB": null,
+   "ms": 1975
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5409,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 488
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 488
+   },
+   "serverRssMB": null,
+   "ms": 5279
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 1381,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 447
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 447
+   },
+   "serverRssMB": 275,
+   "ms": 1108
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5122,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 4947
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 284,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 447
+   },
+   "proc": {
+    "minflt": 11030,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 275,
+    "anonMB": 21,
+    "fileMB": 254
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 447
+   },
+   "serverRssMB": 275,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5755,
+   "ms": 5558,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3012,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14042,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 289,
+    "anonMB": 32,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 436
+   },
+   "serverRssMB": 289
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5697,
+   "ms": 5516,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14045,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 289,
+    "anonMB": 32,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 435
+   },
+   "serverRssMB": 289
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 5704,
+   "ms": 5510,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14045,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 289,
+    "anonMB": 32,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 436
+   },
+   "serverRssMB": 289
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 7698,
+   "ms": 7448,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 390,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14435,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 290,
+    "anonMB": 34,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 435
+   },
+   "serverRssMB": 290
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 5794,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 485
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 485
+   },
+   "serverRssMB": null,
+   "ms": 5489
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 7763,
+   "ms": 7469,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14449,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 290,
+    "anonMB": 34,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 435
+   },
+   "serverRssMB": 290
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 7608,
+   "ms": 7428,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 14,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 14463,
+    "majflt": 37,
+    "readBytes": 19271680,
+    "rssMB": 290,
+    "anonMB": 34,
+    "fileMB": 256
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 435
+   },
+   "serverRssMB": 290
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 200,
+   "wall": 2008,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0-nr",
+    "freeMB": 485
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 485
+   },
+   "serverRssMB": null,
+   "ms": 1865
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9271,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9001,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 445
+   }
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9243,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9001,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 441
+   }
+  },
+  {
+   "q": {
+    "model": "laya_nr",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9379,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9001,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 441
+   }
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5969,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 483
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 483
+   },
+   "serverRssMB": null,
+   "ms": 5696
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5457,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 481
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 481
+   },
+   "serverRssMB": null,
+   "ms": 5261
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 6277,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 479
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 479
+   },
+   "serverRssMB": null,
+   "ms": 5960
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5359,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 5169
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2234,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 480
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 480
+   },
+   "serverRssMB": null,
+   "ms": 2050
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5392,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 5244
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2673,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 217
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 217
+   },
+   "serverRssMB": 278,
+   "ms": 2499
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 148,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "laya-q4_0-lm",
+    "freeMB": 217
+   },
+   "proc": {
+    "minflt": 69001,
+    "majflt": 33,
+    "readBytes": 60465152,
+    "rssMB": 278,
+    "anonMB": 263,
+    "fileMB": 16
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 217
+   },
+   "serverRssMB": 278,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4409,
+   "ms": 4277,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 3000,
+    "majflt": 9,
+    "readMB": 1
+   },
+   "proc": {
+    "minflt": 72001,
+    "majflt": 42,
+    "readBytes": 61427712,
+    "rssMB": 292,
+    "anonMB": 274,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 205
+   },
+   "serverRssMB": 292
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4460,
+   "ms": 4353,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 2,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 72003,
+    "majflt": 42,
+    "readBytes": 61427712,
+    "rssMB": 292,
+    "anonMB": 274,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 207
+   },
+   "serverRssMB": 292
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "short"
+   },
+   "http": 200,
+   "wall": 4382,
+   "ms": 4229,
+   "inputTokens": 55,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 72004,
+    "majflt": 42,
+    "readBytes": 61427712,
+    "rssMB": 292,
+    "anonMB": 274,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 207
+   },
+   "serverRssMB": 292
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 5913,
+   "ms": 5792,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 389,
+    "majflt": 1,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 72393,
+    "majflt": 43,
+    "readBytes": 61448192,
+    "rssMB": 293,
+    "anonMB": 276,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 206
+   },
+   "serverRssMB": 293
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 5971,
+   "ms": 5789,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 72394,
+    "majflt": 43,
+    "readBytes": 61448192,
+    "rssMB": 293,
+    "anonMB": 276,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 206
+   },
+   "serverRssMB": 293
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "medium"
+   },
+   "http": 200,
+   "wall": 5939,
+   "ms": 5800,
+   "inputTokens": 78,
+   "choice": "lookup_order",
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 72395,
+    "majflt": 43,
+    "readBytes": 61448192,
+    "rssMB": 293,
+    "anonMB": 276,
+    "fileMB": 18
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 206
+   },
+   "serverRssMB": 293
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9166,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9003,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 202
+   }
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9318,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9002,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 201
+   }
+  },
+  {
+   "q": {
+    "model": "laya_lm",
+    "op": "probe",
+    "len": "long"
+   },
+   "http": 500,
+   "wall": 9284,
+   "error": "The operation was aborted due to timeout",
+   "ms": 9005,
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 201
+   }
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5002,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 481
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 481
+   },
+   "serverRssMB": null,
+   "ms": 4748
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5107,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 480
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 480
+   },
+   "serverRssMB": null,
+   "ms": 4802
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4654,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 487
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 487
+   },
+   "serverRssMB": null,
+   "ms": 4442
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 7120,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 479
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 479
+   },
+   "serverRssMB": null,
+   "ms": 6829
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4617,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 4332
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2230,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 478
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 478
+   },
+   "serverRssMB": null,
+   "ms": 1964
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 3640,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 267
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 267
+   },
+   "serverRssMB": 441,
+   "ms": 3448
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 152,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-4.0-350m",
+    "freeMB": 267
+   },
+   "proc": {
+    "minflt": 60803,
+    "majflt": 344,
+    "readBytes": 46649344,
+    "rssMB": 440,
+    "anonMB": 209,
+    "fileMB": 231
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 267
+   },
+   "serverRssMB": 440,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4273,
+   "ms": 4081,
+   "prompt": 54,
+   "promptTps": 26.5,
+   "gen": 16,
+   "genTps": 7.4,
+   "faults": {
+    "minflt": 882,
+    "majflt": 23,
+    "readMB": 1.8
+   },
+   "proc": {
+    "minflt": 61685,
+    "majflt": 367,
+    "readBytes": 48467968,
+    "rssMB": 442,
+    "anonMB": 212,
+    "fileMB": 230
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 263
+   },
+   "serverRssMB": 442
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4211,
+   "ms": 4011,
+   "prompt": 54,
+   "promptTps": 27.5,
+   "gen": 16,
+   "genTps": 7.4,
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 61685,
+    "majflt": 367,
+    "readBytes": 48467968,
+    "rssMB": 442,
+    "anonMB": 212,
+    "fileMB": 229
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 263
+   },
+   "serverRssMB": 442
+  },
+  {
+   "q": {
+    "model": "granite",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4139,
+   "ms": 4002,
+   "prompt": 54,
+   "promptTps": 27.2,
+   "gen": 16,
+   "genTps": 7.5,
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 61685,
+    "majflt": 367,
+    "readBytes": 48467968,
+    "rssMB": 442,
+    "anonMB": 212,
+    "fileMB": 229
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 263
+   },
+   "serverRssMB": 442
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4998,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 478
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 478
+   },
+   "serverRssMB": null,
+   "ms": 4850
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5239,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 477
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 477
+   },
+   "serverRssMB": null,
+   "ms": 4834
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 7221,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 476
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 476
+   },
+   "serverRssMB": null,
+   "ms": 7054
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4411,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 486
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 486
+   },
+   "serverRssMB": null,
+   "ms": 4219
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2271,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 475
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 475
+   },
+   "serverRssMB": null,
+   "ms": 2001
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2480,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 382
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 382
+   },
+   "serverRssMB": 331,
+   "ms": 2353
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4411,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 485
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 485
+   },
+   "serverRssMB": null,
+   "ms": 4284
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 168,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-nr",
+    "freeMB": 382
+   },
+   "proc": {
+    "minflt": 30440,
+    "majflt": 29,
+    "readBytes": 2396160,
+    "rssMB": 331,
+    "anonMB": 93,
+    "fileMB": 239
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 382
+   },
+   "serverRssMB": 331,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4520,
+   "ms": 4388,
+   "prompt": 54,
+   "promptTps": 24,
+   "gen": 16,
+   "genTps": 7,
+   "faults": {
+    "minflt": 872,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 31312,
+    "majflt": 29,
+    "readBytes": 2396160,
+    "rssMB": 336,
+    "anonMB": 96,
+    "fileMB": 240
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 379
+   },
+   "serverRssMB": 336
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4538,
+   "ms": 4407,
+   "prompt": 54,
+   "promptTps": 23.9,
+   "gen": 16,
+   "genTps": 7,
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 31313,
+    "majflt": 29,
+    "readBytes": 2396160,
+    "rssMB": 336,
+    "anonMB": 96,
+    "fileMB": 240
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 379
+   },
+   "serverRssMB": 336
+  },
+  {
+   "q": {
+    "model": "granite_nr",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4682,
+   "ms": 4493,
+   "prompt": 54,
+   "promptTps": 23.8,
+   "gen": 16,
+   "genTps": 6.8,
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 31313,
+    "majflt": 29,
+    "readBytes": 2396160,
+    "rssMB": 336,
+    "anonMB": 96,
+    "fileMB": 240
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 379
+   },
+   "serverRssMB": 336
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5239,
+   "warming": {
+    "step": "load0",
+    "ready": false,
+    "next": "load1",
+    "done": 1,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 477
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 477
+   },
+   "serverRssMB": null,
+   "ms": 4994
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 5225,
+   "warming": {
+    "step": "load1",
+    "ready": false,
+    "next": "load2",
+    "done": 2,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 476
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 476
+   },
+   "serverRssMB": null,
+   "ms": 4931
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 7227,
+   "warming": {
+    "step": "load2",
+    "ready": false,
+    "next": "join",
+    "done": 3,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 474
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 474
+   },
+   "serverRssMB": null,
+   "ms": 6955
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 2155,
+   "warming": {
+    "step": "join",
+    "ready": false,
+    "next": "start",
+    "done": 4,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 474
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 474
+   },
+   "serverRssMB": null,
+   "ms": 1907
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 4007,
+   "warming": {
+    "step": "start",
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 158
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 158
+   },
+   "serverRssMB": 332,
+   "ms": 3832
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "status"
+   },
+   "http": 200,
+   "wall": 259,
+   "status": {
+    "ready": true,
+    "next": null,
+    "done": 5,
+    "steps": 5,
+    "model": "granite-lm",
+    "freeMB": 158
+   },
+   "proc": {
+    "minflt": 84019,
+    "majflt": 74,
+    "readBytes": 121470976,
+    "rssMB": 332,
+    "anonMB": 316,
+    "fileMB": 16
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 158
+   },
+   "serverRssMB": 332,
+   "ms": 1
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4189,
+   "ms": 4030,
+   "prompt": 54,
+   "promptTps": 27.4,
+   "gen": 16,
+   "genTps": 7.3,
+   "faults": {
+    "minflt": 761,
+    "majflt": 5,
+    "readMB": 0.3
+   },
+   "proc": {
+    "minflt": 84780,
+    "majflt": 79,
+    "readBytes": 121733120,
+    "rssMB": 335,
+    "anonMB": 319,
+    "fileMB": 16
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 155
+   },
+   "serverRssMB": 335
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4157,
+   "ms": 4033,
+   "prompt": 54,
+   "promptTps": 27.7,
+   "gen": 16,
+   "genTps": 7.2,
+   "faults": {
+    "minflt": 0,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 84780,
+    "majflt": 79,
+    "readBytes": 121733120,
+    "rssMB": 335,
+    "anonMB": 319,
+    "fileMB": 16
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 155
+   },
+   "serverRssMB": 335
+  },
+  {
+   "q": {
+    "model": "granite_lm",
+    "op": "gen"
+   },
+   "http": 200,
+   "wall": 4199,
+   "ms": 4055,
+   "prompt": 54,
+   "promptTps": 27.1,
+   "gen": 16,
+   "genTps": 7.3,
+   "faults": {
+    "minflt": 1,
+    "majflt": 0,
+    "readMB": 0
+   },
+   "proc": {
+    "minflt": 84781,
+    "majflt": 79,
+    "readBytes": 121733120,
+    "rssMB": 335,
+    "anonMB": 319,
+    "fileMB": 16
+   },
+   "mem": {
+    "totalMB": 658,
+    "availableMB": 155
+   },
+   "serverRssMB": 335
+  }
+ ]
+}
