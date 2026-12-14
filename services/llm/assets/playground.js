@@ -1,8 +1,27 @@
 (() => {
   'use strict';
-  // Playground for a 350M model in a Twilio Function: edit the live setup, chat with it, watch every turn arrive.
   const $ = id => document.getElementById(id);
+  const decisionPage = location.pathname === '/systemone.html';
+  const demo = decisionPage ? 'System 1' : 'Generative LLM';
+  const draftKey = 'twilio-llm-draft:' + location.pathname;
+  document.title = demo + ' · AI on Twilio Functions';
+  document.querySelector('.demos a[href="' + location.pathname + '"]')?.setAttribute('aria-current', 'page');
+  if (decisionPage) {
+    document.querySelector('[data-view="prompt"]').textContent = 'Questions';
+    document.querySelector('button[data-view="chat"]').textContent = 'Decisions';
+    document.querySelector('.pane-chat').setAttribute('aria-label', 'Decisions');
+    $('results-title').textContent = 'Decisions';
+    $('run').textContent = 'Classify';
+    $('input').placeholder = 'Enter a message to classify…';
+  }
   const cfg = window.PLAYGROUND || {};
+  const action = decisionPage ? 'Classify' : 'Run';
+  const results = decisionPage ? 'Decisions' : 'Chat';
+  const channels = cfg.local ? 'the local API' : 'SMS, calls and the API';
+  if (cfg.local) {
+    $('save').title = 'Use this setup for the local playground and API until the server restarts';
+    $('log-hint').textContent = 'Playground and API requests since the local server started.';
+  }
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   // setup.sh prints a link with the key after #, which never reaches the server; keep it, then drop it from the address bar.
   const linked = new URLSearchParams(location.hash.slice(1)).get('key');
@@ -38,7 +57,19 @@
   // ---- The setup being edited (a draft until Save) -------------------------------------------------------------
   const toDraft = s => ({ ...JSON.parse(JSON.stringify(s)), examples: (s.examples || []).map(([input, output]) => ({ input, output: s.mode === 'json' ? { ...output } : String(output ?? '') })),
     questions: (s.questions || []).map(q => ({ name: q.name, type: q.type, instructions: q.instructions || '', options: (q.options || []).map(o => ({ name: o.name, description: o.description || '' })), levels: [...(q.levels || [])] })) });
-  function setDirty(on) { dirty = on; $('save').disabled = !on; $('dirty-note').hidden = !on; }
+  let running = false, saving = false;
+  const installed = () => models.some(m => m.id === draft.model && m.available);
+  function setDirty(on) {
+    dirty = on;
+    const switching = draft.model !== api.model;
+    $('save').disabled = saving || running || !installed() || (!on && !switching);
+    $('run').disabled = saving || running || switching || !installed();
+    $('dirty-note').hidden = !on && !switching;
+    $('dirty-note').textContent = !installed() ? `Run this in your terminal, then reload this page. ${installCommand(draft.model)}`
+      : switching ? `Save & go live switches ${channels} from ${modelName(api.model)} to ${modelName(draft.model)}. Only one model can run at a time.`
+      : `Choose ${action} to try your edits. Choose Save & go live to apply them to ${channels}.`;
+    $('live-model').textContent = 'Live · ' + modelName(api.model);
+  }
   const touch = () => { setDirty(true); countSystem(); };
   function collect() {
     if (draft.mode === 'decide') return { preset: draft.preset, name: presets[draft.preset]?.name || draft.name || 'Custom', system: '', mode: 'decide', fields: [],
@@ -54,8 +85,7 @@
       grounded: json && draft.grounded, template: json ? draft.template : '', examples, greeting: draft.greeting,
       temperature: Number(draft.temperature), maxTokens: Number(draft.maxTokens), model: draft.model };
   }
-  const modelName = id => models.find(m => m.id === id)?.name || id || 'Model';
-  const isDecisionModel = id => models.find(m => m.id === id)?.kind === 'decision';
+  const modelName = id => api.catalog.find(m => m.id === id)?.name || id || 'Model';
   // A preset needs a model of its kind: a Decide preset a decision model, the others a text model (Granite first).
   function modelFor(mode, current) {
     const want = mode === 'decide', fits = m => (m.kind === 'decision') === want;
@@ -63,13 +93,16 @@
     const ok = models.filter(fits);
     return (ok.find(m => m.available && m.id === 'granite-4.0-350m') || ok.find(m => m.available) || ok[0])?.id || current;
   }
+  const installCommand = id => cfg.local ? `node services/llm/model.cjs fetch ${id}` : `bash services/llm/model.sh add ${id}`;
   function renderModels() {
     const label = m => `${m.name} · ${m.params} · ${m.mb} MB${m.available ? '' : ' (not added)'}`;
-    const group = (title, kind) => el('optgroup', { label: title }, ...models.filter(m => (m.kind || 'text') === kind).sort((a, b) => b.available - a.available)
+    $('model').replaceChildren(...models.slice().sort((a, b) => b.available - a.available)
       .map(m => el('option', { value: m.id, selected: m.id === draft.model, disabled: !m.available }, label(m))));
-    $('model').replaceChildren(group('Text models: write JSON or text', 'text'), group('Decision models: answer questions', 'decision'));
-    const missing = models.filter(m => !m.available), show = missing.find(m => m.id === draft.model) || missing[0];
-    $('model-note').replaceChildren(...(show ? ['Add a model: ', el('code', {}, `bash services/llm/model.sh add ${show.id}`)] : []));
+    const missing = models.filter(m => !m.available);
+    $('model-help').hidden = !missing.length;
+    $('model-help').open = !installed();
+    $('model-note').replaceChildren(...missing.map(m =>
+      el('p', {}, m.name, el('code', {}, installCommand(m.id)))));
   }
   function renderAll() {
     $('system').value = draft.system; countSystem();
@@ -78,24 +111,33 @@
     $('template').value = draft.template || ''; $('greeting').value = draft.greeting || '';
     const known = draft.preset in presets;
     $('preset').replaceChildren(...Object.entries(presets).map(([id, p]) => el('option', { value: id, selected: id === draft.preset }, p.name)),
-      known ? null : el('option', { value: draft.preset || 'custom', selected: true }, draft.name || 'Custom'));
+      known ? [] : el('option', { value: draft.preset || 'custom', selected: true }, draft.name || 'Custom'));
     renderModels(); renderMode(); renderFields(); renderExamples(); renderQuestions(); renderTemplateFields();
     for (const t of document.querySelectorAll('textarea.grow')) grow(t);
   }
-  // Roughly what the server checks: the setup (system prompt, field list, examples) must fit ~800 tokens.
+  // Match the character budget in validateConfig, including the generated field instructions.
   function countSystem() {
-    if (!draft) return;
-    const c = collect(), fieldText = c.fields.map(f => `${f.name} (${f.type}, or null); `).join('').length + (c.mode === 'json' ? 55 : 0);
-    const max = (limits.setupChars || 3200) / 4, tokens = Math.round((c.system.length + fieldText + JSON.stringify(c.examples).length) / 4);
-    $('system-count').textContent = `${(c.system.match(/\S+/g) || []).length} words · setup ≈${tokens} of ${max} tokens${tokens > max ? ': too long' : ''}`;
-    $('system-count').classList.toggle('over', tokens > max);
-    $('system-count').title = 'The system prompt, field list and examples are read once and kept by each Function copy; they must fit about 800 tokens.';
+    if (!draft || decisionPage) return;
+    const c = collect();
+    const fields = c.mode === 'json' ? 'Reply only with JSON with these fields, in this order: ' +
+      c.fields.map(f => `${f.name} (${f.type === 'choice' ? 'one of ' + f.choices.join(', ') : f.type}, or null)`).join('; ') + '.' : '';
+    const size = c.system.length + fields.length + JSON.stringify(c.examples).length;
+    const max = limits.setupChars || 3200;
+    $('system-count').textContent = `≈${Math.round(size / 4)} of ${max / 4} tokens${size > max ? ' · too long' : ''}`;
+    $('system-count').classList.toggle('over', size > max);
   }
   function renderMode() {
     const json = draft.mode === 'json', decide = draft.mode === 'decide';
     // Decide: questions instead of a system prompt, output shape and examples; no temperature or reply length.
     for (const id of ['system-block', 'output-block', 'examples-block', 'temp-label', 'max-label']) $(id).hidden = decide;
     $('questions-block').hidden = !decide;
+    $('system-count').hidden = decide;
+    $('budget-help').hidden = $('generation-help').hidden = decide;
+    $('budget-help').textContent = json ? 'The system prompt, output fields and examples share this token budget.'
+      : 'The system prompt and examples share this token budget.';
+    $('reply-help').textContent = decide ? 'The reply template turns the most likely answers into the message sent by SMS or read aloud on calls.'
+      : json ? 'The reply template turns the extracted fields into the message sent by SMS or read aloud on calls.'
+      : 'Twilio sends the model’s text by SMS or reads it aloud on calls.';
     for (const b of document.querySelectorAll('.seg [data-mode]')) b.setAttribute('aria-checked', String(b.dataset.mode === draft.mode));
     $('json-settings').hidden = !json; $('text-note').hidden = json; $('reply-block').hidden = !json && !decide;
     // Text replies are written word by word by the model: about 40 tokens fit in one Function call.
@@ -115,7 +157,7 @@
       const old = f.name, now = name.value.trim(); if (old === now) return;
       f.name = now;
       for (const ex of draft.examples) if (ex.output && typeof ex.output === 'object') { ex.output[now] = ex.output[old] ?? null; delete ex.output[old]; }
-      renderExamples(); renderTemplateFields();
+      renderExamples(); renderTemplateFields(); countSystem();
     });
     const type = el('select', { class: 'f-type', 'aria-label': `Type of ${f.name || 'field'}`, onchange: () => {
       f.type = type.value; if (f.type === 'choice') f.choices = f.choices || []; else delete f.choices;
@@ -131,19 +173,35 @@
     if (f.type === 'choice') {
       const choices = el('input', { class: 'f-choices', value: (f.choices || []).join(', '), placeholder: 'Choices, comma separated: this_month, this_year', 'aria-label': `Choices for ${f.name}` });
       choices.addEventListener('input', touch);
-      choices.addEventListener('change', () => { f.choices = choices.value.split(',').map(x => x.trim()).filter(Boolean); renderExamples(); });
+      choices.addEventListener('change', () => { f.choices = choices.value.split(',').map(x => x.trim()).filter(Boolean); renderExamples(); countSystem(); });
       row.append(choices);
     }
     return row;
   }
+  const expandedExamples = new WeakSet();
   function renderExamples() {
-    const list = draft.examples.map(exampleCard);
-    $('examples').replaceChildren(...(list.length ? list : [el('p', { class: 'hint' }, 'No examples: the model goes on the system prompt alone.')]));
+    if (decisionPage) return;
+    $('example-count').textContent = `(${draft.examples.length})`;
+    $('examples-help').textContent = draft.mode === 'json'
+      ? 'Pair a message with the fields to extract. The model sees these pairs before each new message.'
+      : 'Pair a message with an ideal reply. The model uses these pairs to match your tone and style.';
+    $('examples').replaceChildren(...draft.examples.map(exampleCard));
     $('add-example').hidden = draft.examples.length >= (limits.examples || 4);
     for (const t of $('examples').querySelectorAll('textarea')) grow(t);
   }
   function exampleCard(ex, i) {
     const says = el('textarea', { class: 'grow', rows: 1, maxlength: 200, placeholder: 'What someone says', 'aria-label': `Example ${i + 1}: what they say` });
+    const preview = el('span', { class: 'example-preview' });
+    function updatePreview() {
+      const expected = draft.mode === 'json'
+        ? draft.fields.map(f => el('span', { class: 'example-value' },
+            el('code', {}, f.name || 'unnamed'), ' ', String(ex.output[f.name] ?? 'null')))
+        : [ex.output || 'Add a reply'];
+      preview.replaceChildren(
+        el('span', { class: 'example-input' }, ex.input || 'Add a message'),
+        el('span', { class: 'example-output' }, ...expected));
+    }
+    updatePreview();
     says.value = ex.input;
     says.addEventListener('input', () => { ex.input = says.value; grow(says); touch(); });
     let out;
@@ -153,11 +211,19 @@
       out.value = ex.output;
       out.addEventListener('input', () => { ex.output = out.value; grow(out); touch(); });
     }
-    return el('div', { class: 'example' },
-      el('div', { class: 'ex-head' }, `Example ${i + 1}`,
-        el('button', { type: 'button', class: 'icon', title: 'Remove example', 'aria-label': `Remove example ${i + 1}`, onclick: () => { draft.examples.splice(i, 1); renderExamples(); touch(); } }, '✕')),
-      el('label', { class: 'ex-row' }, el('span', { class: 'ex-k' }, 'They say'), says),
-      el('div', { class: 'ex-row' }, el('span', { class: 'ex-k' }, draft.mode === 'json' ? "Model returns (leave empty if they didn't say it)" : 'Model replies'), out));
+    const card = el('details', { class: 'example', open: expandedExamples.has(ex) || !ex.input || (draft.mode === 'text' && !ex.output) },
+      el('summary', {}, `Example ${i + 1}`, el('span', { class: 'example-kind' },
+        draft.mode === 'json' ? 'Message → extracted fields' : 'Message → reply'), preview),
+      el('label', { class: 'ex-row' }, el('span', { class: 'ex-k' }, 'Example message'), says),
+      el('div', { class: 'ex-row' }, el('span', { class: 'ex-k' }, draft.mode === 'json' ? 'Expected fields (leave missing values blank)' : 'Expected reply'), out),
+      el('button', { type: 'button', class: 'link', 'aria-label': `Remove example ${i + 1}`, onclick: () => {
+        draft.examples.splice(i, 1); renderExamples(); touch();
+      } }, 'Remove example'));
+    card.addEventListener('toggle', () => {
+      if (card.open) { expandedExamples.add(ex); grow(says); if (out.tagName === 'TEXTAREA') grow(out); }
+      else { expandedExamples.delete(ex); updatePreview(); }
+    });
+    return card;
   }
   function valueInput(f, ex, i) {
     const v = ex.output[f.name] ?? null, label = `Example ${i + 1}: ${f.name}`;
@@ -230,7 +296,7 @@
   });
   function renderTemplateFields() {
     const names = (draft.mode === 'decide' ? draft.questions : draft.fields).map(f => f.name).filter(Boolean);
-    $('template-fields').replaceChildren(...(names.length ? [el('span', { class: 'muted small' }, 'Insert')] : []),
+    $('template-fields').replaceChildren(...(names.length ? [el('span', { class: 'muted small' }, decisionPage ? 'Insert answer' : 'Insert field')] : []),
       ...names.map(n => el('button', { type: 'button', class: 'chip', onclick: () => insert($('template'), `{${n}}`) }, `{${n}}`)));
   }
   function insert(t, text) {
@@ -242,17 +308,10 @@
   const bind = (id, prop, parse = v => v) => $(id).addEventListener('input', () => { draft[prop] = parse($(id).value); grow($(id)); touch(); });
   bind('system', 'system'); bind('template', 'template'); bind('greeting', 'greeting');
   bind('temperature', 'temperature', Number); bind('max-tokens', 'maxTokens', Number);
-  $('system').addEventListener('input', countSystem);
   $('grounded').addEventListener('change', () => { draft.grounded = $('grounded').checked; touch(); });
   $('model').addEventListener('change', () => {
-    const id = $('model').value, decide = isDecisionModel(id);
-    // A decision model answers questions and a text model writes: switching kinds starts from a preset of that kind.
-    if (decide !== (draft.mode === 'decide')) {
-      const preset = decide ? 'support-router' : 'superhero';
-      if (dirty && !confirm(`${modelName(id)} ${decide ? 'answers questions instead of writing text' : 'writes text'}. Replace your unsaved edits with "${presets[preset].name}"?`)) { $('model').value = draft.model; return; }
-      draft = toDraft({ ...presets[preset], preset, model: id }); renderAll(); renderEmptyChat();
-    } else { draft.model = id; renderQuestions(); }
-    touch(); toast('Save & go live switches the model (about a minute to load on Twilio).');
+    draft.model = $('model').value;
+    renderQuestions(); touch(); renderEmptyChat();
   });
   for (const b of document.querySelectorAll('.seg [data-mode]')) b.addEventListener('click', () => {
     if (draft.mode === b.dataset.mode) return;
@@ -276,22 +335,29 @@
     draft = toDraft({ ...presets[id], preset: id, model: modelFor(presets[id].mode, draft.model) }); renderAll(); touch(); renderEmptyChat();
   });
   $('save').addEventListener('click', async () => {
-    $('save').disabled = true; $('save').textContent = 'Saving…';
+    saving = true; setDirty(dirty); document.querySelector('.pane-prompt').inert = true; $('save').textContent = 'Saving…';
     try {
       const r = await call('/config', { action: 'save', setup: collect() });
       draft = toDraft(r.setup); api.model = r.setup.model; renderAll(); setDirty(false); renderEmptyChat(); $('setup-problem').hidden = true;
-      toast('Saved. SMS, calls and the API use this setup now.'); warm();
+      store.set('twilio-llm-live-version', String(Date.now()));
+      toast(cfg.local ? 'Saved locally until the server restarts.' : 'Saved. SMS, calls and the API use this setup now.'); warm();
     } catch (e) { setDirty(true); toast(e.message, true); }
-    finally { $('save').textContent = 'Save & go live'; }
+    finally { saving = false; document.querySelector('.pane-prompt').inert = false; setDirty(dirty); $('save').textContent = 'Save & go live'; }
   });
-  addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+  // Keep each editor in this browser tab. A history restore must also recheck the live model.
+  addEventListener('pagehide', () => {
+    if (!draft) return;
+    try { sessionStorage.setItem(draftKey, JSON.stringify({ draft, dirty, input: $('input').value })); } catch {}
+  });
+  addEventListener('storage', e => { if (e.key === 'twilio-llm-live-version') location.reload(); });
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
   // ---- Status and warm-up -------------------------------------------------------------------------------------
   function setStatus(s) {
     const pill = $('status');
     if (s.ready) { pill.textContent = 'Ready'; pill.className = 'status ok'; }
-    else { pill.textContent = `Loading the model ${Math.min((s.done ?? 0) + 1, s.steps ?? 1)}/${s.steps ?? '?'}`; pill.className = 'status warn'; }
-    pill.title = s.ready ? 'The model is loaded in this Twilio Function' : 'Loading the model into this Twilio Function: about 30 seconds the first time, then it stays loaded.';
+    else { pill.textContent = `Loading ${Math.min((s.done ?? 0) + 1, s.steps ?? 1)}/${s.steps ?? '?'}`; pill.className = 'status warn'; }
+    pill.title = cfg.local ? 'Status of the live model on this computer' : s.ready ? 'The model is loaded in this Twilio Function' : 'Loading the model into this Twilio Function: about 30 seconds the first time, then it stays loaded.';
   }
   async function pollStatus() { try { setStatus(await (await fetch('/warm', { cache: 'no-store' })).json()); } catch {} }
   let warming = false;
@@ -325,22 +391,28 @@
   const DECIDE_HELP = 'A decision model writes no text: for each question it reads the message once and gives every option a probability.';
   function renderEmptyChat() {
     if ($('chat').querySelector('.msg')) return;
-    const p = presets[draft?.preset], tries = p?.tries || draft?.examples.map(e => e.input).filter(Boolean) || [];
+    const tries = presets[draft?.preset]?.tries || [];
     $('chat').replaceChildren(el('div', { class: 'empty-chat' },
-      el('h3', {}, `${modelName(api.model)}, running inside a Twilio Function`),
-      el('p', {}, phone ? `Try a message below. Texting or calling ${phone} gets the same answers, and so does the API.`
-        : 'Try a message below. Once deployed, texting or calling your number gets the same answers, and so does the API.'),
-      el('div', { class: 'tries' }, ...tries.map(t => el('button', { type: 'button', class: 'try', onclick: () => run(t) }, t)))));
+      el('h3', {}, decisionPage ? 'Classify a message' : 'Try a message in Chat'),
+      el('p', {}, !installed() ? `Install ${modelName(draft.model)} to try this demo. You can still edit the setup.`
+        : draft.model !== api.model
+        ? `Once ${modelName(draft.model)} is live, choose ${action}.`
+        : tries.length ? `Select a test message to run it immediately, or type your own and choose ${action}.`
+        : `Type a message and choose ${action}.`),
+      el('div', { class: 'tries' }, ...tries.map(t => el('button', { type: 'button', class: 'try', onclick: () => {
+        if ($('run').disabled) { $('input').value = t; grow($('input')); }
+        else run(t);
+      } }, t)))));
   }
   function answer(card, r) {
     const parts = [el('div', { class: 'who' }, modelName(r.model))];
     if (r.probabilities) {
-      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Decisions, with the probability of every answer'),
+      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Answer probabilities'),
         ...Object.keys(r.output || {}).map(k => decisionView(k, r.probabilities[k], r.output[k]))));
-      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply, filled in by your template'), el('div', { class: 'reply' }, r.reply)));
+      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply preview'), el('div', { class: 'reply' }, r.reply)));
     } else if (r.output && typeof r.output === 'object') {
       parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Model output'), jsonView(r.output)));
-      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply, filled in by your template'), el('div', { class: 'reply' }, r.reply)));
+      parts.push(el('div', { class: 'part' }, el('div', { class: 'part-label' }, 'Reply preview'), el('div', { class: 'reply' }, r.reply)));
     } else parts.push(el('div', { class: 'part' }, el('div', { class: 'reply' }, r.reply || '')));
     const notes = { cut: 'Cut short at its last full sentence: the model ran out of time or reached the max reply length.',
       timeout: 'The model ran out of time, so this is the fallback reply.', error: 'The model output could not be used, so this is the fallback reply.' };
@@ -353,7 +425,7 @@
     text = text.trim(); if (!text || $('run').disabled) return;
     const edits = dirty ? collect() : null;
     $('chat').querySelector('.empty-chat')?.remove();
-    $('input').value = ''; $('run').disabled = true;
+    $('input').value = ''; running = true; setDirty(dirty);
     const card = el('div', { class: 'msg ai' }, el('div', { class: 'who' }, modelName(api.model)), el('div', { class: 'thinking' }, 'Thinking'));
     $('chat').append(el('div', { class: 'msg user' }, text), card);
     card.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -363,11 +435,10 @@
         if (r.status === 'warming') { setStatus(r); card.lastChild.textContent = `Loading ${modelName(api.model)}, step ${(r.done ?? 0) + 1} of ${r.steps ?? '?'}`; continue; }
         if (r.status === 'reading') { card.lastChild.textContent = `Reading your edits (${r.upto} of ${r.of} tokens)`; continue; }
         setStatus({ ready: true }); answer(card, r);
-        if (edits && edits.model !== api.model) card.append(el('p', { class: 'note' }, `Ran on ${modelName(api.model)}: a model change applies after Save & go live.`));
         break;
       }
     } catch (err) { card.replaceChildren(el('div', { class: 'who' }, modelName(api.model)), el('p', { class: 'note' }, 'Error: ' + err.message)); }
-    finally { $('run').disabled = false; $('input').focus(); card.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+    finally { running = false; setDirty(dirty); $('input').focus(); card.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
   }
   $('run-form').addEventListener('submit', e => { e.preventDefault(); run($('input').value); });
   $('input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); run($('input').value); } });
@@ -400,7 +471,7 @@
   $('filter').addEventListener('change', applyFilter);
   const live = (text, ok) => { $('live').textContent = text; $('live').className = 'live' + (ok ? ' ok' : ''); };
   async function startLog() {
-    $('turns').replaceChildren(el('div', { class: 'empty' }, 'Nothing yet. Run a message, text or call the number, or use the API.'));
+    $('turns').replaceChildren(el('div', { class: 'empty' }, `Messages you submit in ${results} will appear here.`));
     try {
       if (cfg.eventsUrl) {
         const es = new EventSource(cfg.eventsUrl);
@@ -432,9 +503,9 @@
   // ---- Get code -----------------------------------------------------------------------------------------------
   const sample = () => presets[draft?.preset]?.tries?.[0] || 'Hello!';
   const SNIPPETS = {
-    curl: () => `curl ${api.base}/chat/completions \\\n  -H "Authorization: Bearer $TWILIO_LLM_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "${api.model}", "messages": [{"role": "user", "content": ${JSON.stringify(sample())}}]}'`,
-    python: () => `import os\nfrom openai import OpenAI\n\nclient = OpenAI(base_url="${api.base}", api_key=os.environ["TWILIO_LLM_API_KEY"])\nreply = client.chat.completions.create(\n    model="${api.model}",\n    # No system message: uses the live setup. Add one to bring your own.\n    messages=[{"role": "user", "content": ${JSON.stringify(sample())}}],\n)\nprint(reply.choices[0].message.content)`,
-    node: () => `import OpenAI from "openai";\n\nconst client = new OpenAI({ baseURL: "${api.base}", apiKey: process.env.TWILIO_LLM_API_KEY });\nconst reply = await client.chat.completions.create({\n  model: "${api.model}",\n  // No system message: uses the live setup. Add one to bring your own.\n  messages: [{ role: "user", content: ${JSON.stringify(sample())} }],\n});\nconsole.log(reply.choices[0].message.content);`,
+    curl: () => `curl ${api.base}/chat/completions \\\n  -H "Authorization: Bearer $TWILIO_LLM_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "${draft.model}", "messages": [{"role": "user", "content": ${JSON.stringify(sample())}}]}'`,
+    python: () => `import os\nfrom openai import OpenAI\n\nclient = OpenAI(base_url="${api.base}", api_key=os.environ["TWILIO_LLM_API_KEY"])\nreply = client.chat.completions.create(\n    model="${draft.model}",\n    # No system message: uses the live setup. Add one to bring your own.\n    messages=[{"role": "user", "content": ${JSON.stringify(sample())}}],\n)\nprint(reply.choices[0].message.content)`,
+    node: () => `import OpenAI from "openai";\n\nconst client = new OpenAI({ baseURL: "${api.base}", apiKey: process.env.TWILIO_LLM_API_KEY });\nconst reply = await client.chat.completions.create({\n  model: "${draft.model}",\n  // No system message: uses the live setup. Add one to bring your own.\n  messages: [{ role: "user", content: ${JSON.stringify(sample())} }],\n});\nconsole.log(reply.choices[0].message.content);`,
   };
   // A decision model is live: the TypeSafe-compatible /v1/systemone (no questions = the live setup's).
   const DECIDE_SNIPPETS = {
@@ -444,10 +515,12 @@
   };
   let tab = 'curl';
   const showCode = () => {
-    const decide = isDecisionModel(api.model);
+    const decide = decisionPage;
     $('code-title').textContent = decide ? 'Ask it questions like TypeSafe\'s System One API' : 'Use it like the OpenAI API';
     $('code-hint').textContent = decide ? 'POST the message as state. Leave out questions to use the live setup\'s, or send your own (choice, noul or score).'
-      : 'Point any OpenAI client at your Function. Leave out the system message to use the live setup.';
+      : 'This example uses the saved setup. Add a system message to supply your own prompt.';
+    if (!installed()) $('code-hint').textContent += ` Install ${modelName(draft.model)} first. Run ${installCommand(draft.model)} and reload the page.`;
+    else if (draft.model !== api.model) $('code-hint').textContent += ' Activate this model with Save & go live before running this example.';
     $('code').textContent = (decide ? DECIDE_SNIPPETS : SNIPPETS)[tab]();
     for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
   };
@@ -466,15 +539,29 @@
     if (!key) return askKey();
     try {
       const r = await call('/config');
-      presets = r.presets; models = r.models || []; limits = { ...limits, ...r.limits }; api = { base: r.apiBase, model: r.setup.model };
+      presets = Object.fromEntries(Object.entries(r.presets).filter(([, p]) => (p.mode === 'decide') === decisionPage));
+      models = r.models.filter(m => (m.kind === 'decision') === decisionPage);
+      limits = { ...limits, ...r.limits }; api = { base: r.apiBase, model: r.setup.model, catalog: r.models };
+      $('code-button').disabled = false;
       phone = r.phone || null;
       if (phone) { $('phone').textContent = `Text or call ${phone}`; $('phone').hidden = false; }
       // A saved setup a later update no longer accepts: texts and calls use the default; load it here to fix and save.
-      const problem = r.setup.problem;
-      draft = toDraft(problem ? { ...r.setup.saved, examples: Array.isArray(r.setup.saved?.examples) ? r.setup.saved.examples : [] } : r.setup);
-      renderAll(); setDirty(Boolean(problem)); renderEmptyChat();
+      const problem = (r.setup.saved?.mode === 'decide') === decisionPage && r.setup.problem;
+      const preset = decisionPage ? 'support-router' : 'callback';
+      const base = presets[preset];
+      let saved;
+      try { saved = JSON.parse(sessionStorage.getItem(draftKey)); } catch {}
+      const liveHere = (r.setup.mode === 'decide') === decisionPage;
+      const restore = saved?.draft && saved.draft.preset !== 'superhero' && (saved.dirty || !liveHere) && (saved.draft.mode === 'decide') === decisionPage;
+      if (restore) draft = saved.draft;
+      else if (problem) draft = toDraft({ ...r.setup.saved, examples: Array.isArray(r.setup.saved?.examples) ? r.setup.saved.examples : [] });
+      else if (liveHere) draft = toDraft(r.setup);
+      else draft = toDraft({ ...base, preset, model: modelFor(base.mode) });
+      if (!installed()) draft.model = modelFor(draft.mode);
+      $('input').value = saved?.input || '';
+      renderAll(); setDirty(Boolean(problem || (restore && saved.dirty))); renderEmptyChat();
       $('setup-problem').hidden = !problem;
-      if (problem) $('setup-problem').textContent = `Your saved setup no longer passes the checks: ${problem} Texts, calls and the API use the default setup until you fix it and Save & go live.`;
+      if (problem) $('setup-problem').textContent = `Your saved setup no longer passes the checks: ${problem} The default setup is active. Fix the issue and choose Save & go live.`;
       if (started) return; started = true;
       startLog(); setInterval(pollStatus, 15000);
       const s = await (await fetch('/warm', { cache: 'no-store' })).json(); setStatus(s); if (!s.ready) warm();

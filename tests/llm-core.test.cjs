@@ -21,22 +21,23 @@ test('the JSON grammar enforces field order, types, choices and null',()=>{
   assert.ok(accepts(llm.TEXT_GRAMMAR,'Hi Ana, see you Tuesday at 3pm!'));assert.ok(!accepts(llm.TEXT_GRAMMAR,'two\nlines'));
 });
 test('the reply template fills, formats, falls back and drops empty sections',()=>{
-  const t=llm.PRESETS.superhero.template;
-  assert.equal(llm.render(t,{job:'bus driver',food:'donuts',nemesis:'slow walkers'}),'Behold CAPTAIN DONUTS! Bus Driver by day, hero by night. Sworn enemy: Slow Walkers.');
-  assert.equal(llm.render(t,{job:'pilot',food:null,nemesis:'turbulence'}),'Behold CAPTAIN MYSTERY! Pilot by day, hero by night. Sworn enemy: Turbulence.');
-  assert.equal(llm.render(t,{job:null,food:'tea',nemesis:null}),'Behold CAPTAIN TEA!');
+  const t=llm.PRESETS.callback.template;
+  assert.equal(llm.render(t,{name:'maya',topic:'my delivery',time:'after 3pm'}),'Thanks Maya! You requested a callback about my delivery after 3pm. Is that right?');
+  assert.equal(llm.render(t,{name:null,topic:'a refund',time:null}),'Thanks! You requested a callback about a refund. Is that right?');
+  assert.equal(llm.render('{team:upper?SUPPORT}',{team:null}),'SUPPORT');
+  assert.equal(llm.render('{team:upper?SUPPORT}',{team:'sales'}),'SALES');
   assert.equal(llm.render(llm.PRESETS['lead-capture'].template,{name:'Tom',company:'Redwood Labs',budget:8000}),'Thanks Tom! We have noted Redwood Labs, budget $8000. Someone will be in touch.');
 });
 test('grounding keeps only words the person said',()=>{
-  const fields=llm.PRESETS.superhero.fields;
-  assert.deepEqual(llm.ground({job:'pilot',food:'pancakes',nemesis:'turbulence'},fields,"i'm a pilot and i hate turbulence lol"),{job:'pilot',food:null,nemesis:'turbulence'});
+  const fields=llm.PRESETS.callback.fields;
+  assert.deepEqual(llm.ground({name:'Maya',topic:'a refund',time:'after 3pm'},fields,"Maya, please call after 3pm"),{name:'Maya',topic:null,time:'after 3pm'});
 });
 test('setup validation rejects what the model cannot be held to, and clamps settings',()=>{
-  const base=llm.PRESETS.superhero;
+  const base=llm.PRESETS.callback;
   assert.throws(()=>llm.validateConfig({...base,system:''}),/System prompt/);
   assert.throws(()=>llm.validateConfig({...base,fields:[{name:'Job Title',type:'text'}]}),/Field names/);
   assert.throws(()=>llm.validateConfig({...base,fields:[{name:'x',type:'choice',choices:['only']}]}),/choices/);
-  assert.throws(()=>llm.validateConfig({...base,examples:[['hi',{job:'x',power:'flight'}]]}),/does not match/);
+  assert.throws(()=>llm.validateConfig({...base,examples:[['hi',{name:'x',power:'flight'}]]}),/does not match/);
   assert.throws(()=>llm.validateConfig({...llm.PRESETS.blank,examples:[['hi','  ']]}),/add the reply/,'text mode: an example needs a reply');
   const s=llm.validateConfig({...base,temperature:9,maxTokens:999});
   assert.equal(s.temperature,1);assert.equal(s.maxTokens,80);
@@ -49,7 +50,7 @@ test('an OpenAI json_schema becomes fields; unsupported shapes are refused',()=>
 test('text replies: capped at 40 tokens (what fits in a Function call); cut-short text ends at its last full sentence',()=>{
   assert.equal(llm.validateConfig({...llm.PRESETS.blank,maxTokens:80}).maxTokens,40);
   assert.equal(llm.validateConfig({...llm.PRESETS.blank,maxTokens:undefined}).maxTokens,40);
-  assert.equal(llm.validateConfig({...llm.PRESETS.superhero,maxTokens:80}).maxTokens,80,'JSON keeps 80');
+  assert.equal(llm.validateConfig({...llm.PRESETS.callback,maxTokens:80}).maxTokens,80,'JSON keeps 80');
   assert.equal(llm.cutShort('Sauvignon Blanc is crisp. Chardonnay is richer and often aged in oak, which gives it a'),'Sauvignon Blanc is crisp.');
   assert.equal(llm.cutShort('Try a dry Riesling! It goes well with'),'Try a dry Riesling!');
   assert.equal(llm.cutShort('A crisp white like Sauvignon Blanc pairs with goat'),'A crisp white like Sauvignon Blanc pairs with…');

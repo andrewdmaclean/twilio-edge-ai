@@ -10,7 +10,7 @@ test('a Decide setup needs a decision model, within that model\'s question limit
   const s=llm.validateConfig(router);
   assert.equal(s.model,'laya-multilingual','no model given: the default decision model');assert.equal(s.mode,'decide');assert.equal(s.system,'');
   assert.throws(()=>llm.validateConfig({...router,model:'granite-4.0-350m'}),/need a decision model/);
-  assert.throws(()=>llm.validateConfig({...llm.PRESETS.superhero,model:'julia-1'}),/decision model: it answers Decide setups/);
+  assert.throws(()=>llm.validateConfig({...llm.PRESETS.callback,model:'julia-1'}),/decision model: it answers Decide setups/);
   const three=[...router.questions,{name:'human',type:'yesno',instructions:'Does the customer ask for a person?'}];
   assert.throws(()=>llm.validateConfig({...router,questions:three}),/at most 2 questions/);
   assert.equal(llm.validateConfig({...router,model:'julia-1',questions:three}).questions.length,3,'Julia-1 answers up to 4');
@@ -89,7 +89,7 @@ test('the setup and the live model must be the same kind; a removed decision mod
   assert.equal((await r.app.getSetup()).model,'julia-1','another decision model');
   r.have.splice(r.have.indexOf('julia-1'),1);
   const s=await r.app.getSetup();
-  assert.equal(s.preset,'superhero');assert.equal(s.model,'granite-4.0-350m');assert.match(s.problem,/no longer in this Service/);
+  assert.equal(s.preset,'callback');assert.equal(s.model,'granite-4.0-350m');assert.match(s.problem,/no longer in this Service/);
 });
 
 test('the /v1/systemone Function needs the API key',async()=>{

@@ -11,8 +11,7 @@ Running a small language model **inside a Twilio Function**, with no outside AI 
 of two decision models) behind:
 - **SMS and phone calls** to a Twilio number;
 - an **OpenAI-compatible API** (`/v1/chat/completions`), or for decision models a decisions API (`/v1/systemone`);
-- a **playground** for editing its system prompt, output fields, examples and reply template (or a decision model's
-  questions), with a live log of every model turn.
+- two **playground pages** for [Generative LLM](http://localhost:3002/playground.html#key=local) and [System 1](http://localhost:3002/systemone.html#key=local), with a shared live log. The links open the local demo after startup.
 
 On your Mac:
 

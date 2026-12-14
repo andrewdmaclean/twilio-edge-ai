@@ -23,6 +23,7 @@ const fs=require("fs"),{manifestFor}=require("./services/llm/model.cjs"),d=proce
 const paths=fs.readdirSync(d,{recursive:true}).filter(f=>f.includes(".protected.")).map(f=>"/"+f.replace(".protected",""));
 fs.writeFileSync(d+"/manifest.private.json",JSON.stringify(manifestFor(paths)));' "$OUT"
 for f in playground.html playground.js playground.css; do cp $HERE/assets/$f "$OUT/assets/$f"; done
+cp "$HERE/assets/playground.html" "$OUT/assets/systemone.html"
 cp "$SDK/builds/twilio-sync.min.js" "$OUT/assets/twilio-sync.min.js"; cp "$SDK/LICENSE" "$OUT/assets/twilio-sync-LICENSE.txt"
 # The third-party software the Service runs, with its licenses (the models' licenses are in lib/models.cjs: all Apache-2.0).
 { echo "Third-party software in this Service"; echo; echo "== llama.cpp (llama-server and its libraries), MIT"; echo

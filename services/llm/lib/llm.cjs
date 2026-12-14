@@ -8,21 +8,20 @@ const { MODELS, DEFAULT_MODEL, isDecision } = require('./models.cjs');
 const DEFAULT_DECISION_MODEL = 'laya-multilingual';
 
 // ---- Presets ----------------------------------------------------------------------------------------------------
-// Superhero is measured in research/system-prompt-bench (base Granite 350M, 90% of fields right with grounding).
 const PRESETS = {
-  superhero: {
-    name: 'Superhero origin story',
-    system: 'People tell you about themselves and you find their superhero ingredients. job is what they do (a few words, as they said it); '
-      + 'food is a food or drink they love; nemesis is something they hate or fear. Use null for anything they did not mention.',
+  callback: {
+    name: 'Callback request',
+    system: 'Extract a callback request from a customer message. name is the caller’s first name. topic is the reason for calling. '
+      + 'time is when they want a call. Copy the exact words from the message. Use null for missing details.',
     mode: 'json',
-    fields: [{ name: 'job', type: 'text' }, { name: 'food', type: 'text' }, { name: 'nemesis', type: 'text' }],
+    fields: [{ name: 'name', type: 'text' }, { name: 'topic', type: 'text' }, { name: 'time', type: 'text' }],
     grounded: true,
-    template: 'Behold CAPTAIN {food:upper?MYSTERY}![ {job:title} by day, hero by night.][ Sworn enemy: {nemesis:title}.]',
-    examples: [["I'm a teacher, I live on coffee and I can't stand traffic", { job: 'teacher', food: 'coffee', nemesis: 'traffic' }],
-      ['I love pancakes', { job: null, food: 'pancakes', nemesis: null }]],
-    greeting: 'Welcome to the superhero lab! Tell me what you do, a food you love, and something you hate.',
+    template: 'Thanks[ {name:title}]! You requested a callback[ about {topic}][ {time}]. Is that right?',
+    examples: [['Hi, this is Sam. Please call me tomorrow morning about my invoice.', { name: 'Sam', topic: 'my invoice', time: 'tomorrow morning' }],
+      ['Can you call me about a refund?', { name: null, topic: 'a refund', time: null }]],
+    greeting: 'Thanks for calling. Please leave your name, what you need help with, and when we can call you back.',
     temperature: 0, maxTokens: 60,
-    tries: ['nurse here! pizza is life. alarm clocks are evil', 'I teach yoga and I am scared of geese', 'software engineer, obsessed with sushi, terrified of spiders'],
+    tries: ['Hi, this is Maya. Can you call me after 3pm about my delivery?', 'Please call me about a billing error', 'This is Alex. Call me tomorrow morning.'],
   },
   'lead-capture': {
     name: 'Lead capture',
@@ -65,7 +64,7 @@ const PRESETS = {
     tries: ['What should I name my goldfish?', 'Give me a one-line pep talk for Monday'],
   },
 };
-const DEFAULT = { preset: 'superhero', model: DEFAULT_MODEL, ...PRESETS.superhero };
+const DEFAULT = { preset: 'callback', model: DEFAULT_MODEL, ...PRESETS.callback };
 
 // ---- Validation -------------------------------------------------------------------------------------------------
 // Reply length in tokens. On Twilio the model writes ~6-7 tokens/s and a turn has 7 s, so a text reply (every token

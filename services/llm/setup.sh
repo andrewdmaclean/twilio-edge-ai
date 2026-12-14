@@ -63,7 +63,8 @@ cat <<DONE
 Done. The model warms up on first use (about 30 seconds).
 
 Playground (opens with your key):
-  https://$DOMAIN/playground.html#key=$KEY
+  Generative LLM  https://$DOMAIN/playground.html#key=$KEY
+  System 1        https://$DOMAIN/systemone.html#key=$KEY
 
 Text or call $PHONE
 
@@ -73,7 +74,7 @@ The API key is API_TOKEN in $D/.env. To use it:
   curl https://$DOMAIN/v1/chat/completions \\
     -H "Authorization: Bearer \$TWILIO_LLM_API_KEY" \\
     -H "Content-Type: application/json" \\
-    -d '{"messages":[{"role":"user","content":"nurse, pizza, alarm clocks"}]}'
+    -d '{"messages":[{"role":"user","content":"Hi, this is Maya. Can you call me after 3pm about my delivery?"}]}'
 
 More models (one at a time; pick them in the playground):
   bash services/llm/model.sh list

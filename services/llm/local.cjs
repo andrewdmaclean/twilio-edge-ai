@@ -53,9 +53,9 @@ const httpServer = http.createServer(async (req, res) => {
     }
     // Locally the inspector uses server-sent events, so the Sync SDK is not needed.
     if (req.method === 'GET' && route === '/twilio-sync.min.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end('// Sync SDK not used locally\n'); }
-    if (req.method === 'GET' && /^\/playground\.(html|js|css)$/.test(route)) {
+    if (req.method === 'GET' && /^\/(playground\.(html|js|css)|systemone\.html)$/.test(route)) {
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(route)] + '; charset=utf-8', 'Cache-Control': 'no-store' });
-      return res.end(fs.readFileSync(path.join(assets, route)));
+      return res.end(fs.readFileSync(path.join(assets, route === '/systemone.html' ? 'playground.html' : route)));
     }
     if (req.method === 'GET' && route === '/events') {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });

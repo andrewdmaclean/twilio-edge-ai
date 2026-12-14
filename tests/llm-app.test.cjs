@@ -31,25 +31,25 @@ test('not ready until the live setup is warmed; saving a new setup re-warms it',
   await r.warm();assert.equal(await r.app.ready(),true);
   assert.equal((await r.app.getSetup()).name,'Lead capture');
 });
-test('a missing or broken saved setup falls back to the superhero default',async()=>{
-  const r=rig();assert.equal((await r.app.getSetup()).preset,'superhero');
-  r.docs.set('config',{data:{system:''}});assert.equal((await r.app.getSetup()).preset,'superhero');
+test('a missing or broken saved setup falls back to the callback default',async()=>{
+  const r=rig();assert.equal((await r.app.getSetup()).preset,'callback');
+  r.docs.set('config',{data:{system:''}});assert.equal((await r.app.getSetup()).preset,'callback');
 });
 test('turn log: the LLM turn only, never caller details',async()=>{
   const r=rig();await r.warm();
-  llm.turn=async()=>({status:'ok',output:{job:'nurse',food:'pizza',nemesis:null},reply:'Behold CAPTAIN PIZZA!',passes:9,promptTokens:180,cachedTokens:170});
-  const e=await r.app.runTurn({source:'voice',input:'nurse here, pizza forever',convo:'c0ffee12'});
-  assert.equal(e.reply,'Behold CAPTAIN PIZZA!');
+  llm.turn=async()=>({status:'ok',output:{name:'Maya',topic:'my delivery',time:null},reply:'Thanks Maya! You requested a callback about my delivery. Is that right?',passes:9,promptTokens:180,cachedTokens:170});
+  const e=await r.app.runTurn({source:'voice',input:'Maya here, call about my delivery',convo:'c0ffee12'});
+  assert.equal(e.reply,'Thanks Maya! You requested a callback about my delivery. Is that right?');
   assert.equal(r.items.length,1);assert.equal(r.items[0].l,'turns');
   assert.deepEqual(Object.keys(r.items[0].d).sort(),['at','cachedTokens','convo','id','input','model','ms','output','passes','promptTokens','reply','setup','source','status','version']);
 });
 test('API: OpenAI response shape; no system message uses the live setup (grounded)',async()=>{
   const r=rig();await r.warm();
-  llm.chat=fakeChat('{"job":"pilot","food":"pancakes","nemesis":"turbulence"}',{job:'pilot',food:'pancakes',nemesis:'turbulence'});
-  const res=await r.app.chatCompletion({model:'granite-4.0-350m',messages:[{role:'user',content:'pilot, hate turbulence'}]});
+  llm.chat=fakeChat('{"name":"Maya","topic":"a refund","time":"after 3pm"}',{name:'Maya',topic:'a refund',time:'after 3pm'});
+  const res=await r.app.chatCompletion({model:'granite-4.0-350m',messages:[{role:'user',content:'Maya, call after 3pm'}]});
   assert.equal(res.status,200);
   const b=res.body;assert.equal(b.object,'chat.completion');assert.equal(b.choices[0].message.role,'assistant');assert.equal(b.choices[0].finish_reason,'stop');
-  assert.deepEqual(JSON.parse(b.choices[0].message.content),{job:'pilot',food:null,nemesis:'turbulence'},'pancakes was not said');
+  assert.deepEqual(JSON.parse(b.choices[0].message.content),{name:'Maya',topic:null,time:'after 3pm'},'a refund was not said');
   assert.equal(b.usage.total_tokens,b.usage.prompt_tokens+b.usage.completion_tokens);
   assert.equal(r.items.at(-1).d.source,'api');
 });
@@ -77,9 +77,9 @@ test('secrets compare by value only',()=>{
 test('models: saving another model switches the container to it; a missing model is refused or falls back',async()=>{
   const r=rig();await r.warm();
   assert.equal(r.used.at(-1).id,'granite-4.0-350m');assert.deepEqual(r.used.at(-1).warm.slice(0,2),[['main',150],['main',300]]);
-  await assert.rejects(r.app.saveSetup({...llm.PRESETS.superhero,model:'smollm2-360m'}),/model.sh add smollm2-360m/);
-  await assert.rejects(r.app.saveSetup({...llm.PRESETS.superhero,model:'gpt-9'}),/Unknown model/);
-  await r.app.saveSetup({...llm.PRESETS.superhero,model:'smollm2-135m'});
+  await assert.rejects(r.app.saveSetup({...llm.PRESETS.callback,model:'smollm2-360m'}),/model.sh add smollm2-360m/);
+  await assert.rejects(r.app.saveSetup({...llm.PRESETS.callback,model:'gpt-9'}),/Unknown model/);
+  await r.app.saveSetup({...llm.PRESETS.callback,model:'smollm2-135m'});
   assert.equal(await r.app.ready(),false,'the old model is still loaded');
   await r.warm();
   assert.equal(r.used.at(-1).id,'smollm2-135m');assert.equal(r.used.at(-1).warm[0][1],300,'its own warm-up chunk');
@@ -101,7 +101,7 @@ test('playground edits: run on the live model in the api slot, read in chunks fi
   assert.equal((await r.app.runTurn({source:'playground',input:'again',draft})).status,'ok','same edits: answered at once');
   const bad=await r.app.runTurn({source:'playground',input:'hi',draft:{...llm.PRESETS.blank,examples:[['hello','']]}});
   assert.equal(bad.status,'invalid');assert.match(bad.error,/add the reply/);
-  assert.equal((await r.app.getSetup()).preset,'superhero','the live setup is untouched');
+  assert.equal((await r.app.getSetup()).preset,'callback','the live setup is untouched');
 });
 test('warm-up: a failed step is reported, not thrown, so texts and calls just try again; parts follow the model',async()=>{
   const r=rig();
@@ -129,5 +129,5 @@ test('setup reading: a Sync hiccup keeps the last setup (never the default by mi
   // A saved setup a later update no longer accepts: the default runs, and the playground gets the problem and the original.
   r.docs.set('config',{data:{...llm.PRESETS.blank,examples:[['hello','']],version:5}});
   const s=await r.app.getSetup();
-  assert.equal(s.preset,'superhero');assert.match(s.problem,/add the reply/);assert.deepEqual(s.saved.examples,[['hello','']]);
+  assert.equal(s.preset,'callback');assert.match(s.problem,/add the reply/);assert.deepEqual(s.saved.examples,[['hello','']]);
 });

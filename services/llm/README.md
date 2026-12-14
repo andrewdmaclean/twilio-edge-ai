@@ -15,7 +15,8 @@ One Twilio Serverless Service, `twilio-llm`:
 
 | Path | What |
 |---|---|
-| `/playground.html` | Edit the setup, try it, see the live log, get code. Needs the playground key. |
+| `/playground.html` | Generative LLM playground for text and JSON extraction. |
+| `/systemone.html` | System 1 playground for classification, scoring and probabilities. |
 | `/sms` | The number's SMS webhook (Twilio-signed). |
 | `/voice` → `/voice-turn` → `/voice-answer` | The number's call webhook: greet, listen, say "One sec.", answer, listen again. `/voice-warm` loads the model while a caller waits. |
 | `/v1/chat/completions`, `/v1/models` | OpenAI-compatible, with `Authorization: Bearer <API key>`. |
@@ -36,9 +37,9 @@ How the API answers:
 - temperature and max reply length;
 - the model.
 
-How the playground uses it:
+Both pages use the same playground key, live log and deployment. Each page filters the models, presets and code examples for its demo. Navigation keeps editor drafts in the current browser tab and leaves the live setup unchanged.
 - **Save & go live** writes it, and every SMS, call and API request reads it.
-- **Run** tries unsaved edits without changing what texts and calls get.
+- **Run** or **Classify** tries edits on the live model. To use a different model, choose **Save & go live** first. This also switches SMS, calls and the API.
 
 **The log:** every model turn goes to the Sync List `turns` for 24 hours. Each entry holds the source, input, model output, reply and timing. It never holds phone numbers, call or message SIDs, or API keys.
 
@@ -66,7 +67,7 @@ node services/llm/model.cjs fetch granite-4.0-350m
 npm run llm:local
 ```
 
-Open http://localhost:3002/playground.html#key=local. The API is http://localhost:3002/v1, with key `local`.
+Open [Generative LLM](http://localhost:3002/playground.html#key=local) or [System 1](http://localhost:3002/systemone.html#key=local). To run both demos in turn, also fetch a decision model with `node services/llm/model.cjs fetch laya-multilingual` and reload. The API is http://localhost:3002/v1, with key `local`.
 
 How the local version differs:
 - **Models:** every model downloaded to `hf/models/` shows up in the Model menu (`node services/llm/model.cjs fetch <id>`).
@@ -97,7 +98,7 @@ The first run creates the pieces below. Later runs reuse them and redeploy.
 - `API_TOKEN`, the `/v1` key. It is never printed or sent to the page.
 - `API_KEY` and `API_SECRET`.
 
-`setup.sh` prints the playground link (the playground key is after `#`, which never reaches the server) and the command that loads the API key into `$TWILIO_LLM_API_KEY`.
+`setup.sh` prints both playground links (the playground key is after `#`, which never reaches the server) and the command that loads the API key into `$TWILIO_LLM_API_KEY`.
 
 - **Rotate the API key:** delete the `API_TOKEN` line in `.deploy/llm/.env` and re-run `setup.sh`.
 - **Remove everything:** `bash services/llm/teardown.sh`. It deletes the Service, Sync Service and API key by exact SID, puts the number's webhooks back, and deletes `.deploy/llm`.
@@ -174,15 +175,15 @@ bash services/llm/model.sh add laya-multilingual   # or julia-1
 It deploys the new `/v1/systemone` Function and keeps the models already added.
 
 **In the playground:**
-- Pick a decision model in the Model menu: the setup becomes a Decide setup (the "Support router" preset).
+- Open System 1 and choose a decision model. The initial preset is "Support router".
 - **Questions** replace the system prompt, output fields and examples. Each question is one of:
   - **pick one**, with 2–8 options. A short description per option helps the model.
   - **yes / no**.
   - **score**, with 2–5 levels, lowest first.
 - **The reply template** uses the answers: `{team}` is the chosen option, a yes/no question gives `yes` or `no`, and a
   score gives its most likely level.
-- **Chat** shows every option with its probability. The log keeps the top three per question.
-- Picking a text model again switches back to a text preset. A setup only runs on a model of its kind.
+- **Decisions** shows every option with its probability. The log keeps the top three per question.
+- To switch back, open Generative LLM and choose **Save & go live**.
 
 **SMS and calls** work as with any setup: the answers fill the reply template.
 
@@ -230,7 +231,7 @@ yes; `score`: the expected level). `/v1/chat/completions` answers 400 while a de
 - While a copy loads:
   - SMS uses a redirect loop.
   - Callers hear "Warming up", and what they said is answered once it's ready.
-  - The playground shows "Loading the model".
+  - The playground shows "Loading" with progress.
 
 **Memory:** about 512 MB per Function. Granite uses about 305 MB for llama-server plus about 80 MB for Node (measured 2026-10-29).
 

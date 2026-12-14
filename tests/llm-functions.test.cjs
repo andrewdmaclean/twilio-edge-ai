@@ -6,9 +6,9 @@ class TwiML{constructor(){this.steps=[];}message(attrs,text){this.steps.push({ty
 const stubPath=path.join(os.tmpdir(),`llm-stub-${process.pid}.cjs`);
 const real=require('../services/llm/lib/entry.cjs');// the real listening settings and fillers
 fs.writeFileSync(stubPath,'module.exports=new Proxy({},{get:(_,k)=>globalThis.__llm[k]});');
-function stub({ready=true,turn={status:'ok',reply:'Behold CAPTAIN PIZZA!'},warm={ready:true,done:7,steps:7}}={}){
+function stub({ready=true,turn={status:'ok',reply:'Thanks Maya! You requested a callback about my delivery. Is that right?'},warm={ready:true,done:7,steps:7}}={}){
   const calls={turns:[],warms:0,saved:null};
-  const app={ready:async()=>ready,getSetup:async()=>({greeting:'Welcome to the superhero lab!',name:'Superhero'}),warmStep:async()=>{calls.warms++;return warm;},
+  const app={ready:async()=>ready,getSetup:async()=>({greeting:'When can we call you back?',name:'Callback'}),warmStep:async()=>{calls.warms++;return warm;},
     runTurn:async t=>{calls.turns.push(t);return turn;},saveSetup:async s=>{calls.saved=s;return {...s,version:2};},status:()=>({ready,done:3,steps:7}),
     chatCompletion:async()=>({status:200,headers:{},body:{object:'chat.completion'}}),models:()=>({object:'list',data:[]}),catalog:()=>[]};
   return {calls,mod:{appFor:()=>app,envFor:()=>({}),newConvo:()=>'c0ffee12',playgroundAllowed:(c,e)=>e.key==='secret',apiAllowed:(c,e)=>e.request?.headers?.authorization==='Bearer tok',
@@ -21,9 +21,9 @@ function handler(file,s){
 const run=(h,event,context={})=>new Promise((ok,no)=>{const r=h({DOMAIN_NAME:'x.twil.io',API_TOKEN:'tok',PHONE_NUMBER:'+15555550100',...context},event,(e,t)=>e?no(e):ok(t));if(r?.catch)r.catch(no);});
 
 test('SMS: a ready model replies to the sender; the turn log gets the text and source only',async()=>{
-  const s=stub(),t=await run(handler('sms.protected.js',s),{Body:' nurse here! pizza is life ',From:'+16045550199',To:'+15555550100'});
-  assert.deepEqual(s.calls.turns,[{source:'sms',input:'nurse here! pizza is life'}],'no phone numbers reach the turn');
-  assert.deepEqual(t.steps,[{type:'message',attrs:{to:'+16045550199',from:'+15555550100'},text:'Behold CAPTAIN PIZZA!'}]);
+  const s=stub(),t=await run(handler('sms.protected.js',s),{Body:' Maya here, call about my delivery ',From:'+16045550199',To:'+15555550100'});
+  assert.deepEqual(s.calls.turns,[{source:'sms',input:'Maya here, call about my delivery'}],'no phone numbers reach the turn');
+  assert.deepEqual(t.steps,[{type:'message',attrs:{to:'+16045550199',from:'+15555550100'},text:'Thanks Maya! You requested a callback about my delivery. Is that right?'}]);
 });
 test('SMS: a cold model runs one warm-up step and redirects back, carrying the message; it gives up politely',async()=>{
   const s=stub({ready:false}),t=await run(handler('sms.protected.js',s),{Body:'hi there',From:'+1604',To:'+1613'});
@@ -44,15 +44,15 @@ test('Voice: cold calls warm up before the greeting; warm calls greet and listen
   const done=await run(handler('voice-warm.protected.js',stub()),{c:'c0ffee12',n:'5'});
   assert.equal(done.steps[0].url,'/voice?c=c0ffee12');
   const greet=await run(handler('voice.protected.js',stub()),{c:'c0ffee12'});
-  assert.equal(greet.steps[0].o.action,'/voice-turn?c=c0ffee12');assert.deepEqual(greet.steps[0].said,['Welcome to the superhero lab!']);
+  assert.equal(greet.steps[0].o.action,'/voice-turn?c=c0ffee12');assert.deepEqual(greet.steps[0].said,['When can we call you back?']);
   assert.equal(greet.steps[0].o.speechModel,'phone_call');assert.equal(greet.steps[0].o.enhanced,true);
   // What they said: acknowledged at once, then answered by /voice-answer.
-  const ack=await run(handler('voice-turn.protected.js',stub()),{c:'c0ffee12',SpeechResult:'I am a nurse and I love pizza',From:'+1604',CallSid:'CA123'});
+  const ack=await run(handler('voice-turn.protected.js',stub()),{c:'c0ffee12',SpeechResult:'Call me about my delivery',From:'+1604',CallSid:'CA123'});
   assert.ok(['One sec.','Hmm, one moment.','Got it, thinking.'].includes(ack.steps[0].t));
-  assert.equal(ack.steps[1].url,'/voice-answer?c=c0ffee12&q=I+am+a+nurse+and+I+love+pizza');
-  const s=stub(),turn=await run(handler('voice-answer.protected.js',s),{c:'c0ffee12',q:'I am a nurse and I love pizza'});
-  assert.deepEqual(s.calls.turns,[{source:'voice',input:'I am a nurse and I love pizza',convo:'c0ffee12'}],'random conversation id only, no caller details');
-  assert.deepEqual(turn.steps[0].said,['Behold CAPTAIN PIZZA!']);assert.equal(turn.steps[0].o.action,'/voice-turn?c=c0ffee12');
+  assert.equal(ack.steps[1].url,'/voice-answer?c=c0ffee12&q=Call+me+about+my+delivery');
+  const s=stub(),turn=await run(handler('voice-answer.protected.js',s),{c:'c0ffee12',q:'Call me about my delivery'});
+  assert.deepEqual(s.calls.turns,[{source:'voice',input:'Call me about my delivery',convo:'c0ffee12'}],'random conversation id only, no caller details');
+  assert.deepEqual(turn.steps[0].said,['Thanks Maya! You requested a callback about my delivery. Is that right?']);assert.equal(turn.steps[0].o.action,'/voice-turn?c=c0ffee12');
   const silent=await run(handler('voice-turn.protected.js',stub()),{c:'c0ffee12',SpeechResult:''});
   assert.equal(silent.steps[0].url,'/voice?c=c0ffee12&again=1');
 });
