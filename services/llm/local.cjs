@@ -1,4 +1,4 @@
-// Local twilio-llm: the playground and the API on http://localhost:3002 with the same app code as the Functions,
+// Local Twilio Edge AI: the playground and the API on http://localhost:3002 with the same app code as the Functions,
 // a local llama-server (Metal) and an in-memory stand-in for Sync (the inspector gets turns over server-sent events).
 // Usage: npm run llm:local   (playground key and API token: "local"; scripts/fetch-llama-macos.sh gets llama-server).
 // Models: whichever of lib/models.cjs are in hf/models/ (node services/llm/model.cjs fetch <id>).
@@ -91,5 +91,5 @@ const httpServer = http.createServer(async (req, res) => {
 });
 
 process.on('exit', () => llama?.kill()); for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(0));
-httpServer.listen(PORT, '127.0.0.1', () => console.log(`twilio-llm (local): http://localhost:${PORT}/playground.html#key=${KEY} · API token: ${KEY} · models: ${available().join(', ')}`));
+httpServer.listen(PORT, '127.0.0.1', () => console.log(`Twilio Edge AI (local): http://localhost:${PORT}/playground.html#key=${KEY} · API token: ${KEY} · models: ${available().join(', ')}`));
 module.exports = { app, sync, server };

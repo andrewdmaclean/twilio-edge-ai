@@ -526,7 +526,7 @@
   };
   // Where the key lives: the deploy folder's .env (setup.sh made it), or "local" on a Mac.
   const keySetup = () => (cfg.local ? 'export TWILIO_LLM_API_KEY=local'
-    : 'export TWILIO_LLM_API_KEY=$(grep ^API_TOKEN= .deploy/llm/.env | cut -d= -f2-)   # run in the twilio-llm repo');
+    : 'export TWILIO_LLM_API_KEY=$(grep ^API_TOKEN= .deploy/llm/.env | cut -d= -f2-)   # run from the repo root');
   $('code-button').addEventListener('click', () => { $('key-setup').textContent = keySetup(); showCode(); $('code-dialog').showModal(); });
   for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { tab = b.dataset.tab; showCode(); });
   $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy'; }, 1500); } catch {} });

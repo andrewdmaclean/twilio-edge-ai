@@ -31,7 +31,7 @@ cp "$SDK/builds/twilio-sync.min.js" "$OUT/assets/twilio-sync.min.js"; cp "$SDK/L
   echo; echo "== Twilio Sync JavaScript SDK, BSD-3-Clause: see twilio-sync-LICENSE.txt"; } > "$OUT/assets/third-party-licenses.txt"
 echo 'window.PLAYGROUND = {};' > "$OUT/assets/playground-config.js" # hosted: the inspector reads Sync
 cat > "$OUT/assets/index.html" <<'HTML'
-<!doctype html><meta charset="utf-8"><title>twilio-llm</title><meta http-equiv="refresh" content="0; url=/playground.html"><a href="/playground.html">Open the playground</a>
+<!doctype html><meta charset="utf-8"><title>Twilio Edge AI</title><meta http-equiv="refresh" content="0; url=/playground.html"><a href="/playground.html">Open the playground</a>
 HTML
 (cd $HERE/functions && find . -name '*.js' | while read -r f; do mkdir -p "$OUT/functions/$(dirname "$f")"; cp "$f" "$OUT/functions/$f"; done)
 node runtime/twilio/bundle.cjs $HERE/lib/entry.cjs "$OUT/functions/llm.private.js" > /dev/null

@@ -1,4 +1,4 @@
-# Twilio LLM service
+# Twilio Edge AI service
 
 [Start locally](../../README.md#try-it-locally) or [deploy to Twilio](#deploy-to-twilio). Run commands from the repo root.
 

@@ -1,4 +1,4 @@
-# Twilio LLM
+# Twilio Edge AI
 
 Run small language models inside Twilio Functions with llama.cpp. One model handles SMS, phone calls and API requests without an external AI service.
 

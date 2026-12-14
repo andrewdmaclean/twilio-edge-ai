@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Official llama.cpp b11976 build for Apple Silicon (Metal), for running twilio-llm locally: hf/llama-macos/llama-server
+# Official llama.cpp b11976 build for Apple Silicon (Metal), for running Twilio Edge AI locally: hf/llama-macos/llama-server
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BUILD=b11976; OUT=hf/llama-macos

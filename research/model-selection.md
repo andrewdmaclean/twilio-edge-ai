@@ -1,6 +1,6 @@
 # Model selection
 
-## twilio-llm model lineup (2026-11-02)
+## Twilio Edge AI model lineup (2026-11-02)
 
 These models are for [services/llm](../services/llm/README.md). The aim is to show the biggest models a 512 MB Function can run, even if they aren't the best.
 
