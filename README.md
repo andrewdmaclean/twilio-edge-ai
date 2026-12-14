@@ -1,66 +1,32 @@
 # Twilio LLM
 
-Running a small language model **inside a Twilio Function**, with no outside AI service:
-- native llama.cpp runs in the Function;
-- the weights are protected assets;
-- every call finishes under the 10-second limit.
+Run small language models inside Twilio Functions with llama.cpp. One model handles SMS, phone calls and API requests without an external AI service.
 
-## twilio-llm: the showcase
+## Try it locally
 
-[`services/llm/`](services/llm/README.md) puts IBM Granite 4.0 350M (or one of three other small text models, or one
-of two decision models) behind:
-- **SMS and phone calls** to a Twilio number;
-- an **OpenAI-compatible API** (`/v1/chat/completions`), or for decision models a decisions API (`/v1/systemone`);
-- two **playground pages** for [Generative LLM](http://localhost:3002/playground.html#key=local) and [System 1](http://localhost:3002/systemone.html#key=local), with a shared live log. The links open the local demo after startup.
+On an Apple Silicon Mac with Node.js 22.18+ (24 recommended), run these commands from the repo root. Julia-1 is optional for the text demo.
 
-On your Mac:
-
-```
+```sh
 bash scripts/fetch-llama-macos.sh
 node services/llm/model.cjs fetch granite-4.0-350m
-npm run llm:local          # http://localhost:3002/playground.html#key=local
+node services/llm/model.cjs fetch julia-1
+npm run llm:local
 ```
 
-On Twilio:
+| Playground | Try it |
+|---|---|
+| [Generative LLM](http://localhost:3002/playground.html#key=local) | Choose **Run** to extract a caller’s name, topic and preferred time from a callback request. |
+| [System 1](http://localhost:3002/systemone.html#key=local) | Choose **Save & go live**, then **Classify** to route a support message by team and urgency. |
 
-```
-bash services/llm/setup.sh                  # deploy with Granite, connect the number
-bash services/llm/model.sh add qwen2.5-0.5b # add one more model
-bash services/llm/teardown.sh               # remove everything
-```
+Opening a page leaves the active model unchanged. **Save & go live** switches it for the whole service. Local changes stay on your Mac.
 
-[services/llm/README.md](services/llm/README.md) has how it works, what each command creates, the models, the
-measured limits, and what has and hasn't been checked on Twilio.
+## Develop and deploy
 
-## How the repo is laid out
+- [Service guide](services/llm/README.md) covers the playground, APIs, phone setup and teardown.
+- [Runtime](runtime/twilio/) loads model weights from protected assets and splits cold starts across multiple Function calls.
+- [Research](research/README.md) covers model selection, benchmarks and Twilio’s runtime limits.
 
-**The code** (what runs, and what `npm test` covers):
-- `services/llm/`: the demo: Functions, the app, the playground, and its setup, model and teardown scripts.
-- `runtime/twilio/`: the in-Function runtime.
-  - `engine.cjs` starts llama-server from `/tmp` in resumable steps, pre-caches prompts and switches models.
-  - `loader.cjs` fetches model pieces and the llama.cpp bundle from protected assets.
-  - `bundle.cjs` packs code into one Function file.
-  - `sync.cjs` is a dependency-free Sync REST client and token signer.
-- `scripts/`: the llama.cpp bundles (`build-llamacpp-bundle.sh`, `fetch-llama-macos.sh`) and grammar-guided decoding
-  (`guided-decode.cjs`).
-  - Guided decoding has code type the forced text, so structured output (JSON, tool calls) costs one model pass per
-    real choice: 2–9 passes instead of 16–34 tokens on Twilio's CPU.
-  - It has a time budget and exact resume across calls.
-- `tests/`: tests of the code above. No model or Twilio account is needed.
-
-**How we got here:** [`research/`](research/README.md) has the benchmarks, the Twilio test Services, and the
-findings behind the code's choices: what a Function offers, which models were tried, and why. Nothing in the code
-loads anything from `research/`. It only points there for the why.
-
-**Measured on Twilio** (512 MB, node24):
-- Granite Q4_K_M in llama-server uses about 305 MB, plus about 80 MB for Node.
-- It reads about 30 prompt tokens/s and writes about 6–7 tokens/s.
-- Structured replies take 1–5 s with guided decoding.
-- A cold Function copy needs 19–46 s of resumable warm-up calls, depending on the model.
-- The biggest text model that fits is Qwen2.5 0.5B (353 MB file), with about 200 MB to spare.
-- A Function gets 0.29 of one CPU core.
-
-**Tests:** `npm test`. Credentials go in `.env` (see `.env.example`).
+Run `npm test` without a model, credentials or a Twilio account.
 
 ## License
 

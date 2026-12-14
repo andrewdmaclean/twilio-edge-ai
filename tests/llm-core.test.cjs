@@ -69,3 +69,17 @@ test('Sync: a missing document is null; any other failure throws (so a hiccup is
   assert.deepEqual((await fake(200).getDoc('config')).data,{a:1});
   await assert.rejects(fake(503).getDoc('config'),/503/);
 });
+
+test('callback examples precede the new message and omit missing details from the reply', () => {
+  const setup = llm.validateConfig(llm.DEFAULT);
+  const input = 'Please call me tomorrow';
+  const [system, ...turns] = llm.setupMessages(setup, input);
+  assert.equal(system.role, 'system');
+  assert.deepEqual(turns, setup.examples.flatMap(([message, fields]) => [
+    { role: 'user', content: message },
+    { role: 'assistant', content: JSON.stringify(fields) },
+  ]).concat({ role: 'user', content: input }));
+  const fields = llm.ground({ name: 'Sam', topic: 'a refund', time: 'tomorrow' }, setup.fields, input);
+  assert.deepEqual(fields, { name: null, topic: null, time: 'tomorrow' });
+  assert.equal(llm.render(setup.template, fields), 'Thanks! You requested a callback tomorrow. Is that right?');
+});
